@@ -13,19 +13,23 @@ import io.github.teamgensouspark.kekkai.item.ItemSpellcard;
 import io.github.teamgensouspark.kekkai.lib.LibColor;
 import io.github.teamgensouspark.kekkai.lib.LibShotData;
 import io.github.teamgensouspark.kekkai.math.Vector3;
+import io.github.teamgensouspark.kekkai.registry.KekkaiRegistries;
 import io.github.teamgensouspark.kekkai.spellcard.KekkaiSpellcards;
+import io.github.teamgensouspark.kekkai.spellcard.Spellcard;
 import io.github.teamgensouspark.kekkai.touhou.TouhouHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
@@ -55,6 +59,11 @@ import java.util.stream.Stream;
 public final class ShowcaseHarness {
     private static final boolean ENABLED = Boolean.getBoolean("kekkai.showcase");
     private static final String WORLD = "kekkai_showcase";
+    /** Comma separated spellcard ids. When set, only a gallery of these spellcards is shot. */
+    private static final List<String> GALLERY = Stream.of(System.getProperty("kekkai.showcase.spellcards", "")
+            .split(",")).map(String::trim).filter(id -> !id.isEmpty()).toList();
+    private static final int GALLERY_STEP = 90;
+    private static final int GALLERY_SHOT_DELAY = 50;
 
     private record View(String name, double x, double y, double z, float yaw, float pitch) {
     }
@@ -119,6 +128,11 @@ public final class ShowcaseHarness {
         }
         ticksInWorld++;
 
+        if (!GALLERY.isEmpty()) {
+            tickGallery(mc, server);
+            return;
+        }
+
         if (ticksInWorld == 20) {
             mc.options.hideGui = true;
             server.execute(() -> setUpScene(server));
@@ -153,6 +167,72 @@ public final class ShowcaseHarness {
         } else if (ticksInWorld == spellcardStart + 110) {
             Kekkai.LOGGER.info("Showcase: done, {} danmaku alive", DanmakuManager.get(mc.level).count());
             mc.stop();
+        }
+    }
+
+    private static void tickGallery(Minecraft mc, MinecraftServer server) {
+        if (ticksInWorld == 20) {
+            mc.options.hideGui = false;
+            server.execute(() -> {
+                ServerLevel level = player(server).serverLevel();
+                level.setDayTime(6000);
+                level.setWeatherParameters(6000, 0, false, false);
+            });
+        }
+        for (int i = 0; i < GALLERY.size(); i++) {
+            String id = GALLERY.get(i);
+            int start = 40 + GALLERY_STEP * i;
+            if (ticksInWorld == start) {
+                server.execute(() -> declareForGallery(server, id));
+            } else if (ticksInWorld == start + GALLERY_SHOT_DELAY) {
+                screenshot(mc, "gallery_" + id.replace(':', '_'));
+            }
+        }
+        int end = 40 + GALLERY_STEP * GALLERY.size();
+        if (ticksInWorld == end) {
+            server.execute(() -> {
+                ServerPlayer player = player(server);
+                player.getInventory().clearContent();
+                for (int i = 0; i < Math.min(9, GALLERY.size()); i++) {
+                    Spellcard card = KekkaiRegistries.SPELLCARDS.get().getValue(ResourceLocation.tryParse(GALLERY.get(i)));
+                    if (card != null) {
+                        player.getInventory().setItem(i, ItemSpellcard.createStack(card));
+                    }
+                }
+                player.inventoryMenu.broadcastChanges();
+            });
+        } else if (ticksInWorld == end + 10) {
+            screenshot(mc, "gallery_hotbar");
+        } else if (ticksInWorld == end + 15) {
+            Kekkai.LOGGER.info("Showcase: gallery done");
+            mc.stop();
+        }
+    }
+
+    private static void declareForGallery(MinecraftServer server, String id) {
+        ServerPlayer player = player(server);
+        ServerLevel level = player.serverLevel();
+        double ground = level.getSharedSpawnPos().getY();
+        DanmakuManager.get(level).clear();
+        // Some spellcards blind or slow their target, which would spoil the next screenshots
+        player.removeAllEffects();
+        level.getEntitiesOfClass(Villager.class, player.getBoundingBox().inflate(64)).forEach(Villager::discard);
+
+        Spellcard spellcard = KekkaiRegistries.SPELLCARDS.get().getValue(ResourceLocation.tryParse(id));
+        if (spellcard == null) {
+            Kekkai.LOGGER.warn("Showcase: unknown spellcard {}", id);
+            return;
+        }
+        moveTo(server, new View("gallery", 0.5, 1, 0.5, 0, -10));
+        // The world is peaceful, where monsters are removed right away
+        Villager caster = EntityType.VILLAGER.create(level);
+        if (caster != null) {
+            caster.moveTo(0.5, ground, 12.5, 180, 0);
+            caster.setYHeadRot(180);
+            caster.setNoAi(true);
+            caster.setInvulnerable(true);
+            level.addFreshEntity(caster);
+            TouhouHelper.declareSpellcard(caster, player, spellcard, false, true);
         }
     }
 

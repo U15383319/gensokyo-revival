@@ -1,0 +1,6 @@
+{
+  "parent": "kekkai:item/spellcard/base",
+  "textures": {
+    "front": "grimoireofpatchouli:item/spellcard/milky_way"
+  }
+}

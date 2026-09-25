@@ -7,6 +7,7 @@ import io.github.teamgensouspark.kekkai.danmaku.Danmaku;
 import io.github.teamgensouspark.kekkai.danmaku.DanmakuManager;
 import io.github.teamgensouspark.kekkai.danmaku.DanmakuSnapshot;
 import io.github.teamgensouspark.kekkai.danmaku.DanmakuTemplate;
+import io.github.teamgensouspark.kekkai.danmaku.data.OrientedBoundingBox;
 import io.github.teamgensouspark.kekkai.danmaku.data.ShotData;
 import io.github.teamgensouspark.kekkai.lib.LibShotData;
 import io.github.teamgensouspark.kekkai.math.Vector3;
@@ -18,6 +19,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -132,6 +134,27 @@ public final class DanmakuGameTests {
         helper.assertTrue(read.movement().equals(snapshot.movement()), "Movement changed");
         helper.assertTrue(read.rawBoundingBoxes().equals(snapshot.rawBoundingBoxes()), "Bounding boxes changed");
         helper.assertTrue(ShotData.fromNbt(shot.toNbt()).equals(shot), "Shot data NBT round trip failed");
+        helper.succeed();
+    }
+
+    @GameTest(template = FLOOR)
+    public static void longBoxesAreSearchedInSegments(GameTestHelper helper) {
+        ShotData laser = LibShotData.SHOT_LASER.setDelay(0).setSize(0.5F, 0.5F, 200F).setEnd(20);
+        Danmaku danmaku = spawn(helper, new Vec3(4.5, 5, 4.5), new Vector3(1, 1, 1).normalize(), 0, laser);
+        double segmentVolume = 0;
+        int segments = 0;
+        for (OrientedBoundingBox box : danmaku.boundingBoxes()) {
+            for (OrientedBoundingBox segment : box.segments()) {
+                AABB bounds = segment.worldBounds();
+                segmentVolume += bounds.getXsize() * bounds.getYsize() * bounds.getZsize();
+                segments++;
+            }
+        }
+        AABB whole = danmaku.encompassingAABB();
+        double wholeVolume = whole.getXsize() * whole.getYsize() * whole.getZsize();
+        helper.assertTrue(segments == 200, "Split into " + segments + " segments");
+        helper.assertTrue(segmentVolume < 10_000, "Segments cover " + segmentVolume + " blocks");
+        helper.assertTrue(segmentVolume * 1000 < wholeVolume, "Segments are not much smaller than the whole box");
         helper.succeed();
     }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "kekkai:item/spellcard/base",
+  "textures": {
+    "front": "kekkai:item/spellcard/spellcard_back"
+  }
+}

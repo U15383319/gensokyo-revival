@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "grimoireofpatchouli:block/spellcard_stage_side",
+    "down": "grimoireofpatchouli:block/spellcard_stage_down",
+    "up": "grimoireofpatchouli:block/spellcard_stage_up",
+    "north": "grimoireofpatchouli:block/spellcard_stage_side",
+    "south": "grimoireofpatchouli:block/spellcard_stage_side",
+    "west": "grimoireofpatchouli:block/spellcard_stage_side",
+    "east": "grimoireofpatchouli:block/spellcard_stage_side"
+  }
+}

@@ -126,9 +126,27 @@ rework 分支的实际完成度比预期低：渲染器只画两颗写死的测�
 - [ ] 老 DC 的 Boss 相关：悬浮移动 AI、Boss 血条（GoA/GoP 未使用，需要时再做）
 - [ ] 东方音效（老 DC 的音效文件来源不明，暂用原版音效）
 
-### 阶段 3：Grimoire of Patchouli
+### 阶段 3：Grimoire of Patchouli（已完成，GoA 联动部分除外）
 
-GoP 规模小（46 个文件，其中 27 个用到弹幕库），作为新 kekkai API 的第一个使用方。
+子项目 `grimoireofpatchouli/`，modid 不变，GPL-3.0，版本 `2.0.0-alpha.1`，依赖 kekkai；JEI 为可选依赖。
+
+| 内容 | 状态 |
+|---|---|
+| 7 张原生符卡：本我的解放、梦想封印、Milky Way、Master Spark、波与粒的境界、八坂之神风、Earth Light Ray | ✅ 已移植，带专属卡面 |
+| 梦想封印（追踪 + 爆炸 + 失明/虚弱/缓慢）、Master Spark（逐 tick 变长的彩虹激光）两个自定义行为 | ✅ |
+| 符卡袋、紫苑的碗、闪光三脚架、黑樱剑（冲刺、火焰扇形弹、对亡灵特效）、月相仪 | ✅ |
+| 符卡台方块（对使用者宣言符卡，用于练习） | ✅ |
+| 铁砧配方 API + 黑樱剑配方（装了 GoA 时用楼观剑+白楼剑，否则用钻石剑+下界之星），JEI 显示 | ✅ |
+| 击杀生物 1% 概率（Boss 必定）掉落符卡袋 | ✅ |
+| 「明珠暗投」（`pearl_dark_cast`）：发射 GoA 的博丽阴阳玉实体 | ⏳ 等 GoA 移植后通过联动模块恢复 |
+
+与 1.12 版的差异：
+- 月相仪不再只在装了 GoA 时才注册：它只用到了月相名称，现在由 GoP 自己提供。
+- 黑樱剑的"潜行右键"改为检查玩家是否潜行，原先检查的是客户端 LSHIFT 按键，在服务端上不可靠。
+- 旧版英文语言文件里写的是中文，现在补上了正式的英文名称。
+- 旧 kekkai 通过"在使用者身上写临时 NBT"来指定追踪目标，现在改用 kekkai 的 `homing_target` 属性。
+
+移植过程中发现并修复了 kekkai 的一个性能问题：长条弹幕的碰撞检测原先按"能包住任意朝向的立方体"搜索，Master Spark 长到 200 多格时，每 tick 要检查数千万个方块。现在把碰撞盒沿长轴切段，每段单独搜索。
 
 ### 阶段 4：Grimoire of Alice
 
@@ -144,4 +162,5 @@ JAVA_HOME=D:/Software/jdk/jdk17 ./gradlew :kekkai:build -Porg.gradle.java.instal
 
 - 运行客户端：`./gradlew :kekkai:runClient`，创造模式物品栏的 Kekkai 标签页里有调试杖（右键发射一圈球弹，潜行右键发射符札）。
 - 运行 GameTest：`./gradlew :kekkai:runGameTestServer`（注意：测试结构的地板在相对坐标 y=1，站在地上的实体放在 y=2）
+- GoP：`./gradlew :grimoireofpatchouli:runClient`（同时加载 kekkai 和 JEI）、`:grimoireofpatchouli:runGameTestServer`、`:grimoireofpatchouli:runShowcase`（依次宣言每张 GoP 符卡并截图）
 - 渲染截图：`./gradlew :kekkai:runShowcase`，自动建一个超平坦世界，在面前摆一排弹幕，从 4 个角度截图，再拍符卡、东方道具、HUD 和物品图标到 `kekkai/run-showcase/screenshots/` 后退出。代码在 `kekkai/src/devtools`，不会打进发布的 jar。

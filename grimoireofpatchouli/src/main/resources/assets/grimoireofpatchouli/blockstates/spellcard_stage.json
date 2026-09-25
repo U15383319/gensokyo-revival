@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "grimoireofpatchouli:block/spellcard_stage"
+    }
+  }
+}

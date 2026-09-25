@@ -6,6 +6,7 @@ package io.github.teamgensouspark.kekkai.danmaku.subentity;
 import io.github.teamgensouspark.kekkai.danmaku.Danmaku;
 import io.github.teamgensouspark.kekkai.danmaku.DanmakuCreationHelper;
 import io.github.teamgensouspark.kekkai.danmaku.DanmakuTemplate;
+import io.github.teamgensouspark.kekkai.danmaku.data.ShotData;
 import io.github.teamgensouspark.kekkai.math.Quat;
 import io.github.teamgensouspark.kekkai.math.Vector3;
 import net.minecraft.network.FriendlyByteBuf;
@@ -188,15 +189,26 @@ public final class BuiltinSubEntities {
     }
 
     /**
-     * Turns towards a target. The target is the attack target of the user if it's a mob, or the entity that last hurt
-     * the user otherwise. Stops turning within 4 blocks of the target. Turning speed in degrees per tick is the
-     * {@code homing_turn} sub entity property, 360 by default (instant).
+     * Turns towards a target. The target is the entity whose id is in the {@code homing_target} sub entity property,
+     * or else the attack target of the user if it's a mob, or else the entity that last hurt the user. Stops turning
+     * within 4 blocks of the target. Turning speed in degrees per tick is the {@code homing_turn} sub entity property,
+     * 360 by default (instant).
      */
     public static class Homing extends DefaultSubEntity {
+        public static final String TARGET_PROPERTY = "homing_target";
         private static final int RESYNC_INTERVAL = 10;
+
+        /** Sets which entity danmaku with this sub entity chase. */
+        public static ShotData withTarget(ShotData shot, Entity target) {
+            return shot.addSubEntityProperty(TARGET_PROPERTY, target.getId());
+        }
 
         @Nullable
         public static LivingEntity findTarget(Danmaku danmaku) {
+            double targetId = danmaku.shot().getSubEntityProperty(TARGET_PROPERTY, -1);
+            if (targetId >= 0 && danmaku.level().getEntity((int) targetId) instanceof LivingEntity living) {
+                return living;
+            }
             LivingEntity user = danmaku.user();
             if (user instanceof Mob mob && mob.getTarget() != null) {
                 return mob.getTarget();

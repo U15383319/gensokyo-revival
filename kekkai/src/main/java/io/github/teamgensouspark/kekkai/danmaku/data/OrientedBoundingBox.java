@@ -8,6 +8,9 @@ import io.github.teamgensouspark.kekkai.math.Vector3;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.phys.AABB;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * An {@link AABB} rotated by {@code orientation} around {@code pos}.
  */
@@ -22,6 +25,50 @@ public record OrientedBoundingBox(AABB aabb, Vector3 pos, Quat orientation) {
                 aabb.move(danmakuPos.x(), danmakuPos.y(), danmakuPos.z()),
                 danmakuPos,
                 orientation.multiply(danmakuOrientation));
+    }
+
+    /** The smallest axis aligned box containing this box, after rotation. */
+    public AABB worldBounds() {
+        double minX = Double.POSITIVE_INFINITY, minY = Double.POSITIVE_INFINITY, minZ = Double.POSITIVE_INFINITY;
+        double maxX = Double.NEGATIVE_INFINITY, maxY = Double.NEGATIVE_INFINITY, maxZ = Double.NEGATIVE_INFINITY;
+        for (Vector3 corner : points(aabb)) {
+            Vector3 p = orientation.rotate(corner.subtract(pos)).add(pos);
+            minX = Math.min(minX, p.x());
+            minY = Math.min(minY, p.y());
+            minZ = Math.min(minZ, p.z());
+            maxX = Math.max(maxX, p.x());
+            maxY = Math.max(maxY, p.y());
+            maxZ = Math.max(maxZ, p.z());
+        }
+        return new AABB(minX, minY, minZ, maxX, maxY, maxZ);
+    }
+
+    /**
+     * Splits the box along its longest side into pieces about as long as the box is wide. The world bounds of the
+     * pieces cover far less space than the bounds of a long rotated box, like a laser.
+     */
+    public List<OrientedBoundingBox> segments() {
+        double[] sizes = {aabb.getXsize(), aabb.getYsize(), aabb.getZsize()};
+        int longest = sizes[0] >= sizes[1] && sizes[0] >= sizes[2] ? 0 : sizes[1] >= sizes[2] ? 1 : 2;
+        double width = Math.max(1, Math.max(sizes[(longest + 1) % 3], sizes[(longest + 2) % 3]));
+        int count = (int) Math.ceil(sizes[longest] / width);
+        if (count <= 1) {
+            return List.of(this);
+        }
+        List<OrientedBoundingBox> res = new ArrayList<>(count);
+        double step = sizes[longest] / count;
+        for (int i = 0; i < count; i++) {
+            AABB piece = switch (longest) {
+                case 0 -> new AABB(aabb.minX + step * i, aabb.minY, aabb.minZ,
+                        aabb.minX + step * (i + 1), aabb.maxY, aabb.maxZ);
+                case 1 -> new AABB(aabb.minX, aabb.minY + step * i, aabb.minZ,
+                        aabb.maxX, aabb.minY + step * (i + 1), aabb.maxZ);
+                default -> new AABB(aabb.minX, aabb.minY, aabb.minZ + step * i,
+                        aabb.maxX, aabb.maxY, aabb.minZ + step * (i + 1));
+            };
+            res.add(new OrientedBoundingBox(piece, pos, orientation));
+        }
+        return res;
     }
 
     /** Separating axis test against an axis aligned box. See http://www.dyn4j.org/2010/01/sat/ */

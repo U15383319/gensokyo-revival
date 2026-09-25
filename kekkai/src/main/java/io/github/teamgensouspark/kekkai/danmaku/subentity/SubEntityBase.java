@@ -20,7 +20,9 @@ import net.minecraftforge.common.MinecraftForge;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Predicate;
 
 /**
@@ -79,39 +81,52 @@ public abstract class SubEntityBase extends SubEntity {
     /**
      * Checks for hits against entities (server only) and blocks.
      *
+     * <p>Long boxes are split into segments, and only the space around each segment is searched, so lasers only
+     * cost as much as their length.
+     *
      * @param canHit Entities that pass are considered for collision.
      */
     protected void hitCheck(Danmaku danmaku, Predicate<Entity> canHit) {
-        List<OrientedBoundingBox> boxes = danmaku.boundingBoxes();
-        AABB encompassing = danmaku.encompassingAABB();
+        List<OrientedBoundingBox> segments = new ArrayList<>();
+        for (OrientedBoundingBox box : danmaku.boundingBoxes()) {
+            segments.addAll(box.segments());
+        }
 
         if (!danmaku.level().isClientSide) {
-            List<Entity> potentialHits = danmaku.level().getEntities((Entity) null, encompassing,
-                    e -> e.isPickable() && !e.noPhysics && e.isAlive() && canHit.test(e));
+            Set<Entity> potentialHits = new LinkedHashSet<>();
+            for (OrientedBoundingBox segment : segments) {
+                potentialHits.addAll(danmaku.level().getEntities((Entity) null, segment.worldBounds(),
+                        e -> e.isPickable() && !e.noPhysics && e.isAlive() && canHit.test(e)));
+            }
             for (Entity entity : potentialHits) {
                 if (danmaku.isDead()) {
                     return;
                 }
                 AABB entityBox = entity.getBoundingBox();
-                if (boxes.stream().anyMatch(obb -> obb.intersects(entityBox))) {
+                if (segments.stream().anyMatch(obb -> obb.intersects(entityBox))) {
                     impactEntity(danmaku, entity);
                 }
             }
         }
 
-        List<AABB> blockBoxes = new ArrayList<>();
-        for (VoxelShape shape : danmaku.level().getBlockCollisions(null, encompassing)) {
-            blockBoxes.addAll(shape.toAabbs());
+        Set<AABB> blockBoxes = new LinkedHashSet<>();
+        for (OrientedBoundingBox segment : segments) {
+            for (VoxelShape shape : danmaku.level().getBlockCollisions(null, segment.worldBounds())) {
+                for (AABB blockBox : shape.toAabbs()) {
+                    if (segment.intersects(blockBox)) {
+                        blockBoxes.add(blockBox);
+                    }
+                }
+            }
         }
+        List<AABB> sorted = new ArrayList<>(blockBoxes);
         Vector3 pos = danmaku.pos();
-        blockBoxes.sort(Comparator.comparingDouble(b -> Vector3.of(b.getCenter()).distanceSquared(pos)));
-        for (AABB blockBox : blockBoxes) {
+        sorted.sort(Comparator.comparingDouble(b -> Vector3.of(b.getCenter()).distanceSquared(pos)));
+        for (AABB blockBox : sorted) {
             if (danmaku.isDead()) {
                 return;
             }
-            if (boxes.stream().anyMatch(obb -> obb.intersects(blockBox))) {
-                impactBlock(danmaku, blockBox, danmaku.level().getBlockState(BlockPos.containing(blockBox.getCenter())));
-            }
+            impactBlock(danmaku, blockBox, danmaku.level().getBlockState(BlockPos.containing(blockBox.getCenter())));
         }
     }
 
