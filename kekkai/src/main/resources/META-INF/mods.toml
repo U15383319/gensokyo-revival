@@ -1,0 +1,29 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "LGPL-3.0-or-later"
+issueTrackerURL = "https://github.com/TeamGensouSpark/kekkai/issues"
+
+[[mods]]
+modId = "kekkai"
+version = "${kekkai_version}"
+displayName = "Kekkai"
+authors = "TeamGensouSpark; based on DanmakuCore and Mirror by Katrix (TeamNightclipse)"
+description = '''
+A danmaku (bullet hell) library for Touhou mods. The danmaku core is a Java
+reimplementation of DanmakuCore by Katrix, rendering techniques derived from
+the DanmakuCore 1.20 rework.
+'''
+
+[[dependencies.kekkai]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.kekkai]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"

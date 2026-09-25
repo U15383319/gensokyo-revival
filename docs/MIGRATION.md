@@ -1,0 +1,115 @@
+# Gensokyo Past Mods → Minecraft 1.20.1 Forge 迁移计划
+
+旧代码（只读参考）：`E:\Cosmos\projects\minecraft\Gensokyo-Past-Mods`
+新工作区（本仓库）：`D:\Cosmos\projects\minecraft\Gensokyo-Past-Mods`
+
+## 目标与范围
+
+最终目标是把 **Grimoire of Alice (GoA)** 和 **Grimoire of Patchouli (GoP)** 迁移到 1.20.1 Forge。
+两者依赖弹幕库，因此先用 Java 重写弹幕库 **kekkai 2.x**，它取代旧的 kekkai + DanmakuCore + Mirror 三件套。
+
+不在范围内：Journey to Gensokyo（与目标模组无依赖关系）、LunarCapitalFramework（1.12.2 开发模板，不是模组）。
+
+## 已定的决策
+
+| 决策 | 结论 |
+|---|---|
+| 弹幕库语言 | Java 17，不依赖 Scala 运行时 |
+| 与 DanmakuCore rework 上游的关系 | 独立演进，不跟进上游 |
+| kekkai 许可证 | LGPL-3.0-or-later，与 DanmakuCore 相同；Mirror 派生代码保留 MIT 声明（见 `kekkai/NOTICE`） |
+| GoA / GoP 许可证 | 沿用各自原许可证（GoA 自定义许可证，GoP GPL-3.0） |
+| 旧 kekkai（GPL-3.0）代码 | 不逐字复制，只参考其 API 设计 |
+| 基线版本 | Minecraft 1.20.1，Forge 47.4.10，Parchment 2023.09.03，ForgeGradle 6，Gradle 8.8 |
+
+## kekkai 2.x 的架构
+
+rework 分支的实际完成度比预期低：渲染器只画两颗写死的测试弹幕，模拟器没有和渲染连起来，也没有网络同步，符卡未实现。
+因此 kekkai 2.x 的**玩法模型沿用 DanmakuCore 1.12（master 分支）**，这正是 GoA/GoP 依赖的 API；
+**渲染技术参考 rework**：用核心着色器在 GPU 上算出球形发光效果，而不是 1.12 的立即模式 GL。
+
+| 模块 | 说明 | 对应的旧代码 |
+|---|---|---|
+| `math.Vector3` / `math.Quat` | 不可变 record，方法名与 Mirror 一致 | Mirror `data.Vector3` / `data.Quat` |
+| `danmaku.data.*` | `ShotData` / `MovementData` / `RotationData` / `OrientedBoundingBox`，不可变，`setX` 返回新实例 | DC `data.*` |
+| `danmaku.Danmaku` | 单颗弹幕，**可变对象**（旧版是不可变 `DanmakuState` + `DanmakuUpdate`） | DC `DanmakuState` |
+| `danmaku.DanmakuTemplate` | 生成弹幕的模板和 Builder，方法名与旧版一致 | DC `DanmakuTemplate` |
+| `danmaku.DanmakuManager` | 每个 Level 一个，服务端和客户端各自模拟；服务端按区块跟踪玩家并同步 | DC `DanmakuHandler` |
+| `danmaku.form.*` | 形态注册表 `kekkai:form`，客户端通过 `FormRenderers` 注册渲染器 | DC `Form` / `IRenderForm` |
+| `danmaku.subentity.*` | 行为注册表 `kekkai:sub_entity_type`，`SubEntity.tick(Danmaku)` 直接修改弹幕 | DC `SubEntity` |
+| `event.DanmakuHitEntityEvent` | 命中实体前触发，可取消或改伤害 | DC `DanmakuHitBehavior` capability |
+| `danmaku.DanmakuDamage` | 数据驱动的伤害类型 `kekkai:danmaku` | DC `DamageSourceDanmaku` |
+| `lib.LibColor` / `lib.LibShotData` | 预设颜色和弹型 | DC `LibColor` / `LibShotData` |
+
+### 网络同步
+
+- 服务端和客户端运行同一套模拟，所以大部分时候不需要逐帧同步位置。
+- 服务端在弹幕首次被玩家跟踪时发送完整快照，死亡或离开跟踪范围时发送移除包。
+- 只有服务端才知道的变化（例如命中实体后改变状态）需要调用 `Danmaku.markDirty()` 重新下发。
+- 另有一个可配置的周期性纠偏（默认 100 tick）。
+- 实体命中只在服务端判定；方块碰撞两端都判定。
+
+### 渲染
+
+- 发光弹幕：每颗弹幕 4 个顶点（朝向相机的面片），片元着色器根据面片坐标计算法线与视线夹角，复刻旧版 `danmaku_fancy` 的核心/边缘辉光效果；长条弹幕（米弹、激光）沿飞行方向拉伸。
+- 贴图弹幕：灰度贴图用旧版 `danmaku_textured` 的叠加混合算法上色。
+- 所有弹幕按渲染类型合批，一次绘制，并按距离排序以正确处理半透明。
+
+## 旧 API 对照（移植 GoA/GoP 时用）
+
+| 旧代码 | 新代码 |
+|---|---|
+| `net.katsstuff.teamnightclipse.mirror.data.Vector3` | `io.github.teamgensouspark.kekkai.math.Vector3` |
+| `new Vector3(entity)` | `Vector3.of(entity)`（生物取眼睛位置，与 Mirror 一致） |
+| `Vector3.Zero` / `Vector3.Up` … | `Vector3.ZERO` / `Vector3.UP` … |
+| `Quat.Identity` | `Quat.IDENTITY` |
+| `LibForms.SPHERE` | `KekkaiForms.SPHERE.get()` |
+| `LibSubEntities.DEFAULT_TYPE` | `KekkaiSubEntities.DEFAULT.get()` |
+| `ShotData.DefaultShotData()` | `ShotData.defaultShot()` |
+| `DanmakuTemplate.builder()...build()` | 相同 |
+| `DanmakuCore.spawnDanmaku(...)` / `asEntity` | `DanmakuManager.get(level).spawn(template)` |
+| `SubEntity.subEntityTick(state): DanmakuUpdate` | `SubEntity.tick(Danmaku)`，直接修改，需要时 `kill()` / `markDirty()` |
+| `DanmakuUpdate.empty` | `danmaku.kill()` |
+| `ConfigHandler.danmaku.danmakuLevel` / `EnumDanmakuLevel` | `KekkaiConfig.COMMON.danmakuLevel` / `KekkaiConfig.DanmakuLevel` |
+
+## 路线图
+
+### 阶段 1：kekkai 核心（进行中）
+
+- [x] 工作区与构建（多项目 Gradle，ForgeGradle 6）
+- [x] 数学库、弹幕数据类型、注册表
+- [x] 弹幕模拟、碰撞、伤害、网络同步
+- [x] 发光与贴图渲染器、调试杖
+- [x] GameTest：移动、延迟、到期、命中实体、撞墙、序列化
+- [x] 进游戏检查渲染效果（`gradlew :kekkai:runShowcase` 自动截图，见下文）
+- [ ] 调色：`edgeGlow` 把边缘颜色乘 3 后逐通道截断，橙色会偏黄（老 DC 同样如此）
+- [ ] 其余形态的专用渲染器：星弹、晶弹、鳞弹、心弹、音符、大玉（bubble）、激光、火弹粒子
+
+### 阶段 2：kekkai 玩法层
+
+- [ ] 弹幕形状（shape：ring、wide、circle、sphere、arrow 等）
+- [ ] 其余内置 SubEntity（fire、explosion、teleport、danmaku_explosion、rainbow、shifting_rainbow）
+- [ ] 符卡（Spellcard / SpellcardEntity / EntitySpellcard / ItemSpellcard）和符卡 HUD
+- [ ] 东方角色与阶段（TouhouCharacter、TouhouSpecies、Phase、PhaseManager）
+- [ ] DanmakuCoreData（power、score、lives、bombs）
+- [ ] DanmakuVariant、ItemDanmaku
+- [ ] 旧 kekkai 的便捷 API（按设计重写，不复制 GPL 代码）
+
+### 阶段 3：Grimoire of Patchouli
+
+GoP 规模小（46 个文件，其中 27 个用到弹幕库），作为新 kekkai API 的第一个使用方。
+
+### 阶段 4：Grimoire of Alice
+
+GoA 共 293 个文件，其中只有 46 个用到弹幕库。不涉及弹幕的物品、方块、实体可以和阶段 2 并行迁移。
+
+## 开发
+
+需要 JDK 17。本机有多个 JDK 时，可以这样指定：
+
+```bash
+JAVA_HOME=D:/Software/jdk/jdk17 ./gradlew :kekkai:build -Porg.gradle.java.installations.paths=D:/Software/jdk/jdk17
+```
+
+- 运行客户端：`./gradlew :kekkai:runClient`，创造模式物品栏的 Kekkai 标签页里有调试杖（右键发射一圈球弹，潜行右键发射符札）。
+- 运行 GameTest：`./gradlew :kekkai:runGameTestServer`
+- 渲染截图：`./gradlew :kekkai:runShowcase`，自动建一个超平坦世界，在面前摆一排弹幕，从 4 个角度截图到 `kekkai/run-showcase/screenshots/` 后退出。代码在 `kekkai/src/devtools`，不会打进发布的 jar。

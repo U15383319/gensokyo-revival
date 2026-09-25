@@ -1,0 +1,124 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle'
+    id 'org.parchmentmc.librarian.forgegradle'
+}
+
+version = kekkai_version
+group = 'io.github.teamgensouspark'
+
+base {
+    archivesName = 'kekkai'
+}
+
+// Development only tools, never part of the published jar
+sourceSets {
+    devtools {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    devtoolsImplementation.extendsFrom implementation
+}
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+
+            mods {
+                kekkai {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            property 'forge.enabledGameTestNamespaces', 'kekkai'
+        }
+
+        server {
+            property 'forge.enabledGameTestNamespaces', 'kekkai'
+            args '--nogui'
+        }
+
+        // Takes screenshots of a danmaku showcase into run-showcase/screenshots, then quits
+        showcase {
+            parent runs.client
+            workingDirectory project.file('run-showcase')
+            property 'kekkai.showcase', 'true'
+            args '--width', '1280', '--height', '720'
+            mods {
+                kekkai {
+                    source sourceSets.main
+                    source sourceSets.devtools
+                }
+            }
+        }
+
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', 'kekkai'
+        }
+
+        data {
+            workingDirectory project.file('run-data')
+            args '--mod', 'kekkai', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            forge_version_range    : forge_version_range,
+            loader_version_range   : loader_version_range,
+            kekkai_version         : kekkai_version,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    from('COPYING', 'COPYING.LESSER', 'NOTICE')
+    manifest {
+        attributes([
+                'Specification-Title'     : 'kekkai',
+                'Specification-Vendor'    : 'TeamGensouSpark',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : 'TeamGensouSpark',
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifact jar
+        }
+    }
+    repositories {
+        mavenLocal()
+    }
+}

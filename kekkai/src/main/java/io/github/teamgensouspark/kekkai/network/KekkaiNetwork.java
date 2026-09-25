@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 TeamGensouSpark
+package io.github.teamgensouspark.kekkai.network;
+
+import io.github.teamgensouspark.kekkai.Kekkai;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+import java.util.Optional;
+
+public final class KekkaiNetwork {
+    private static final String PROTOCOL = "1";
+
+    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+            Kekkai.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
+
+    private KekkaiNetwork() {
+    }
+
+    public static void register() {
+        int id = 0;
+        CHANNEL.registerMessage(id++, ClientboundDanmakuSpawnPacket.class,
+                ClientboundDanmakuSpawnPacket::encode, ClientboundDanmakuSpawnPacket::decode,
+                ClientboundDanmakuSpawnPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, ClientboundDanmakuRemovePacket.class,
+                ClientboundDanmakuRemovePacket::encode, ClientboundDanmakuRemovePacket::decode,
+                ClientboundDanmakuRemovePacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+    }
+
+    public static void sendTo(ServerPlayer player, Object packet) {
+        if (!player.hasDisconnected()) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
+        }
+    }
+}

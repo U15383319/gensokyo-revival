@@ -1,0 +1,133 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 TeamGensouSpark
+package io.github.teamgensouspark.kekkai.gametest;
+
+import io.github.teamgensouspark.kekkai.Kekkai;
+import io.github.teamgensouspark.kekkai.danmaku.Danmaku;
+import io.github.teamgensouspark.kekkai.danmaku.DanmakuManager;
+import io.github.teamgensouspark.kekkai.danmaku.DanmakuSnapshot;
+import io.github.teamgensouspark.kekkai.danmaku.DanmakuTemplate;
+import io.github.teamgensouspark.kekkai.danmaku.data.ShotData;
+import io.github.teamgensouspark.kekkai.lib.LibShotData;
+import io.github.teamgensouspark.kekkai.math.Vector3;
+import io.netty.buffer.Unpooled;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Server side checks of the danmaku simulation. Run with {@code gradlew :kekkai:runGameTestServer}.
+ */
+@GameTestHolder(Kekkai.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class DanmakuGameTests {
+    private static final String FLOOR = "floor9x9";
+
+    private DanmakuGameTests() {
+    }
+
+    private static Danmaku spawn(GameTestHelper helper, Vec3 relativePos, Vector3 direction, double speed,
+                                 ShotData shot) {
+        DanmakuTemplate template = DanmakuTemplate.builder()
+                .setLevel(helper.getLevel())
+                .setShot(shot)
+                .setPos(Vector3.of(helper.absoluteVec(relativePos)))
+                .setDirection(direction)
+                .setMovementData(speed)
+                .build();
+        return DanmakuManager.get(helper.getLevel()).spawn(template);
+    }
+
+    private static boolean isAlive(GameTestHelper helper, Danmaku danmaku) {
+        return DanmakuManager.get(helper.getLevel()).byId(danmaku.id()) != null;
+    }
+
+    @GameTest(template = FLOOR)
+    public static void danmakuMovesInDirection(GameTestHelper helper) {
+        Vec3 start = new Vec3(1.5, 3.5, 4.5);
+        Danmaku danmaku = spawn(helper, start, Vector3.EAST, 0.25, LibShotData.SHOT_SMALL.setEnd(200));
+        Vector3 startAbs = Vector3.of(helper.absoluteVec(start));
+
+        helper.runAfterDelay(10, () -> {
+            helper.assertTrue(isAlive(helper, danmaku), "Danmaku died early");
+            double movedX = danmaku.pos().x() - startAbs.x();
+            helper.assertTrue(movedX > 0.25 * 8 && movedX < 0.25 * 12, "Danmaku moved " + movedX + " blocks");
+            helper.assertTrue(Math.abs(danmaku.pos().y() - startAbs.y()) < 1e-6, "Danmaku moved vertically");
+            helper.assertTrue(Math.abs(danmaku.pos().z() - startAbs.z()) < 1e-6, "Danmaku moved sideways");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = FLOOR)
+    public static void danmakuDiesAtEndTime(GameTestHelper helper) {
+        Danmaku danmaku = spawn(helper, new Vec3(4.5, 3.5, 4.5), Vector3.UP, 0, LibShotData.SHOT_SMALL.setEnd(5));
+        helper.runAfterDelay(3, () -> helper.assertTrue(isAlive(helper, danmaku), "Danmaku died before end time"));
+        helper.succeedWhen(() -> helper.assertFalse(isAlive(helper, danmaku), "Danmaku still alive"));
+    }
+
+    @GameTest(template = FLOOR)
+    public static void danmakuDelayKeepsItStill(GameTestHelper helper) {
+        Vec3 start = new Vec3(1.5, 3.5, 4.5);
+        Danmaku danmaku = spawn(helper, start, Vector3.EAST, 0.25, LibShotData.SHOT_SMALL.setDelay(10).setEnd(200));
+        Vector3 startAbs = Vector3.of(helper.absoluteVec(start));
+
+        helper.runAfterDelay(5, () -> helper.assertTrue(danmaku.pos().equals(startAbs), "Danmaku moved while delayed"));
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(danmaku.pos().x() > startAbs.x() + 1, "Danmaku didn't start moving after delay");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = FLOOR)
+    public static void danmakuDamagesEntities(GameTestHelper helper) {
+        Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(6.5, 1, 4.5));
+        Danmaku danmaku = spawn(helper, new Vec3(1.5, 1.5, 4.5), Vector3.EAST, 0.3,
+                LibShotData.SHOT_SMALL.setDamage(3).setEnd(100));
+
+        helper.succeedWhen(() -> {
+            helper.assertTrue(pig.getHealth() < pig.getMaxHealth(), "Pig was not hurt");
+            helper.assertFalse(isAlive(helper, danmaku), "Small danmaku should die when hitting");
+        });
+    }
+
+    @GameTest(template = FLOOR)
+    public static void danmakuStopsAtBlocks(GameTestHelper helper) {
+        BlockPos wall = new BlockPos(6, 2, 4);
+        helper.setBlock(wall, Blocks.STONE);
+        Danmaku danmaku = spawn(helper, new Vec3(1.5, 2.5, 4.5), Vector3.EAST, 0.3, LibShotData.SHOT_SMALL.setEnd(200));
+        double wallX = helper.absolutePos(wall).getX();
+
+        helper.succeedWhen(() -> {
+            helper.assertFalse(isAlive(helper, danmaku), "Danmaku didn't hit the wall");
+            helper.assertTrue(danmaku.pos().x() < wallX + 1, "Danmaku went through the wall");
+        });
+    }
+
+    @GameTest(template = FLOOR)
+    public static void snapshotRoundTrips(GameTestHelper helper) {
+        ShotData shot = LibShotData.SHOT_TALISMAN.setEdgeColor(0x123456).addRenderProperty("coreSize", 2F)
+                .addSubEntityProperty("foo", 3.5);
+        Danmaku danmaku = spawn(helper, new Vec3(4.5, 3.5, 4.5), Vector3.NORTH, 0.1, shot);
+
+        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+        DanmakuSnapshot snapshot = DanmakuSnapshot.of(danmaku);
+        snapshot.write(buf);
+        DanmakuSnapshot read = DanmakuSnapshot.read(buf);
+
+        helper.assertTrue(buf.readableBytes() == 0, "Snapshot left " + buf.readableBytes() + " bytes unread");
+        helper.assertTrue(read.shot().equals(shot), "Shot data changed: " + read.shot());
+        helper.assertTrue(read.pos().equals(snapshot.pos()), "Position changed");
+        helper.assertTrue(read.orientation().equals(snapshot.orientation()), "Orientation changed");
+        helper.assertTrue(read.movement().equals(snapshot.movement()), "Movement changed");
+        helper.assertTrue(read.rawBoundingBoxes().equals(snapshot.rawBoundingBoxes()), "Bounding boxes changed");
+        helper.assertTrue(ShotData.fromNbt(shot.toNbt()).equals(shot), "Shot data NBT round trip failed");
+        helper.succeed();
+    }
+}
