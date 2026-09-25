@@ -14,6 +14,7 @@ import arekkuusu.grimoireofalice.api.sound.GrimoireSoundEvents;
 import arekkuusu.grimoireofalice.common.block.ModBlocks;
 import arekkuusu.grimoireofalice.common.block.tile.ModTiles;
 import arekkuusu.grimoireofalice.common.core.handler.ConfigHandler;
+import arekkuusu.grimoireofalice.common.entity.ModEntities;
 import arekkuusu.grimoireofalice.common.item.ModItems;
 import arekkuusu.grimoireofalice.common.item.crafting.ModRecipes;
 import arekkuusu.grimoireofalice.common.lib.LibMod;
@@ -38,6 +39,8 @@ public final class Alice {
 		ModTiles.register(modBus);
 		ModItems.register(modBus);
 		ModRecipes.register(modBus);
+		ModEntities.register(modBus);
+		ModParticles.register(modBus);
 		GrimoireSoundEvents.register(modBus);
 		ModPotions.register(modBus);
 		AliceCreativeTab.register(modBus);

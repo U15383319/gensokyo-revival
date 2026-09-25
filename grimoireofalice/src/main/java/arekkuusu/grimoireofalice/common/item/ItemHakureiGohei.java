@@ -1,0 +1,207 @@
+/*
+ * This class was created by <ArekkuusuJerii>. It's distributed as
+ * part of the Grimoire Of Alice Mod. Get the Source Code in github:
+ * https://github.com/ArekkuusuJerii/Grimoire-Of-Alice
+ *
+ * Grimoire Of Alice is Open Source and distributed under the
+ * Grimoire Of Alice license: https://github.com/ArekkuusuJerii/Grimoire-Of-Alice/blob/master/LICENSE.md
+ *
+ * Altered by TeamGensouSpark (2026): ported to Minecraft 1.20.1 and kekkai 2. See NOTICE.
+ */
+package arekkuusu.grimoireofalice.common.item;
+
+import arekkuusu.grimoireofalice.api.items.GoheiMode;
+import arekkuusu.grimoireofalice.api.sound.GrimoireSoundEvents;
+import arekkuusu.grimoireofalice.common.entity.EntityBarrier;
+import arekkuusu.grimoireofalice.common.entity.EntityHakureiOrb;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Reimu's gohei. Sneak and use it to switch between its modes:
+ * <ul>
+ *     <li>Passive: flying while held down, no fall damage, and swings teleport a few blocks ahead.</li>
+ *     <li>Aura manipulation: holding it down keeps everything around at bay.</li>
+ *     <li>Yin-yang orbs: holding it down grows an orb above, see {@link EntityHakureiOrb}.</li>
+ *     <li>Exploding and motion barriers: see {@link EntityBarrier}.</li>
+ *     <li>Offensive: strong against undead and arthropods.</li>
+ * </ul>
+ */
+public class ItemHakureiGohei extends Item {
+
+	private static final String MODE = "GoheiMode";
+
+	public ItemHakureiGohei(Item.Properties properties) {
+		super(properties);
+	}
+
+	public static GoheiMode getMode(ItemStack stack) {
+		return stack.getTag() == null ? GoheiMode.OFFENSIVE : GoheiMode.fromType(stack.getTag().getByte(MODE));
+	}
+
+	private static void nextMode(ItemStack stack) {
+		GoheiMode[] modes = GoheiMode.values();
+		stack.getOrCreateTag().putByte(MODE, modes[(getMode(stack).ordinal() + 1) % modes.length].getType());
+	}
+
+	private static Component modeName(GoheiMode mode) {
+		return Component.translatable("grimoire.tooltip.hakurei_gohei_mode_" + mode + ".name");
+	}
+
+	@Override
+	public Component getName(ItemStack stack) {
+		return Component.translatable(getDescriptionId(stack)).append(" :").append(modeName(getMode(stack)));
+	}
+
+	@Override
+	public boolean onDroppedByPlayer(ItemStack stack, Player player) {
+		return false;
+	}
+
+	@Override
+	public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+		if(entity instanceof Player player && getMode(stack) == GoheiMode.PASSIVE) {
+			if(!player.isShiftKeyDown() && player.isUsingItem()) {
+				Vec3 look = player.getLookAngle();
+				Vec3 motion = player.getDeltaMovement();
+				player.setDeltaMovement(
+						Math.abs(motion.x) < 0.5 ? 0.5 * look.x : motion.x,
+						Math.abs(motion.y) < 0.5 ? 0.5 * look.y : motion.y,
+						Math.abs(motion.z) < 0.5 ? 0.5 * look.z : motion.z);
+			} else if(!player.isShiftKeyDown()) {
+				player.setDeltaMovement(player.getDeltaMovement().multiply(1, 0.09, 1));
+			}
+			player.fallDistance = 0.0F;
+		}
+	}
+
+	@Override
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		ItemStack stack = player.getItemInHand(hand);
+		if(player.isShiftKeyDown()) {
+			nextMode(stack);
+			if(!level.isClientSide) {
+				player.displayClientMessage(Component.translatable("grimoire.tooltip.hakurei_gohei_mode_header.name")
+						.append(modeName(getMode(stack))), true);
+			}
+		} else {
+			player.startUsingItem(hand);
+			GoheiMode mode = getMode(stack);
+			if(mode == GoheiMode.YING_YANG_ORB) {
+				player.playSound(GrimoireSoundEvents.POWER_UP.get(), 0.1F, level.random.nextFloat() * 0.1F + 0.8F);
+				if(!level.isClientSide) {
+					level.addFreshEntity(new EntityHakureiOrb(level, player));
+				}
+			} else if((mode == GoheiMode.BARRIER_EXPLODE || mode == GoheiMode.BARRIER_MOTION) && !level.isClientSide) {
+				level.addFreshEntity(new EntityBarrier(level, player, mode));
+			}
+		}
+		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+	}
+
+	@Override
+	public void onUseTick(Level level, LivingEntity user, ItemStack stack, int count) {
+		if(getMode(stack) != GoheiMode.AURA_MANIPULATION) {
+			return;
+		}
+		for(LivingEntity mob : level.getEntitiesOfClass(LivingEntity.class, user.getBoundingBox().inflate(4.0D), e -> e != user)) {
+			Vec3 away = user.position().subtract(mob.position());
+			double scaling = 1 - away.length() / 4;
+			mob.setDeltaMovement(away.scale(-scaling * 1.2));
+			mob.fallDistance = 0.0F;
+			if(count % 4 == 0) {
+				level.addParticle(ParticleTypes.ENCHANTED_HIT, mob.getX() + (level.random.nextDouble() - 0.5D) * mob.getBbWidth(),
+						mob.getY() + level.random.nextDouble() * mob.getBbHeight() - 0.25D,
+						mob.getZ() + (level.random.nextDouble() - 0.5D) * mob.getBbWidth(),
+						(level.random.nextFloat() - 0.5D) * 0.2, -level.random.nextFloat(), (level.random.nextFloat() - 0.5D) * 0.2);
+			}
+		}
+	}
+
+	@Override
+	public boolean onEntitySwing(ItemStack stack, LivingEntity entity) {
+		if(entity instanceof Player player && !player.isShiftKeyDown()) {
+			if(getMode(stack) == GoheiMode.PASSIVE) {
+				Vec3 target = player.position().add(0, 1, 0).add(player.getLookAngle().scale(5F));
+				if(isSafe(player.level(), target)) {
+					if(player instanceof ServerPlayer serverPlayer) {
+						serverPlayer.teleportTo(target.x, target.y, target.z);
+					}
+					stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(p.getUsedItemHand()));
+				}
+			}
+			player.getCooldowns().addCooldown(this, 10);
+		}
+		return super.onEntitySwing(stack, entity);
+	}
+
+	@Override
+	public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
+		if(entity instanceof Player player && !player.isShiftKeyDown() && getMode(stack) != GoheiMode.PASSIVE) {
+			player.swing(player.getMainHandItem() == stack ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
+			player.getCooldowns().addCooldown(this, 10);
+		}
+	}
+
+	@Override
+	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+		if(getMode(stack) == GoheiMode.OFFENSIVE) {
+			ParticleOptions particle;
+			if(target.getMobType() == MobType.UNDEAD) {
+				particle = ParticleTypes.ENCHANTED_HIT;
+				target.hurt(attacker.damageSources().thorns(attacker), 20);
+			} else if(target.getMobType() == MobType.ARTHROPOD) {
+				particle = ParticleTypes.LARGE_SMOKE;
+				target.hurt(attacker.damageSources().thorns(attacker), 10);
+			} else {
+				particle = ParticleTypes.HEART;
+				target.hurt(attacker.damageSources().magic(), 5);
+			}
+			if(attacker.level() instanceof ServerLevel server) {
+				server.sendParticles(particle, target.getX(), target.getY() + 1, target.getZ(), 1, 0, 0, 0, 0);
+			}
+		} else {
+			stack.hurtAndBreak(1, attacker, e -> e.broadcastBreakEvent(e.getUsedItemHand()));
+		}
+		return true;
+	}
+
+	private static boolean isSafe(Level level, Vec3 pos) {
+		if(pos.y < level.getMinBuildHeight()) {
+			return false;
+		}
+		BlockState state = level.getBlockState(BlockPos.containing(pos));
+		return state.isAir() || state.canBeReplaced();
+	}
+
+	@Override
+	public UseAnim getUseAnimation(ItemStack stack) {
+		return UseAnim.BOW;
+	}
+
+	@Override
+	public int getUseDuration(ItemStack stack) {
+		return 500;
+	}
+
+	@Override
+	public int getEnchantmentValue() {
+		return 0;
+	}
+}

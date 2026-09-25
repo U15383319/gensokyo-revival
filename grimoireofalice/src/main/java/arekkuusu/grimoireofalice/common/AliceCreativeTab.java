@@ -10,6 +10,7 @@
  */
 package arekkuusu.grimoireofalice.common;
 
+import arekkuusu.grimoireofalice.common.item.ItemNazrinStick;
 import arekkuusu.grimoireofalice.common.item.ModItems;
 import arekkuusu.grimoireofalice.common.lib.LibMod;
 import net.minecraft.core.registries.Registries;
@@ -47,7 +48,15 @@ public final class AliceCreativeTab {
 				}
 				// Anything not listed goes at the end
 				ModItems.all().forEach(item -> added.add(item.get()));
-				added.forEach(output::accept);
+				for(Item item : added) {
+					if(item instanceof ItemNazrinStick) {
+						// Two shapes of dowsing rod
+						output.accept(ItemNazrinStick.withType(item, (byte) 0));
+						output.accept(ItemNazrinStick.withType(item, (byte) 1));
+					} else {
+						output.accept(item);
+					}
+				}
 			})
 			.build());
 
