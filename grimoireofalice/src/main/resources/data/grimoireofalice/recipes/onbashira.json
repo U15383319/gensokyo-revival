@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "grimoireofalice",
+  "category": "misc",
+  "pattern": [
+    "RLR",
+    "PGP"
+  ],
+  "key": {
+    "G": {
+      "item": "grimoireofalice:compact_stone"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "R": {
+      "item": "grimoireofalice:shimenawa"
+    },
+    "P": {
+      "item": "grimoireofalice:shide"
+    }
+  },
+  "result": {
+    "item": "grimoireofalice:onbashira"
+  }
+}

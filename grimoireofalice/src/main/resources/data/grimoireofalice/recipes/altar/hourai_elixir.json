@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "minecraft:dragon_egg"
+    },
+    {
+      "item": "grimoireofalice:orb_elixir"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "minecraft:flower_pot"
+    },
+    {
+      "item": "minecraft:flower_pot"
+    },
+    {
+      "item": "minecraft:flower_pot"
+    },
+    {
+      "item": "minecraft:flower_pot"
+    },
+    {
+      "item": "minecraft:flower_pot"
+    },
+    {
+      "item": "minecraft:flower_pot"
+    },
+    {
+      "item": "minecraft:flower_pot"
+    },
+    {
+      "item": "minecraft:flower_pot"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:hourai_elixir"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "grimoireofalice",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "G G",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "grimoireofalice:compact_stone"
+    },
+    "I": {
+      "item": "minecraft:glowstone"
+    },
+    "G": {
+      "tag": "forge:glass/colorless"
+    }
+  },
+  "result": {
+    "item": "grimoireofalice:stone_sphere"
+  }
+}

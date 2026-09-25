@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "grimoireofalice",
+  "category": "misc",
+  "pattern": [
+    "L L",
+    "LCL",
+    "LLL"
+  ],
+  "key": {
+    "C": {
+      "tag": "forge:chests/wooden"
+    },
+    "L": {
+      "item": "grimoireofalice:hardened_leather"
+    }
+  },
+  "result": {
+    "item": "grimoireofalice:spellcard_pouch"
+  }
+}

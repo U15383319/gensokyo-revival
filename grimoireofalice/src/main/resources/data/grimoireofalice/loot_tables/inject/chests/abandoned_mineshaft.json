@@ -1,0 +1,19 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "weight": 4,
+          "name": "grimoireofalice:shroom_powder_black"
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 35
+        }
+      ]
+    }
+  ]
+}

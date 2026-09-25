@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "Grimoire Of Alice License"
+issueTrackerURL = "https://github.com/ArekkuusuJerii/Grimoire-Of-Alice/issues"
+
+[[mods]]
+modId = "grimoireofalice"
+version = "${goa_version}"
+displayName = "Grimoire of Alice"
+authors = "ArekkuusuJerii"
+credits = "Ported to 1.20.1 by TeamGensouSpark. Danmaku by kekkai (DanmakuCore by Katrix)."
+logoFile = "grimoireofalice_logo.png"
+description = '''
+Adds items from the Touhou Project series to Minecraft.
+This is an altered version of Grimoire of Alice, see NOTICE.
+'''
+
+[[dependencies.grimoireofalice]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.grimoireofalice]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.grimoireofalice]]
+modId = "kekkai"
+mandatory = true
+versionRange = "${kekkai_version_range}"
+ordering = "AFTER"
+side = "BOTH"

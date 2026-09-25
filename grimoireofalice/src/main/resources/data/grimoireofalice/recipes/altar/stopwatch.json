@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "minecraft:clock"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "grimoireofalice:nether_shard"
+    },
+    {
+      "item": "grimoireofalice:time_orb"
+    },
+    {
+      "item": "grimoireofalice:time_orb"
+    },
+    {
+      "item": "grimoireofalice:time_orb"
+    },
+    {
+      "item": "grimoireofalice:time_orb"
+    },
+    {
+      "item": "grimoireofalice:time_orb"
+    },
+    {
+      "item": "grimoireofalice:time_orb"
+    },
+    {
+      "item": "grimoireofalice:time_orb"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:stopwatch"
+  }
+}

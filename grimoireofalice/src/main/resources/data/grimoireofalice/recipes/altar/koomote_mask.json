@@ -1,0 +1,26 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:mask"
+    },
+    {
+      "item": "grimoireofalice:nether_shard"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "tag": "forge:dyes/black"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:koomote_mask"
+  }
+}

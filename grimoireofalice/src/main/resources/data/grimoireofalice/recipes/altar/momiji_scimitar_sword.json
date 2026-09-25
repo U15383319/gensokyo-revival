@@ -1,0 +1,32 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:tamahagane_steel"
+    },
+    {
+      "item": "grimoireofalice:tamahagane_steel"
+    },
+    {
+      "item": "grimoireofalice:tamahagane_steel"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:momiji_scimitar_sword"
+  }
+}

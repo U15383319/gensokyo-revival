@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "grimoireofalice:hihiirokane_ore"
+  },
+  "result": "grimoireofalice:hihiirokane",
+  "experience": 5.0,
+  "cookingtime": 200
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "grimoireofalice",
+  "category": "misc",
+  "pattern": [
+    "HHH",
+    "HPH",
+    "HHH"
+  ],
+  "key": {
+    "H": {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    "P": {
+      "item": "grimoireofalice:paste"
+    }
+  },
+  "result": {
+    "item": "grimoireofalice:mask"
+  }
+}

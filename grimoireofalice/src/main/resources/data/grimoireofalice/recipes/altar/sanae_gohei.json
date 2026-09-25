@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "tag": "forge:rods/wooden"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "tag": "forge:rods/wooden"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:sanae_gohei"
+  }
+}

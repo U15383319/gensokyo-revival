@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "grimoireofalice",
+  "category": "misc",
+  "pattern": [
+    "A A",
+    "LSL",
+    "A A"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "A": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "item": "grimoireofalice:hardened_leather"
+  }
+}

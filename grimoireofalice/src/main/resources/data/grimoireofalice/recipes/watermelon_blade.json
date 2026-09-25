@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "grimoireofalice",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    " M ",
+    "MS "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:melon_slice"
+    },
+    "S": {
+      "tag": "forge:rods/wooden"
+    }
+  },
+  "result": {
+    "item": "grimoireofalice:watermelon_blade"
+  }
+}

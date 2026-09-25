@@ -1,0 +1,32 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:spiritual_strike_talisman"
+  }
+}

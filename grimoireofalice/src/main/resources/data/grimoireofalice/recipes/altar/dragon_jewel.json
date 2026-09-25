@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "minecraft:dragon_head"
+    },
+    {
+      "item": "grimoireofalice:nether_shard"
+    },
+    {
+      "item": "grimoireofalice:nether_shard"
+    },
+    {
+      "item": "grimoireofalice:nether_shard"
+    },
+    {
+      "item": "grimoireofalice:nether_shard"
+    },
+    {
+      "item": "grimoireofalice:nether_shard"
+    },
+    {
+      "item": "grimoireofalice:nether_shard"
+    },
+    {
+      "item": "grimoireofalice:nether_shard"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:dragon_jewel"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    },
+    {
+      "item": "grimoireofalice:dragon_scale"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:dragon_stone"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:hihiirokane"
+    },
+    {
+      "item": "grimoireofalice:hihiirokane"
+    },
+    {
+      "item": "grimoireofalice:hihiirokane"
+    },
+    {
+      "tag": "forge:rods/wooden"
+    },
+    {
+      "item": "minecraft:poppy"
+    },
+    {
+      "item": "grimoireofalice:hihiirokane"
+    },
+    {
+      "item": "grimoireofalice:hihiirokane"
+    },
+    {
+      "item": "grimoireofalice:hihiirokane"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:roukanken"
+  }
+}

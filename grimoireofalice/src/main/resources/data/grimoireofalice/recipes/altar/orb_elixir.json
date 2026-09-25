@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "grimoireofalice:shroom_red"
+    },
+    {
+      "item": "grimoireofalice:shroom_red"
+    },
+    {
+      "item": "grimoireofalice:shroom_red"
+    },
+    {
+      "item": "grimoireofalice:shroom_red"
+    },
+    {
+      "item": "grimoireofalice:shroom_red"
+    },
+    {
+      "item": "grimoireofalice:shroom_red"
+    },
+    {
+      "item": "grimoireofalice:shroom_red"
+    },
+    {
+      "item": "grimoireofalice:shroom_red"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:orb_elixir"
+  }
+}

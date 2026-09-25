@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "minecraft:gray_wool"
+    },
+    {
+      "item": "minecraft:gray_wool"
+    },
+    {
+      "item": "minecraft:gray_wool"
+    },
+    {
+      "item": "minecraft:gray_wool"
+    },
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:marisa_hat"
+  }
+}

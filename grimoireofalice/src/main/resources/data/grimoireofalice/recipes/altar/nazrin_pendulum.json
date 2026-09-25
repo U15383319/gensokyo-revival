@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "tag": "forge:glass/cyan"
+    },
+    {
+      "tag": "forge:glass/cyan"
+    },
+    {
+      "tag": "forge:glass/cyan"
+    },
+    {
+      "tag": "forge:glass/cyan"
+    },
+    {
+      "tag": "forge:glass/cyan"
+    },
+    {
+      "tag": "forge:glass/cyan"
+    },
+    {
+      "item": "minecraft:end_crystal"
+    },
+    {
+      "item": "minecraft:daylight_detector"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:nazrin_pendulum"
+  }
+}

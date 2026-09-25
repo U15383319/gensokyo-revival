@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "minecraft:sea_lantern"
+    },
+    {
+      "item": "minecraft:sea_lantern"
+    },
+    {
+      "item": "minecraft:sea_lantern"
+    },
+    {
+      "item": "minecraft:sea_lantern"
+    },
+    {
+      "item": "minecraft:sea_lantern"
+    },
+    {
+      "item": "minecraft:sea_lantern"
+    },
+    {
+      "item": "minecraft:sea_lantern"
+    },
+    {
+      "item": "minecraft:sea_lantern"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:shou_lamp"
+  }
+}

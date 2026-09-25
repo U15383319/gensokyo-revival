@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "grimoireofalice",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    "CHC"
+  ],
+  "key": {
+    "F": {
+      "item": "grimoireofalice:heavenly_peach"
+    },
+    "H": {
+      "item": "minecraft:leather_helmet"
+    },
+    "C": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "item": "grimoireofalice:tenshi_hat"
+  }
+}

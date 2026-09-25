@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "minecraft:chainmail_chestplate"
+    },
+    {
+      "item": "minecraft:leather_chestplate"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:rabbit_hide"
+    },
+    {
+      "item": "minecraft:rabbit_hide"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    },
+    {
+      "item": "minecraft:rabbit_hide"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    },
+    {
+      "item": "minecraft:rabbit_hide"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:fire_robe"
+  }
+}

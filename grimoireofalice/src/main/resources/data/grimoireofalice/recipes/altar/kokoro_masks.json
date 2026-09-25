@@ -1,0 +1,41 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:fox_mask"
+    },
+    {
+      "item": "grimoireofalice:fuku_no_kami_mask"
+    },
+    {
+      "item": "grimoireofalice:hannya_mask"
+    },
+    {
+      "item": "grimoireofalice:hyottoko_mask"
+    },
+    {
+      "item": "grimoireofalice:koomote_mask"
+    },
+    {
+      "item": "grimoireofalice:uba_mask"
+    },
+    {
+      "item": "grimoireofalice:monkey_mask"
+    },
+    {
+      "item": "grimoireofalice:raiden_mask"
+    },
+    {
+      "item": "grimoireofalice:mask_of_hope"
+    },
+    {
+      "item": "grimoireofalice:mask"
+    },
+    {
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:kokoro_masks"
+  }
+}

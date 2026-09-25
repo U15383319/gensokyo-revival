@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:tamahagane_steel"
+    },
+    {
+      "item": "grimoireofalice:tamahagane_steel"
+    },
+    {
+      "item": "grimoireofalice:tamahagane_steel"
+    },
+    {
+      "item": "grimoireofalice:tamahagane_steel"
+    },
+    {
+      "item": "grimoireofalice:tamahagane_steel"
+    },
+    {
+      "item": "grimoireofalice:tamahagane_steel"
+    },
+    {
+      "item": "grimoireofalice:tamahagane_steel"
+    },
+    {
+      "item": "grimoireofalice:tamahagane_steel"
+    },
+    {
+      "tag": "minecraft:leaves"
+    },
+    {
+      "tag": "minecraft:leaves"
+    },
+    {
+      "tag": "minecraft:leaves"
+    },
+    {
+      "tag": "minecraft:leaves"
+    },
+    {
+      "tag": "minecraft:leaves"
+    },
+    {
+      "tag": "minecraft:leaves"
+    },
+    {
+      "tag": "minecraft:leaves"
+    },
+    {
+      "tag": "minecraft:leaves"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:maple_leaf_shield"
+  }
+}

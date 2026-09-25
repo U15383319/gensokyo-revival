@@ -1,0 +1,32 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:substitute_jizo"
+  }
+}

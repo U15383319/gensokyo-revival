@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "grimoireofalice:item/jeweled_hourai_3"
+  }
+}

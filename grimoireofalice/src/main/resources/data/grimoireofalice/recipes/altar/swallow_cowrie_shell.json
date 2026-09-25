@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:cowrie_shell"
+    },
+    {
+      "item": "grimoireofalice:swallow_egg"
+    },
+    {
+      "item": "grimoireofalice:cowrie_shell"
+    },
+    {
+      "item": "grimoireofalice:swallow_egg"
+    },
+    {
+      "item": "grimoireofalice:swallow_egg"
+    },
+    {
+      "item": "grimoireofalice:cowrie_shell"
+    },
+    {
+      "item": "grimoireofalice:swallow_egg"
+    },
+    {
+      "item": "grimoireofalice:cowrie_shell"
+    },
+    {
+      "item": "minecraft:bone_block"
+    },
+    {
+      "item": "minecraft:bone_block"
+    },
+    {
+      "item": "minecraft:bone_block"
+    },
+    {
+      "item": "minecraft:bone_block"
+    },
+    {
+      "item": "minecraft:bone_block"
+    },
+    {
+      "item": "minecraft:bone_block"
+    },
+    {
+      "item": "minecraft:bone_block"
+    },
+    {
+      "item": "minecraft:bone_block"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:swallow_cowrie_shell"
+  }
+}

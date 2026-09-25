@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:hihiirokane"
+    },
+    {
+      "item": "grimoireofalice:hihiirokane"
+    },
+    {
+      "item": "grimoireofalice:hihiirokane"
+    },
+    {
+      "item": "grimoireofalice:hihiirokane"
+    },
+    {
+      "item": "grimoireofalice:hihiirokane"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:sacred_sword_of_toyosatomimi"
+  }
+}

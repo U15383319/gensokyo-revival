@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "minecraft:elytra"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    },
+    {
+      "item": "grimoireofalice:black_feather"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:utsuho_wings"
+  }
+}

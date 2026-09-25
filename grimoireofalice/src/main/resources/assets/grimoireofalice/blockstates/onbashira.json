@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "piece=lower": {
+      "model": "grimoireofalice:block/onbashira_lower"
+    },
+    "piece=middle": {
+      "model": "grimoireofalice:block/onbashira_middle"
+    },
+    "piece=top": {
+      "model": "grimoireofalice:block/onbashira_top"
+    },
+    "piece=none": {
+      "model": "grimoireofalice:block/onbashira_none"
+    }
+  }
+}

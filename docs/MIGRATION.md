@@ -148,9 +148,34 @@ rework 分支的实际完成度比预期低：渲染器只画两颗写死的测�
 
 移植过程中发现并修复了 kekkai 的一个性能问题：长条弹幕的碰撞检测原先按"能包住任意朝向的立方体"搜索，Master Spark 长到 200 多格时，每 tick 要检查数千万个方块。现在把碰撞盒沿长轴切段，每段单独搜索。
 
-### 阶段 4：Grimoire of Alice
+### 阶段 4：Grimoire of Alice（进行中）
 
-GoA 共 293 个文件，其中只有 46 个用到弹幕库。不涉及弹幕的物品、方块、实体可以和阶段 2 并行迁移。
+子项目 `grimoireofalice/`，modid 和包名 `arekkuusu.grimoireofalice` 不变，版本 `4.0.0-alpha.1`，依赖 kekkai。
+GoA 许可证要求注明作者并标出修改，所以子项目带有原 `LICENSE.md` 和列出改动的 `NOTICE`，每个移植后的源文件头部也保留原作者声明，并注明已修改。
+
+资源由脚本从 1.12 版转换：贴图目录 `items/blocks` → `item/block`，.lang → JSON（新的翻译键），物品模型的 predicate 改成带命名空间的小写名（如 `grimoireofalice:taking_photo`），
+矿物词典 → 标签，`data` 元数据 → 拆分后的物品，动画贴图的 `.mcmeta` 去掉了 1.12 能容忍的多余逗号，`textures/model/block` 通过 `assets/minecraft/atlases/blocks.json` 加入方块图集。
+
+| 批次 | 内容 | 状态 |
+|---|---|---|
+| A | 骨架、资源、方块（含小神社祭坛与石球）、材料、食物、面具、帽子与护甲、不依赖实体的武器、创造标签页、箱子/钓鱼战利品 | ✅ |
+| B | 实体（阴阳玉、魔法阵、云山拳头、隙间等 21 个）及依赖它们的物品 | ⏳ |
+| C | 客户端：25 个 ModelBase 模型（帽子、面具、翅膀等）→ LayerDefinition，实体渲染，粒子，祭坛光束 | ⏳ |
+| D | 弹幕与符卡物品（乐器、天狗扇、莱瓦汀、相机等），GoA 的弹幕形状/子实体/变体 | ⏳ |
+| E | 蓬莱人与万宝槌 capability、飞行物品、事件、网络包、魔理沙帽子的 GUI | ⏳ |
+| F | JEI（祭坛配方、说明）、成就 → 进度、世界生成（矿石、蘑菇、巨石） | ⏳ |
+| G | 恢复 GoP 的「明珠暗投」 | ⏳ |
+
+批次 A 尚未移植的物品先注册为普通物品（有贴图和名字，没有行为），在对应批次换成正式的类。
+
+与 1.12 版的差异：
+- 元数据物品被拆分：16 色的蘑菇和蘑菇粉变成 `shroom_<颜色>` / `shroom_powder_<颜色>`（`silver` 改名 `light_gray`）。旧配方把蘑菇的颜色顺序和染料的颜色顺序弄混了（例如淡蓝色蘑菇磨出棕色粉），现在同色对应。
+- 祭坛配方从代码注册改为数据包配方 `grimoireofalice:altar`（`data/grimoireofalice/recipes/altar/`），月相、维度、雨天、雷雨条件写在 `condition` 里。1.12 配置里默认关闭的配方（简易 UFO、阿燐的头骨、妖怪书）没有生成。合成配置开关因此去掉，想改配方用数据包。
+- 小神社以前只在区块加载时查找周围的石球，之后放的石球要重新加载区块才算数；现在每次合成时查找。合成成功会播放原来没用上的 `crafting_spell` 音效。
+- Forge 删掉了 `ISpecialArmor`，改为 `LivingHurtEvent` 里调用护甲自己的 `ISpecialArmor` 接口：面具的弱点伤害（受到十倍伤害，面具也掉十倍耐久）、心的面具的伤害吸收、火鼠皮衣、八坂的注连绳。
+- 楼观剑和幽灵船锚的冲刺伤害改为在服务端根据玩家实际移动的距离判断（玩家的运动在客户端计算，服务端拿不到 1.12 用的 motion）。
+- 治愈护符按满时长也会生效（1.12 只有提前松开才治疗）；觉之眼闭合时让怪物清除仇恨（1.12 调用了一个无效的方法）；核能靴原本想检查手持核能棒，实际检查的是手上有无物品，保持后者。
+- 村庄铁匠箱子在 1.14 拆分了，原来塞进铁匠箱子的战利品现在放在武器匠箱子里。
 
 ## 开发
 
@@ -163,4 +188,5 @@ JAVA_HOME=D:/Software/jdk/jdk17 ./gradlew :kekkai:build -Porg.gradle.java.instal
 - 运行客户端：`./gradlew :kekkai:runClient`，创造模式物品栏的 Kekkai 标签页里有调试杖（右键发射一圈球弹，潜行右键发射符札）。
 - 运行 GameTest：`./gradlew :kekkai:runGameTestServer`（注意：测试结构的地板在相对坐标 y=1，站在地上的实体放在 y=2）
 - GoP：`./gradlew :grimoireofpatchouli:runClient`（同时加载 kekkai 和 JEI）、`:grimoireofpatchouli:runGameTestServer`、`:grimoireofpatchouli:runShowcase`（依次宣言每张 GoP 符卡并截图）
+- GoA：`./gradlew :grimoireofalice:runGameTestServer`（祭坛配方、小神社合成、蘑菇、面具等）、`:grimoireofalice:runShowcase`（摆出所有方块，并把所有物品放进展示框墙，截图到 `grimoireofalice/run-showcase/screenshots/`）
 - 渲染截图：`./gradlew :kekkai:runShowcase`，自动建一个超平坦世界，在面前摆一排弹幕，从 4 个角度截图，再拍符卡、东方道具、HUD 和物品图标到 `kekkai/run-showcase/screenshots/` 后退出。代码在 `kekkai/src/devtools`，不会打进发布的 jar。

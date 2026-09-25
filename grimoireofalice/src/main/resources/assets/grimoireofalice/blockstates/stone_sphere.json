@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "grimoireofalice:block/stone_sphere"
+    },
+    "facing=south": {
+      "model": "grimoireofalice:block/stone_sphere",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "grimoireofalice:block/stone_sphere",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "grimoireofalice:block/stone_sphere",
+      "y": 270
+    }
+  }
+}

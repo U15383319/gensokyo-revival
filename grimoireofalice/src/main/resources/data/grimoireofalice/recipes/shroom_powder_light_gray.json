@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "grimoireofalice",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:mortar_n_pestle"
+    },
+    {
+      "item": "grimoireofalice:shroom_light_gray"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:shroom_powder_light_gray"
+  }
+}

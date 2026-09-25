@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "grimoireofalice",
+  "category": "misc",
+  "pattern": [
+    "G  ",
+    " P ",
+    "  G"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "P": {
+      "item": "grimoireofalice:solidified_paper"
+    }
+  },
+  "result": {
+    "item": "grimoireofalice:spiritual_strike_talisman"
+  }
+}

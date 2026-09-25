@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:kanako_shimenawa"
+  }
+}

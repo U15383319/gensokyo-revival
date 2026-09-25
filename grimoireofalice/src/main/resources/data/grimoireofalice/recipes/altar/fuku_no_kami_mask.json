@@ -1,0 +1,30 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:mask"
+    },
+    {
+      "item": "grimoireofalice:nether_shard"
+    },
+    {
+      "item": "grimoireofalice:hardened_leather"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "tag": "forge:dyes/orange"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:fuku_no_kami_mask"
+  },
+  "condition": {
+    "type": "dimension",
+    "dimension": "minecraft:the_end"
+  }
+}

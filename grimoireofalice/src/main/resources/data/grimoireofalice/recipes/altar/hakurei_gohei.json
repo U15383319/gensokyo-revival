@@ -1,0 +1,56 @@
+{
+  "type": "grimoireofalice:altar",
+  "ingredients": [
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:shimenawa"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    },
+    {
+      "item": "grimoireofalice:solidified_paper"
+    }
+  ],
+  "result": {
+    "item": "grimoireofalice:hakurei_gohei"
+  }
+}

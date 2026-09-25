@@ -1,0 +1,24 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "weight": 4,
+          "name": "grimoireofalice:orin_skull"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 5,
+          "name": "grimoireofalice:ibuki_gourd"
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "grimoireofalice:block/dragon_stone"
+    },
+    "facing=south": {
+      "model": "grimoireofalice:block/dragon_stone",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "grimoireofalice:block/dragon_stone",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "grimoireofalice:block/dragon_stone",
+      "y": 270
+    }
+  }
+}

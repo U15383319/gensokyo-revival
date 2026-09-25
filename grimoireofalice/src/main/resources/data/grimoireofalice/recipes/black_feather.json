@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "grimoireofalice",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ASA",
+    "AAA"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:feather"
+    },
+    "A": {
+      "tag": "forge:dyes/black"
+    }
+  },
+  "result": {
+    "item": "grimoireofalice:black_feather"
+  }
+}

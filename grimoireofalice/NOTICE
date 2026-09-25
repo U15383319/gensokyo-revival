@@ -1,0 +1,30 @@
+Grimoire Of Alice
+Created by ArekkuusuJerii
+https://github.com/ArekkuusuJerii/Grimoire-Of-Alice
+
+Grimoire Of Alice is distributed under the Grimoire Of Alice License, see
+LICENSE.md. This copy is an altered version, as the license's Attribution
+clause asks to indicate.
+
+Alterations by TeamGensouSpark (2026):
+  - Ported from Minecraft 1.12.2 / Forge 14.23 to Minecraft 1.20.1 / Forge 47.
+    Most classes were rewritten against the new game and Forge APIs.
+  - DanmakuCore and Mirror were replaced by kekkai 2.x, a Java rewrite of them.
+    The danmaku, spellcard and Touhou character code was adapted to it.
+  - Metadata items and blocks were flattened: the 16 shrooms and shroom powders
+    are now separate items and blocks named after their dye colour, like
+    grimoireofalice:shroom_red and grimoireofalice:shroom_powder_red.
+  - A shroom is now ground into the powder of its own colour. The 1.12.2 recipes
+    mixed up the colour orders of shroom and powder.
+  - The altar recipes moved from code to data pack recipes of the type
+    grimoireofalice:altar. The config switches for single recipes were removed,
+    recipes are changed with data packs instead. The recipes the 1.12.2 config
+    turned off by default were left out.
+  - Ore dictionary entries became tags, achievements became advancements, chest
+    loot is injected with a global loot modifier, and the lang files were
+    converted to JSON with the new translation keys.
+  - The Grimoire Of Alice API (arekkuusu.grimoireofalice.api) was changed along
+    with the rest of the mod, so it is not the verbatim 1.12.2 API.
+
+This project is open source, as the license's Copyleft clause requires, and is
+distributed free of charge.

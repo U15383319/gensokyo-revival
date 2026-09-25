@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "grimoireofalice:shroom_powder_black",
+    "grimoireofalice:shroom_powder_red",
+    "grimoireofalice:shroom_powder_green",
+    "grimoireofalice:shroom_powder_brown",
+    "grimoireofalice:shroom_powder_blue",
+    "grimoireofalice:shroom_powder_purple",
+    "grimoireofalice:shroom_powder_cyan",
+    "grimoireofalice:shroom_powder_light_gray",
+    "grimoireofalice:shroom_powder_gray",
+    "grimoireofalice:shroom_powder_pink",
+    "grimoireofalice:shroom_powder_lime",
+    "grimoireofalice:shroom_powder_yellow",
+    "grimoireofalice:shroom_powder_light_blue",
+    "grimoireofalice:shroom_powder_magenta",
+    "grimoireofalice:shroom_powder_orange",
+    "grimoireofalice:shroom_powder_white"
+  ]
+}
