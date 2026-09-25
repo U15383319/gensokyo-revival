@@ -70,10 +70,40 @@ rework 分支的实际完成度比预期低：渲染器只画两颗写死的测�
 | `SubEntity.subEntityTick(state): DanmakuUpdate` | `SubEntity.tick(Danmaku)`，直接修改，需要时 `kill()` / `markDirty()` |
 | `DanmakuUpdate.empty` | `danmaku.kill()` |
 | `ConfigHandler.danmaku.danmakuLevel` / `EnumDanmakuLevel` | `KekkaiConfig.COMMON.danmakuLevel` / `KekkaiConfig.DanmakuLevel` |
+| `MathUtil`（`helper` 包） | `io.github.teamgensouspark.kekkai.math.MathUtil` |
+| `new ShapeWide(template, ...)` 等 `impl.shape.*` | `Shapes.wide(template, ...)` 等，返回 `Shape` |
+| `ShapeResult.spawnedDanmaku`（`Set[DanmakuState]`） | `ShapeResult.spawnedDanmaku()`（`List<Danmaku>`，**尚未生成**） |
+| `ShapeHandler.createShape(shape, entity)` | 相同，返回可 `cancel()` 的 `ShapeHandler.Entry` |
+| `scalastuff.DanmakuCreationHelper.createXxxShot(...)` | `danmaku.DanmakuCreationHelper.createXxxShot(...)`，返回 `List<Danmaku>` |
+| `DanmakuHelper.removeDanmaku(entity, range, RemoveMode.Enemy, true)` | `DanmakuHelper.removeDanmaku(entity, range, RemoveMode.ENEMY, true)` |
+| `LibSubEntities.FIRE` / `SHIFTING_RAINBOW` … | `KekkaiSubEntities.FIRE.get()` / `SHIFTING_RAINBOW.get()` … |
+| `TouhouCharacter` / `TouhouSpecies`（`entity.living` 包） | `io.github.teamgensouspark.kekkai.character.*`，名称不变 |
+| `Spellcard` / `SpellcardEntity` / `EntitySpellcard` | `io.github.teamgensouspark.kekkai.spellcard.*`，**三者名称与分工不变** |
+| `SpellcardEntity.onSpellcardUpdate()`、`time`、`user`、`target` | 相同；`user` → `getUser()`，`target` 为 `@Nullable` |
+| `TouhouHelper.declareSpellcard(...)`（`Option` 参数） | `TouhouHelper.declareSpellcard(...)`（`@Nullable` 参数，返回 `Optional`） |
+| `IDanmakuCoreData` / `CapabilityDanCoreDataJ.CORE_DATA` | `DanmakuCoreData` / `TouhouHelper.getDanmakuCoreData(entity)` |
+| `EntityFallingData` + `FallingDataTypes.power` | `FallingDataEntity` + `DataType.POWER`，或 `TouhouHelper.createPower(...)` |
+| `ItemSpellcard.createStack(card)` / `ItemDanmaku.createStack(variant)` | 相同 |
+| `DanmakuVariantGeneric.withSpeed(name, shot, speed)` | `DanmakuVariant.withSpeed(shotSupplier, speed)`，名称由注册 id 决定 |
+| `PhaseType` / `Phase` / `PhaseManager` | `io.github.teamgensouspark.kekkai.phase.*`；阶段挂在任意 `Mob` 上，或继承 `DanmakuMob` |
+| `DanmakuHitBehavior` capability | `DanmakuHitEntityEvent`（Forge 事件总线） |
+
+旧 kekkai 1.x 的便捷 API（GPL-3，未复制代码，按功能重新设计）：
+
+| 旧 kekkai | 新 kekkai |
+|---|---|
+| `DanmakuBuilder.getBuilderWithEntity(entity)` | `DanmakuTemplate.builder().setUser(entity)` |
+| `KekkaiHelper.applyTargetWithSpellcard(builder, spellcard)` | `spellcardEntity.danmakuBuilder()`，已填好使用者、来源和朝向目标的方向 |
+| `KekkaiDanmakuCreationHelper` | `DanmakuCreationHelper`（原生支持 `int`/`float`，无需装箱类型） |
+| `SpellCardBase(name, Class<T>, character)`（反射创建） | `SimpleSpellcard.builder(character).level(..).endTime(..).factory(MySpellcardEntity::new)` 或 `.onUpdate(card -> ...)` |
+| `TouhouExCharacter` | 并入 `TouhouCharacter`（补充到 TH18.5） |
+| `AtomColors` | `io.github.teamgensouspark.kekkai.lib.AtomColors`，常量名相同 |
+| `TrackingTargetSubEntity` | `KekkaiSubEntities.HOMING`（可用 `homing_turn` 属性限制转向速度） |
+| `KekkaiHelper.spawnTouhouScore/Capacity(...)` | `TouhouHelper.createScoreGreen/createPower/...` + `level.addFreshEntity` |
 
 ## 路线图
 
-### 阶段 1：kekkai 核心（进行中）
+### 阶段 1：kekkai 核心
 
 - [x] 工作区与构建（多项目 Gradle，ForgeGradle 6）
 - [x] 数学库、弹幕数据类型、注册表
@@ -86,13 +116,15 @@ rework 分支的实际完成度比预期低：渲染器只画两颗写死的测�
 
 ### 阶段 2：kekkai 玩法层
 
-- [ ] 弹幕形状（shape：ring、wide、circle、sphere、arrow 等）
-- [ ] 其余内置 SubEntity（fire、explosion、teleport、danmaku_explosion、rainbow、shifting_rainbow）
-- [ ] 符卡（Spellcard / SpellcardEntity / EntitySpellcard / ItemSpellcard）和符卡 HUD
-- [ ] 东方角色与阶段（TouhouCharacter、TouhouSpecies、Phase、PhaseManager）
-- [ ] DanmakuCoreData（power、score、lives、bombs）
-- [ ] DanmakuVariant、ItemDanmaku
-- [ ] 旧 kekkai 的便捷 API（按设计重写，不复制 GPL 代码）
+- [x] 弹幕阵型：13 种内置阵型、`ShapeHandler`、`DanmakuCreationHelper`
+- [x] 内置 SubEntity：fire、explosion、teleport、danmaku_explosion、rainbow、shifting_rainbow，另加 homing
+- [x] 符卡：`Spellcard` / `SpellcardEntity` / `EntitySpellcard` / `ItemSpellcard`、`SimpleSpellcard`、符卡名 HUD、示例符卡「迷津慈航斩」
+- [x] 东方角色与种族（173 个角色，补充到 TH18.5），阶段系统（`PhaseManager`、4 种内置阶段、`DanmakuMob`）
+- [x] `DanmakuCoreData`（power、score、残机、bomb）、残机复活、东方道具掉落物、左下角 HUD
+- [x] `DanmakuVariant`（25 种）、`ItemDanmaku`（6 种阵型），物品图标按 NBT 选择模型
+- [x] 旧 kekkai 便捷 API 的对应功能（见上方对照表）
+- [ ] 老 DC 的 Boss 相关：悬浮移动 AI、Boss 血条（GoA/GoP 未使用，需要时再做）
+- [ ] 东方音效（老 DC 的音效文件来源不明，暂用原版音效）
 
 ### 阶段 3：Grimoire of Patchouli
 
@@ -111,5 +143,5 @@ JAVA_HOME=D:/Software/jdk/jdk17 ./gradlew :kekkai:build -Porg.gradle.java.instal
 ```
 
 - 运行客户端：`./gradlew :kekkai:runClient`，创造模式物品栏的 Kekkai 标签页里有调试杖（右键发射一圈球弹，潜行右键发射符札）。
-- 运行 GameTest：`./gradlew :kekkai:runGameTestServer`
-- 渲染截图：`./gradlew :kekkai:runShowcase`，自动建一个超平坦世界，在面前摆一排弹幕，从 4 个角度截图到 `kekkai/run-showcase/screenshots/` 后退出。代码在 `kekkai/src/devtools`，不会打进发布的 jar。
+- 运行 GameTest：`./gradlew :kekkai:runGameTestServer`（注意：测试结构的地板在相对坐标 y=1，站在地上的实体放在 y=2）
+- 渲染截图：`./gradlew :kekkai:runShowcase`，自动建一个超平坦世界，在面前摆一排弹幕，从 4 个角度截图，再拍符卡、东方道具、HUD 和物品图标到 `kekkai/run-showcase/screenshots/` 后退出。代码在 `kekkai/src/devtools`，不会打进发布的 jar。

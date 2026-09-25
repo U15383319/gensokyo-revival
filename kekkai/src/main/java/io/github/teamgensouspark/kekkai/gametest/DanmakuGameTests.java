@@ -28,6 +28,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(Kekkai.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class DanmakuGameTests {
+    // The floor of the structure is at relative y = 1, so things standing on it are at y = 2
     private static final String FLOOR = "floor9x9";
 
     private DanmakuGameTests() {
@@ -87,21 +88,24 @@ public final class DanmakuGameTests {
 
     @GameTest(template = FLOOR)
     public static void danmakuDamagesEntities(GameTestHelper helper) {
-        Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(6.5, 1, 4.5));
-        Danmaku danmaku = spawn(helper, new Vec3(1.5, 1.5, 4.5), Vector3.EAST, 0.3,
+        Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(6.5, 2, 4.5));
+        Danmaku danmaku = spawn(helper, new Vec3(1.5, 2.5, 4.5), Vector3.EAST, 0.3,
                 LibShotData.SHOT_SMALL.setDamage(3).setEnd(100));
+        double pigX = helper.absoluteVec(new Vec3(6.5, 2, 4.5)).x;
 
         helper.succeedWhen(() -> {
-            helper.assertTrue(pig.getHealth() < pig.getMaxHealth(), "Pig was not hurt");
+            helper.assertTrue(Math.abs(pig.getHealth() - (pig.getMaxHealth() - 3)) < 1e-4,
+                    "Pig has " + pig.getHealth() + " health, expected 3 damage");
             helper.assertFalse(isAlive(helper, danmaku), "Small danmaku should die when hitting");
+            helper.assertTrue(Math.abs(danmaku.pos().x() - pigX) < 1, "Danmaku died away from the pig");
         });
     }
 
     @GameTest(template = FLOOR)
     public static void danmakuStopsAtBlocks(GameTestHelper helper) {
-        BlockPos wall = new BlockPos(6, 2, 4);
+        BlockPos wall = new BlockPos(6, 3, 4);
         helper.setBlock(wall, Blocks.STONE);
-        Danmaku danmaku = spawn(helper, new Vec3(1.5, 2.5, 4.5), Vector3.EAST, 0.3, LibShotData.SHOT_SMALL.setEnd(200));
+        Danmaku danmaku = spawn(helper, new Vec3(1.5, 3.5, 4.5), Vector3.EAST, 0.3, LibShotData.SHOT_SMALL.setEnd(200));
         double wallX = helper.absolutePos(wall).getX();
 
         helper.succeedWhen(() -> {

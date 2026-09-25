@@ -6,9 +6,15 @@ import io.github.teamgensouspark.kekkai.Kekkai;
 import io.github.teamgensouspark.kekkai.danmaku.DanmakuManager;
 import io.github.teamgensouspark.kekkai.danmaku.DanmakuTemplate;
 import io.github.teamgensouspark.kekkai.danmaku.data.ShotData;
+import io.github.teamgensouspark.kekkai.danmaku.KekkaiDanmakuVariants;
+import io.github.teamgensouspark.kekkai.entity.FallingDataEntity;
+import io.github.teamgensouspark.kekkai.item.ItemDanmaku;
+import io.github.teamgensouspark.kekkai.item.ItemSpellcard;
 import io.github.teamgensouspark.kekkai.lib.LibColor;
 import io.github.teamgensouspark.kekkai.lib.LibShotData;
 import io.github.teamgensouspark.kekkai.math.Vector3;
+import io.github.teamgensouspark.kekkai.spellcard.KekkaiSpellcards;
+import io.github.teamgensouspark.kekkai.touhou.TouhouHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
@@ -18,6 +24,9 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
@@ -126,10 +135,76 @@ public final class ShowcaseHarness {
             }
         }
 
-        if (ticksInWorld == 60 + 30 * VIEWS.size()) {
+        // Spellcard scene, away from the danmaku row
+        int spellcardStart = 60 + 30 * VIEWS.size();
+        if (ticksInWorld == spellcardStart) {
+            server.execute(() -> setUpSpellcardScene(server));
+        } else if (ticksInWorld == spellcardStart + 8) {
+            screenshot(mc, "items");
+        } else if (ticksInWorld == spellcardStart + 40) {
+            mc.options.hideGui = false;
+            screenshot(mc, "spellcard");
+        } else if (ticksInWorld == spellcardStart + 90) {
+            screenshot(mc, "spellcard_late");
+        } else if (ticksInWorld == spellcardStart + 95) {
+            server.execute(() -> fillHotbar(server));
+        } else if (ticksInWorld == spellcardStart + 105) {
+            screenshot(mc, "hotbar");
+        } else if (ticksInWorld == spellcardStart + 110) {
             Kekkai.LOGGER.info("Showcase: done, {} danmaku alive", DanmakuManager.get(mc.level).count());
             mc.stop();
         }
+    }
+
+    private static void screenshot(Minecraft mc, String name) {
+        Screenshot.grab(mc.gameDirectory, "kekkai_" + name + ".png", mc.getMainRenderTarget(),
+                msg -> Kekkai.LOGGER.info("Showcase: {}", msg.getString()));
+    }
+
+    private static void setUpSpellcardScene(MinecraftServer server) {
+        ServerPlayer player = player(server);
+        ServerLevel level = player.serverLevel();
+        double ground = level.getSharedSpawnPos().getY();
+        moveTo(server, new View("spellcard", 40.5, 0, 0.5, 0, 0));
+
+        TouhouHelper.changeAndSyncPlayerData(data -> {
+            data.setPower(2.35F);
+            data.setScore(12345);
+            data.setLives(3);
+            data.setBombs(2);
+        }, player);
+
+        FallingDataEntity.DataType[] types = FallingDataEntity.DataType.values();
+        for (int i = 0; i < types.length; i++) {
+            Vector3 pos = new Vector3(38 + i, ground + 1, 4.5);
+            level.addFreshEntity(new FallingDataEntity(level, types[i], pos, Vector3.UP, null, 1));
+        }
+
+        Pig target = EntityType.PIG.create(level);
+        if (target != null) {
+            target.moveTo(40.5, ground, 12.5, 180, 0);
+            target.setNoAi(true);
+            target.setInvulnerable(true);
+            level.addFreshEntity(target);
+            TouhouHelper.declareSpellcard(player, target, KekkaiSpellcards.DELUSION_OF_ENLIGHTENMENT.get(), false,
+                    true);
+        }
+    }
+
+    private static void fillHotbar(MinecraftServer server) {
+        ServerPlayer player = player(server);
+        List<ItemStack> stacks = new ArrayList<>();
+        stacks.add(ItemSpellcard.createStack(KekkaiSpellcards.DELUSION_OF_ENLIGHTENMENT.get()));
+        for (var variant : List.of(KekkaiDanmakuVariants.DEFAULT, KekkaiDanmakuVariants.STAR,
+                KekkaiDanmakuVariants.RICE, KekkaiDanmakuVariants.KUNAI, KekkaiDanmakuVariants.BUBBLE,
+                KekkaiDanmakuVariants.HEART, KekkaiDanmakuVariants.TALISMAN, KekkaiDanmakuVariants.LASER)) {
+            stacks.add(ItemDanmaku.createStack(variant.get()));
+        }
+        for (int i = 0; i < stacks.size(); i++) {
+            player.getInventory().setItem(i, stacks.get(i));
+        }
+        player.getInventory().selected = 0;
+        player.inventoryMenu.broadcastChanges();
     }
 
     private static ServerPlayer player(MinecraftServer server) {

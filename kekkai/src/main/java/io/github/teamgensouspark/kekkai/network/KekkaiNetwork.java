@@ -28,10 +28,17 @@ public final class KekkaiNetwork {
         CHANNEL.registerMessage(id++, ClientboundDanmakuRemovePacket.class,
                 ClientboundDanmakuRemovePacket::encode, ClientboundDanmakuRemovePacket::decode,
                 ClientboundDanmakuRemovePacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, ClientboundCoreDataPacket.class,
+                ClientboundCoreDataPacket::encode, ClientboundCoreDataPacket::decode,
+                ClientboundCoreDataPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, ClientboundSpellcardInfoPacket.class,
+                ClientboundSpellcardInfoPacket::encode, ClientboundSpellcardInfoPacket::decode,
+                ClientboundSpellcardInfoPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
+    /** Sends a packet to a player, skipping players without a live connection (like GameTest mock players). */
     public static void sendTo(ServerPlayer player, Object packet) {
-        if (!player.hasDisconnected()) {
+        if (!player.hasDisconnected() && player.connection != null && player.connection.connection.channel() != null) {
             CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
         }
     }

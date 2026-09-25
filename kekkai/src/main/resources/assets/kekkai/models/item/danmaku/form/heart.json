@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kekkai:item/danmaku/heart_shot",
+    "layer1": "kekkai:item/danmaku/heart_shot_2"
+  }
+}

@@ -4,11 +4,15 @@
 package io.github.teamgensouspark.kekkai;
 
 import com.mojang.logging.LogUtils;
+import io.github.teamgensouspark.kekkai.danmaku.KekkaiDanmakuVariants;
 import io.github.teamgensouspark.kekkai.danmaku.form.KekkaiForms;
 import io.github.teamgensouspark.kekkai.danmaku.subentity.KekkaiSubEntities;
+import io.github.teamgensouspark.kekkai.entity.KekkaiEntities;
 import io.github.teamgensouspark.kekkai.item.KekkaiItems;
 import io.github.teamgensouspark.kekkai.network.KekkaiNetwork;
+import io.github.teamgensouspark.kekkai.phase.KekkaiPhases;
 import io.github.teamgensouspark.kekkai.registry.KekkaiRegistries;
+import io.github.teamgensouspark.kekkai.spellcard.KekkaiSpellcards;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -27,10 +31,15 @@ public final class Kekkai {
 
         KekkaiForms.init();
         KekkaiSubEntities.init();
+        KekkaiSpellcards.init();
+        KekkaiPhases.init();
+        KekkaiDanmakuVariants.init();
         KekkaiRegistries.register(modBus);
         KekkaiItems.register(modBus);
+        KekkaiEntities.register(modBus);
 
         context.registerConfig(ModConfig.Type.COMMON, KekkaiConfig.COMMON_SPEC);
+        context.registerConfig(ModConfig.Type.CLIENT, KekkaiConfig.CLIENT_SPEC);
         modBus.addListener(this::commonSetup);
     }
 

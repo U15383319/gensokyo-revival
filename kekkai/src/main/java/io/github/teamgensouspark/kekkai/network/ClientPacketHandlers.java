@@ -2,10 +2,13 @@
 // Copyright (C) 2026 TeamGensouSpark
 package io.github.teamgensouspark.kekkai.network;
 
+import io.github.teamgensouspark.kekkai.client.hud.SpellcardHud;
 import io.github.teamgensouspark.kekkai.danmaku.DanmakuManager;
+import io.github.teamgensouspark.kekkai.touhou.TouhouHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
@@ -28,6 +31,18 @@ final class ClientPacketHandlers {
         if (level != null) {
             DanmakuManager.get(level).applySnapshots(packet.snapshots());
         }
+    }
+
+    static void handleCoreData(ClientboundCoreDataPacket packet) {
+        ClientLevel level = Minecraft.getInstance().level;
+        Entity entity = level == null ? null : level.getEntity(packet.entityId());
+        if (entity != null) {
+            TouhouHelper.getDanmakuCoreData(entity).ifPresent(packet::applyTo);
+        }
+    }
+
+    static void handleSpellcardInfo(ClientboundSpellcardInfoPacket packet) {
+        SpellcardHud.INSTANCE.handle(packet);
     }
 
     static void handleRemove(ClientboundDanmakuRemovePacket packet) {

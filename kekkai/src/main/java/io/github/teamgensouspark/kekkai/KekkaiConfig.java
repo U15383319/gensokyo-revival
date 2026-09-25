@@ -8,11 +8,16 @@ import org.apache.commons.lang3.tuple.Pair;
 public final class KekkaiConfig {
     public static final Common COMMON;
     public static final ForgeConfigSpec COMMON_SPEC;
+    public static final Client CLIENT;
+    public static final ForgeConfigSpec CLIENT_SPEC;
 
     static {
-        Pair<Common, ForgeConfigSpec> pair = new ForgeConfigSpec.Builder().configure(Common::new);
-        COMMON = pair.getLeft();
-        COMMON_SPEC = pair.getRight();
+        Pair<Common, ForgeConfigSpec> common = new ForgeConfigSpec.Builder().configure(Common::new);
+        COMMON = common.getLeft();
+        COMMON_SPEC = common.getRight();
+        Pair<Client, ForgeConfigSpec> client = new ForgeConfigSpec.Builder().configure(Client::new);
+        CLIENT = client.getLeft();
+        CLIENT_SPEC = client.getRight();
     }
 
     private KekkaiConfig() {
@@ -21,6 +26,9 @@ public final class KekkaiConfig {
     public static final class Common {
         public final ForgeConfigSpec.IntValue resyncInterval;
         public final ForgeConfigSpec.EnumValue<DanmakuLevel> danmakuLevel;
+        public final ForgeConfigSpec.BooleanValue resetBombsOnDeath;
+        public final ForgeConfigSpec.IntValue defaultLives;
+        public final ForgeConfigSpec.IntValue defaultBombs;
 
         Common(ForgeConfigSpec.Builder builder) {
             builder.push("danmaku");
@@ -30,6 +38,38 @@ public final class KekkaiConfig {
             danmakuLevel = builder
                     .comment("The difficulty of danmaku. Changes the damage dealt by danmaku from non-players.")
                     .defineEnum("danmakuLevel", DanmakuLevel.NORMAL);
+            builder.pop();
+
+            builder.push("gameplay");
+            resetBombsOnDeath = builder
+                    .comment("If bombs are reset to the default amount each time a player loses a life")
+                    .define("resetBombsOnDeath", true);
+            defaultLives = builder
+                    .comment("Lives new players start with. A player killed by danmaku loses a life instead of dying.")
+                    .defineInRange("defaultLives", 2, 0, 9);
+            defaultBombs = builder
+                    .comment("Bombs new players start with. Declaring a spellcard costs as many bombs as its level.")
+                    .defineInRange("defaultBombs", 2, 0, 9);
+            builder.pop();
+        }
+    }
+
+    public static final class Client {
+        public final ForgeConfigSpec.BooleanValue showHud;
+        public final ForgeConfigSpec.IntValue hudX;
+        public final ForgeConfigSpec.IntValue hudY;
+
+        Client(ForgeConfigSpec.Builder builder) {
+            builder.push("hud");
+            showHud = builder
+                    .comment("Show power, score, lives and bombs")
+                    .define("showHud", true);
+            hudX = builder
+                    .comment("Distance of the HUD from the left edge of the screen")
+                    .defineInRange("x", 8, 0, 10000);
+            hudY = builder
+                    .comment("Distance of the bottom of the HUD from the bottom edge of the screen")
+                    .defineInRange("y", 24, 0, 10000);
             builder.pop();
         }
     }

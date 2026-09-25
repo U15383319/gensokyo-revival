@@ -77,9 +77,14 @@ public final class DanmakuManager {
     /* ============================== Spawning ============================== */
 
     public Danmaku spawn(DanmakuTemplate template) {
-        Danmaku created = template.asDanmaku(nextId());
+        Danmaku created = create(template);
         spawn(List.of(created));
         return created;
+    }
+
+    /** Creates a danmaku with a fresh id, without spawning it. Spawn it later with {@link #spawn(Collection)}. */
+    public Danmaku create(DanmakuTemplate template) {
+        return template.asDanmaku(nextId());
     }
 
     public List<Danmaku> spawnAll(Collection<DanmakuTemplate> templates) {

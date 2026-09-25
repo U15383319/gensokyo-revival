@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kekkai:item/danmaku/crystal_shot2",
+    "layer1": "kekkai:item/danmaku/crystal_shot2_2"
+  }
+}

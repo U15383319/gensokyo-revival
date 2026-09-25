@@ -14,6 +14,21 @@ public final class KekkaiSubEntities {
 
     public static final RegistryObject<SubEntityType> DEFAULT =
             TYPES.register("default", () -> new SubEntityType(DefaultSubEntity::new));
+    public static final RegistryObject<SubEntityType> FIRE =
+            TYPES.register("fire", () -> new SubEntityType(() -> new BuiltinSubEntities.Fire(2F)));
+    public static final RegistryObject<SubEntityType> EXPLOSION =
+            TYPES.register("explosion", () -> new SubEntityType(() -> new BuiltinSubEntities.Explosion(3F)));
+    public static final RegistryObject<SubEntityType> TELEPORT =
+            TYPES.register("teleport", () -> new SubEntityType(BuiltinSubEntities.Teleport::new));
+    public static final RegistryObject<SubEntityType> DANMAKU_EXPLOSION =
+            TYPES.register("danmaku_explosion", () -> new SubEntityType(BuiltinSubEntities.DanmakuExplosion::new));
+    public static final RegistryObject<SubEntityType> RAINBOW =
+            TYPES.register("rainbow", () -> new SubEntityType(BuiltinSubEntities.Rainbow::new));
+    public static final RegistryObject<SubEntityType> SHIFTING_RAINBOW =
+            TYPES.register("shifting_rainbow", () -> new SubEntityType(BuiltinSubEntities.ShiftingRainbow::new));
+    /** Turns towards the user's target. Not in DanmakuCore; replaces kekkai 1.x's {@code TrackingTargetSubEntity}. */
+    public static final RegistryObject<SubEntityType> HOMING =
+            TYPES.register("homing", () -> new SubEntityType(BuiltinSubEntities.Homing::new));
 
     private KekkaiSubEntities() {
     }

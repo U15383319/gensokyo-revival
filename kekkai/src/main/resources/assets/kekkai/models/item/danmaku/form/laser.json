@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kekkai:item/danmaku/laser",
+    "layer1": "kekkai:item/danmaku/laser_2"
+  }
+}
