@@ -65,6 +65,23 @@ minecraft {
         gameTestServer {
         }
 
+        // Makes a world with normal terrain, counts what GoA generated around spawn and takes a screenshot in a cave
+        worldgenShowcase {
+            parent runs.client
+            workingDirectory project.file('run-showcase')
+            property 'grimoireofalice.worldgen', 'true'
+            args '--width', '1280', '--height', '720'
+            mods {
+                kekkai {
+                    source project(':kekkai').sourceSets.main
+                }
+                grimoireofalice {
+                    source sourceSets.main
+                    source sourceSets.showcase
+                }
+            }
+        }
+
         showcase {
             parent runs.client
             workingDirectory project.file('run-showcase')
