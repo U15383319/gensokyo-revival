@@ -12,7 +12,8 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 
 public final class KekkaiNetwork {
-    private static final String PROTOCOL = "1";
+    // 2: danmaku snapshots carry whether they are frozen
+    private static final String PROTOCOL = "2";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             Kekkai.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);

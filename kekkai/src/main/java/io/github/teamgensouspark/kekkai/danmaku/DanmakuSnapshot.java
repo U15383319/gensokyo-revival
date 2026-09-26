@@ -36,6 +36,7 @@ public record DanmakuSnapshot(
         List<OrientedBoundingBox> rawBoundingBoxes,
         int userId,
         int sourceId,
+        boolean frozen,
         byte[] subEntityData
 ) {
     private static final int NO_ENTITY = -1;
@@ -62,6 +63,7 @@ public record DanmakuSnapshot(
                 danmaku.rawBoundingBoxes(),
                 danmaku.user() == null ? NO_ENTITY : danmaku.user().getId(),
                 danmaku.source() == null ? NO_ENTITY : danmaku.source().getId(),
+                danmaku.isFrozen(),
                 subEntityData);
     }
 
@@ -80,6 +82,7 @@ public record DanmakuSnapshot(
         buf.writeCollection(rawBoundingBoxes, (b, box) -> box.write(b));
         buf.writeVarInt(userId);
         buf.writeVarInt(sourceId);
+        buf.writeBoolean(frozen);
         buf.writeByteArray(subEntityData);
     }
 
@@ -99,6 +102,7 @@ public record DanmakuSnapshot(
                 buf.readList(OrientedBoundingBox::read),
                 buf.readVarInt(),
                 buf.readVarInt(),
+                buf.readBoolean(),
                 buf.readByteArray());
     }
 
@@ -128,6 +132,7 @@ public record DanmakuSnapshot(
         danmaku.setRawState(
                 ticksExisted, pos, prevPos, orientation, prevOrientation, motion, direction, shot, movement, rotation);
         danmaku.setRawBoundingBoxes(rawBoundingBoxes);
+        danmaku.setFrozen(frozen);
         if (subEntityData.length > 0) {
             FriendlyByteBuf subEntityBuf = new FriendlyByteBuf(Unpooled.wrappedBuffer(subEntityData));
             danmaku.subEntity().readSyncData(subEntityBuf);

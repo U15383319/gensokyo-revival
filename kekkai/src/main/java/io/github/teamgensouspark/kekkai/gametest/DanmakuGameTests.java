@@ -116,6 +116,30 @@ public final class DanmakuGameTests {
         });
     }
 
+    /** Frozen danmaku neither move nor age, and carry on where they were once the freeze ends. */
+    @GameTest(template = FLOOR)
+    public static void frozenDanmakuStandStill(GameTestHelper helper) {
+        Danmaku danmaku = spawn(helper, new Vec3(1.5, 3.5, 4.5), Vector3.EAST, 0.25, LibShotData.SHOT_SMALL.setEnd(200));
+        Vector3[] frozenAt = new Vector3[1];
+        int[] frozenAge = new int[1];
+        helper.runAfterDelay(2, () -> {
+            danmaku.freeze(10);
+            helper.assertTrue(danmaku.isFrozen(), "Not frozen");
+            frozenAt[0] = danmaku.pos();
+            frozenAge[0] = danmaku.ticksExisted();
+        });
+        helper.runAfterDelay(8, () -> {
+            helper.assertTrue(danmaku.pos().equals(frozenAt[0]), "Moved while frozen");
+            helper.assertTrue(danmaku.ticksExisted() == frozenAge[0], "Aged while frozen");
+            helper.assertTrue(danmaku.pos().equals(danmaku.prevPos()), "Render position moves while frozen");
+        });
+        helper.runAfterDelay(18, () -> {
+            helper.assertFalse(danmaku.isFrozen(), "Still frozen");
+            helper.assertTrue(danmaku.pos().x() > frozenAt[0].x(), "Did not move on after the freeze");
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = FLOOR)
     public static void snapshotRoundTrips(GameTestHelper helper) {
         ShotData shot = LibShotData.SHOT_TALISMAN.setEdgeColor(0x123456).addRenderProperty("coreSize", 2F)
@@ -133,6 +157,11 @@ public final class DanmakuGameTests {
         helper.assertTrue(read.orientation().equals(snapshot.orientation()), "Orientation changed");
         helper.assertTrue(read.movement().equals(snapshot.movement()), "Movement changed");
         helper.assertTrue(read.rawBoundingBoxes().equals(snapshot.rawBoundingBoxes()), "Bounding boxes changed");
+        helper.assertFalse(read.frozen(), "Became frozen");
+        danmaku.freeze(5);
+        FriendlyByteBuf frozenBuf = new FriendlyByteBuf(Unpooled.buffer());
+        DanmakuSnapshot.of(danmaku).write(frozenBuf);
+        helper.assertTrue(DanmakuSnapshot.read(frozenBuf).frozen(), "Frozen state lost");
         helper.assertTrue(ShotData.fromNbt(shot.toNbt()).equals(shot), "Shot data NBT round trip failed");
         helper.succeed();
     }

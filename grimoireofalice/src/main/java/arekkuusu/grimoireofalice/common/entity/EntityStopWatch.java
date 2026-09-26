@@ -13,6 +13,7 @@ package arekkuusu.grimoireofalice.common.entity;
 import arekkuusu.grimoireofalice.common.core.handler.ConfigHandler;
 import arekkuusu.grimoireofalice.common.core.helper.FreezeHelper;
 import arekkuusu.grimoireofalice.common.item.ModItems;
+import io.github.teamgensouspark.kekkai.danmaku.DanmakuManager;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -69,6 +70,9 @@ public class EntityStopWatch extends EntityOwned {
 		}
 		followPlayer(user);
 		level().getEntities(user, user.getBoundingBox().inflate(RANGE)).forEach(this::haltEntity);
+		// Danmaku are not entities in kekkai 2, they are stopped on their own. Renewed every tick like the entities.
+		DanmakuManager.get(level()).getDanmakuInAABB(user.getBoundingBox().inflate(RANGE), d -> true)
+				.forEach(danmaku -> danmaku.freeze(2));
 		if(tickCount % 8 == 0) {
 			playSound(SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF, 0.25F, 1.8F);
 			if(!user.getAbilities().instabuild) {

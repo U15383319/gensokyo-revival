@@ -21,7 +21,11 @@ import arekkuusu.grimoireofalice.common.item.Miracles;
 import arekkuusu.grimoireofalice.common.item.ModItems;
 import arekkuusu.grimoireofalice.common.lib.LibMod;
 import com.mojang.authlib.GameProfile;
+import io.github.teamgensouspark.kekkai.danmaku.Danmaku;
 import io.github.teamgensouspark.kekkai.danmaku.DanmakuManager;
+import io.github.teamgensouspark.kekkai.danmaku.DanmakuTemplate;
+import io.github.teamgensouspark.kekkai.lib.LibShotData;
+import io.github.teamgensouspark.kekkai.math.Vector3;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
@@ -106,13 +110,24 @@ public final class AliceEntityGameTests {
 	public static void stopWatchStopsTimeAroundItsUser(GameTestHelper helper) {
 		ServerPlayer player = mockPlayer(helper, new Vec3(1.5, 2, 1.5));
 		Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(6.5, 2, 6.5));
+		Danmaku danmaku = DanmakuManager.get(helper.getLevel()).spawn(DanmakuTemplate.builder()
+				.setLevel(helper.getLevel())
+				.setShot(LibShotData.SHOT_SMALL.setEnd(200))
+				.setPos(Vector3.of(helper.absoluteVec(new Vec3(4.5, 4, 1.5))))
+				.setDirection(Vector3.SOUTH)
+				.setMovementData(0.05D)
+				.build());
 		EntityStopWatch watch = new EntityStopWatch(helper.getLevel(), player);
 		helper.getLevel().addFreshEntity(watch);
+		Vector3[] frozenAt = new Vector3[1];
 		helper.runAfterDelay(5, () -> {
 			helper.assertTrue(FreezeHelper.isFrozen(pig), "Pig is not frozen");
+			helper.assertTrue(danmaku.isFrozen(), "Danmaku is not frozen");
+			frozenAt[0] = danmaku.pos();
 			helper.assertFalse(FreezeHelper.isFrozen(player), "The user is frozen");
 		});
 		helper.runAfterDelay(10, () -> {
+			helper.assertTrue(danmaku.pos().equals(frozenAt[0]), "Danmaku moved in stopped time");
 			// Getting hungry ends it
 			player.getFoodData().setFoodLevel(6);
 		});
@@ -122,6 +137,9 @@ public final class AliceEntityGameTests {
 		});
 		helper.runAfterDelay(20, () -> {
 			helper.assertFalse(FreezeHelper.isFrozen(pig), "Pig is still frozen");
+			helper.assertFalse(danmaku.isFrozen(), "Danmaku is still frozen");
+			helper.assertTrue(danmaku.pos().z() > frozenAt[0].z(), "Danmaku did not move on");
+			DanmakuManager.get(helper.getLevel()).clear();
 			helper.succeed();
 		});
 	}

@@ -59,6 +59,8 @@ public final class Danmaku {
 
     private boolean dead;
     private boolean dirty;
+    // Counted down on the server, clients only know whether it's frozen
+    private int frozenTicks;
 
     // Server side tracking
     final Set<ServerPlayer> trackingPlayers = new HashSet<>();
@@ -90,6 +92,15 @@ public final class Danmaku {
         if (dead) {
             return;
         }
+        if (frozenTicks > 0) {
+            if (!level.isClientSide && --frozenTicks == 0) {
+                markDirty();
+            }
+            // Keeps the render position still
+            teleport(pos);
+            setOrientationNoInterpolation(orientation);
+            return;
+        }
         if (ticksExisted > shot.end()) {
             kill();
             return;
@@ -99,6 +110,29 @@ public final class Danmaku {
         if (!dead) {
             shot.form().onTick(this);
         }
+    }
+
+    /**
+     * Stops time for this danmaku: for the given ticks it doesn't move, hit anything or age. Renew it each tick to keep
+     * it stopped, like a time stop area does. Only works on the server, clients are told when it starts and ends.
+     */
+    public void freeze(int ticks) {
+        if (level.isClientSide || ticks <= 0) {
+            return;
+        }
+        if (frozenTicks <= 0) {
+            markDirty();
+        }
+        frozenTicks = Math.max(frozenTicks, ticks);
+    }
+
+    public boolean isFrozen() {
+        return frozenTicks > 0;
+    }
+
+    // Used when applying a snapshot from the server
+    void setFrozen(boolean frozen) {
+        frozenTicks = frozen ? Integer.MAX_VALUE : 0;
     }
 
     /** Marks the danmaku as dead. It is removed at the end of the tick, and the server tells clients about it. */
