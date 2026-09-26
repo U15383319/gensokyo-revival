@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "grimoireofalice:seamless_ceiling_of_kinkakuji"
+    },
+    "title": {
+      "translate": "advancements.grimoireofalice.craft_golden_ceiling.title"
+    },
+    "description": {
+      "translate": "advancements.grimoireofalice.craft_golden_ceiling.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimoireofalice:seamless_ceiling_of_kinkakuji"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "grimoireofalice:craft_altar"
+}

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "grimoireofalice:jeweled_hourai"
+    },
+    "title": {
+      "translate": "advancements.grimoireofalice.craft_jeweled_hourai.title"
+    },
+    "description": {
+      "translate": "advancements.grimoireofalice.craft_jeweled_hourai.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimoireofalice:jeweled_hourai"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "grimoireofalice:craft_altar"
+}

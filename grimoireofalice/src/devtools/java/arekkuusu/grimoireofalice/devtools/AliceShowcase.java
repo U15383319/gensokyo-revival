@@ -112,7 +112,10 @@ public final class AliceShowcase {
 			new View("gui_hat", 8.5, 5, 4.5, 0, 0, player -> openInventory(player, ModItems.MARISA_HAT.get(),
 					ItemInventoryMenu.Kind.HAT, new ItemStack(Items.DIAMOND), new ItemStack(Items.BOOK))),
 			new View("gui_pouch", 8.5, 5, 4.5, 0, 0, player -> openInventory(player, ModItems.SPELLCARD_POUCH.get(),
-					ItemInventoryMenu.Kind.POUCH, new ItemStack(KekkaiItems.SPELLCARD.get()), new ItemStack(KekkaiItems.SPELLCARD.get()))));
+					ItemInventoryMenu.Kind.POUCH, new ItemStack(KekkaiItems.SPELLCARD.get()), new ItemStack(KekkaiItems.SPELLCARD.get()))),
+			new View("jei_altar", 8.5, 5, 4.5, 0, 0, player -> Minecraft.getInstance().execute(ShowcaseJeiPlugin::showAltar)),
+			new View("jei_conditions", 8.5, 5, 4.5, 0, 0, player -> Minecraft.getInstance().execute(() ->
+					ShowcaseJeiPlugin.showAltarRecipes("altar/fox_mask", "altar/fuku_no_kami_mask", "altar/kanako_onbashira"))));
 
 	private static boolean worldCreated;
 	private static int ticksInWorld;

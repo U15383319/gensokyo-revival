@@ -1,0 +1,29 @@
+{
+  "type": "grimoireofalice:youkai_book_spawns",
+  "spawns": [
+    {
+      "biomes": "#forge:is_magical",
+      "weight": 25
+    },
+    {
+      "biomes": "#forge:is_spooky",
+      "weight": 20
+    },
+    {
+      "biomes": "#minecraft:is_mountain",
+      "weight": 20
+    },
+    {
+      "biomes": "#forge:is_plains",
+      "weight": 20
+    },
+    {
+      "biomes": "#minecraft:is_forest",
+      "weight": 20
+    },
+    {
+      "biomes": "#forge:is_snowy",
+      "weight": 20
+    }
+  ]
+}

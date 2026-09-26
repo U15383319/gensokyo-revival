@@ -14,6 +14,7 @@ import arekkuusu.grimoireofalice.common.core.capability.AliceCapabilities;
 import arekkuusu.grimoireofalice.common.core.network.PacketHandler;
 import arekkuusu.grimoireofalice.common.danmaku.GOADanmaku;
 import arekkuusu.grimoireofalice.common.inventory.ModMenus;
+import arekkuusu.grimoireofalice.common.world.ModWorldGen;
 import arekkuusu.grimoireofalice.api.sound.GrimoireSoundEvents;
 import arekkuusu.grimoireofalice.common.block.ModBlocks;
 import arekkuusu.grimoireofalice.common.block.tile.ModTiles;
@@ -50,6 +51,7 @@ public final class Alice {
 		AliceCreativeTab.register(modBus);
 		GOADanmaku.register(modBus);
 		ModMenus.register(modBus);
+		ModWorldGen.register(modBus);
 		modBus.addListener(AliceCapabilities::register);
 		context.registerConfig(ModConfig.Type.COMMON, ConfigHandler.SPEC);
 		modBus.addListener(this::commonSetup);

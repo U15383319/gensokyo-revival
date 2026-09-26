@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "grimoireofalice:fire_robe"
+    },
+    "title": {
+      "translate": "advancements.grimoireofalice.craft_fire_robe.title"
+    },
+    "description": {
+      "translate": "advancements.grimoireofalice.craft_fire_robe.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimoireofalice:fire_robe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "grimoireofalice:craft_altar"
+}

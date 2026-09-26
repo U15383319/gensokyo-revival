@@ -23,6 +23,9 @@ Alterations by TeamGensouSpark (2026):
   - Ore dictionary entries became tags, achievements became advancements, chest
     loot is injected when the loot tables load, and the lang files were
     converted to JSON with the new translation keys.
+  - World generation is data now (features and biome modifiers), still using
+    the config for the counts. Youkai book spawns use biome tags instead of
+    the biome dictionary. The unused boulder structure was removed.
   - The DanmakuCore compat package became arekkuusu.grimoireofalice.common.danmaku,
     since kekkai is always present. The wind and sun behave as they did in
     1.12.2, not as their code meant to (see docs/MIGRATION.md).

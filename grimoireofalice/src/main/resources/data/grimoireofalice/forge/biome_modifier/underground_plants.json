@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "grimoireofalice:shrooms",
+    "grimoireofalice:kyoumarubotan"
+  ],
+  "step": "underground_decoration"
+}

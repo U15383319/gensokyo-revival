@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "grimoireofalice:swallow_cowrie_shell"
+    },
+    "title": {
+      "translate": "advancements.grimoireofalice.craft_cowrie_shell.title"
+    },
+    "description": {
+      "translate": "advancements.grimoireofalice.craft_cowrie_shell.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimoireofalice:swallow_cowrie_shell"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "grimoireofalice:craft_altar"
+}

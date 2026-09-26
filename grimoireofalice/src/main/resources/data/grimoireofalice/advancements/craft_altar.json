@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "grimoireofalice:mini_shrine"
+    },
+    "title": {
+      "translate": "advancements.grimoireofalice.craft_altar.title"
+    },
+    "description": {
+      "translate": "advancements.grimoireofalice.craft_altar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "grimoireofalice:textures/block/compact_stone_0.png"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimoireofalice:mini_shrine"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

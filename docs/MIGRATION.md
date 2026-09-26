@@ -163,7 +163,7 @@ GoA 许可证要求注明作者并标出修改，所以子项目带有原 `LICEN
 | C | 客户端：25 个 Tabula 模型由脚本转成 LayerDefinition；护甲模型（帽子、面具、翅膀、第三只眼、云山等）、18 个实体渲染器、小神社的光束 | ✅ |
 | D | 弹幕物品（三把乐器、天狗扇、莱瓦汀、寅丸星的宝塔、蓬莱玉枝、绯想之剑、核能棒、两台相机、阿贾的红石），GoA 自己的弹幕：风（形状 + 子实体）、太阳（子实体） | ✅ |
 | E | 蓬莱人与万宝槌 capability、网络包、飞行物品、蓬莱药、万宝槌、魔理沙帽子与符卡袋的界面、时停反色 | ✅ |
-| F | JEI（祭坛配方、说明）、成就 → 进度、世界生成（矿石、蘑菇、巨石） | ⏳ |
+| F | JEI 祭坛配方分类（显示合成条件）、9 个成就 → 进度、世界生成（非想非非想石矿、蘑菇、京丸牡丹）、妖怪书的自然生成 | ✅ |
 | G | 恢复 GoP 的「明珠暗投」 | ⏳ |
 
 批次 A 尚未移植的物品先注册为普通物品（有贴图和名字，没有行为），在对应批次换成正式的类；到批次 E 为止所有物品都有了正式的类。
@@ -192,6 +192,10 @@ GoA 许可证要求注明作者并标出修改，所以子项目带有原 `LICEN
 - 蓬莱药不再是食物类，只是可以随时喝的物品（1.12 覆盖了进食逻辑，本来就不加饱食度）。
 - 绯想之剑的红雾粒子飘回使用者当时的位置（粒子拿不到实体，把目标坐标当作速度参数传入）；高处树叶掉桃子的开关移到 `features.heavenlyPeach`。
 - 时停反色用原版的 `shaders/post/invert.json`，受 `timeStopEffect` 配置控制。
+- 世界生成改为数据：`worldgen/configured_feature`、`worldgen/placed_feature` 加上 `forge/biome_modifier`，只加到 `#minecraft:is_overworld` 的生物群系。三个特性是自定义的 Feature，每区块的尝试次数和矿脉大小仍然读配置。高度保持 1.12 的绝对值：矿石 y 0–29 且只替换石头（不生成在深板岩里，没有深板岩贴图），蘑菇和京丸牡丹 y 4–29。京丸牡丹照旧可能长在石头里面，但只替换空气和石头，不再覆盖任意方块；每个区块最多一株。1.12 为了避免连锁生成把位置偏移了 8 格，现在直接在本区块内。
+- 妖怪书的自然生成用自定义的生物群系修改器 `grimoireofalice:youkai_book_spawns`：生物群系字典类型换成标签（MAGICAL → `#forge:is_magical`，SPOOKY → `#forge:is_spooky`，MOUNTAIN → `#minecraft:is_mountain`，PLAINS → `#forge:is_plains`，FOREST → `#minecraft:is_forest`，SNOWY → `#forge:is_snowy`），权重不变；是否生成和每群数量在服务端启动时读配置。
+- 成就改为进度：根进度是获得小神社，其余 8 个是获得对应物品（1.12 的成就在合成时解锁，祭坛合成的物品出现在世界里，所以改成获得物品）。
+- JEI 只有祭坛配方分类，布局照旧（内圈 8 个石球、外圈 8 根御柱、中间结果），合成条件写在下方。语言文件里的 `grimoire.jei.descriptions.*` 说明没有注册：1.12 最后的版本也没有注册，内容还停留在更早的版本（提到已删除的天之琼矛、萨丽爱尔之杖等）。天之琼矛用的 `boulder.nbt` 结构文件没有被任何代码引用，已删除。
 - 龙之颈玉的号角声现在听得到（1.12 在客户端以空玩家播放，实际没有声音）；云山的拳头按 ±45° 分开（1.12 把角度当弧度传了进去）；早苗御币的"时间"奇迹保留天数（1.12 直接把时间设成 0 或 14000）。
 
 ## 开发
@@ -205,5 +209,5 @@ JAVA_HOME=D:/Software/jdk/jdk17 ./gradlew :kekkai:build -Porg.gradle.java.instal
 - 运行客户端：`./gradlew :kekkai:runClient`，创造模式物品栏的 Kekkai 标签页里有调试杖（右键发射一圈球弹，潜行右键发射符札）。
 - 运行 GameTest：`./gradlew :kekkai:runGameTestServer`（注意：测试结构的地板在相对坐标 y=1，站在地上的实体放在 y=2）
 - GoP：`./gradlew :grimoireofpatchouli:runClient`（同时加载 kekkai 和 JEI）、`:grimoireofpatchouli:runGameTestServer`、`:grimoireofpatchouli:runShowcase`（依次宣言每张 GoP 符卡并截图）
-- GoA：`./gradlew :grimoireofalice:runGameTestServer`（祭坛配方、小神社合成、蘑菇、面具、实体、蓬莱人复活、万宝槌、飞行、弹幕物品、太阳反弹、物品栏等）、`:grimoireofalice:runShowcase`（摆出所有方块、所有物品的展示框墙、穿着每件护甲的盔甲架、每种实体和物品弹幕的客户端副本、变小的玩家、时停反色，再打开魔理沙帽子和符卡袋的界面，截图到 `grimoireofalice/run-showcase/screenshots/`）
+- GoA：`./gradlew :grimoireofalice:runGameTestServer`（祭坛配方、小神社合成、蘑菇、面具、实体、蓬莱人复活、万宝槌、飞行、弹幕物品、太阳反弹、物品栏、生物群系修改器、地下特性、进度等）、`:grimoireofalice:runShowcase`（摆出所有方块、所有物品的展示框墙、穿着每件护甲的盔甲架、每种实体和物品弹幕的客户端副本、变小的玩家、时停反色，再打开魔理沙帽子和符卡袋的界面以及 JEI 的祭坛配方页，截图到 `grimoireofalice/run-showcase/screenshots/`）
 - 渲染截图：`./gradlew :kekkai:runShowcase`，自动建一个超平坦世界，在面前摆一排弹幕，从 4 个角度截图，再拍符卡、东方道具、HUD 和物品图标到 `kekkai/run-showcase/screenshots/` 后退出。代码在 `kekkai/src/devtools`，不会打进发布的 jar。

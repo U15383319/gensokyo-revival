@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "grimoireofalice:budah_bowl"
+    },
+    "title": {
+      "translate": "advancements.grimoireofalice.craft_buddha_bowl.title"
+    },
+    "description": {
+      "translate": "advancements.grimoireofalice.craft_buddha_bowl.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimoireofalice:budah_bowl"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "grimoireofalice:craft_altar"
+}
