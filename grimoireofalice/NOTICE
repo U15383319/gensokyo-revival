@@ -21,8 +21,15 @@ Alterations by TeamGensouSpark (2026):
     recipes are changed with data packs instead. The recipes the 1.12.2 config
     turned off by default were left out.
   - Ore dictionary entries became tags, achievements became advancements, chest
-    loot is injected with a global loot modifier, and the lang files were
+    loot is injected when the loot tables load, and the lang files were
     converted to JSON with the new translation keys.
+  - The DanmakuCore compat package became arekkuusu.grimoireofalice.common.danmaku,
+    since kekkai is always present. The wind and sun behave as they did in
+    1.12.2, not as their code meant to (see docs/MIGRATION.md).
+  - The inventories of Marisa's hat and the spell card pouch are kept in the
+    item's own tag instead of an item capability, and share one menu.
+  - Player capabilities (Hourai level, being small) are also kept when coming
+    back from the End, and being small is kept through death.
   - The Grimoire Of Alice API (arekkuusu.grimoireofalice.api) was changed along
     with the rest of the mod, so it is not the verbatim 1.12.2 API.
 

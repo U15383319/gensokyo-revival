@@ -10,6 +10,10 @@
  */
 package arekkuusu.grimoireofalice.common;
 
+import arekkuusu.grimoireofalice.common.core.capability.AliceCapabilities;
+import arekkuusu.grimoireofalice.common.core.network.PacketHandler;
+import arekkuusu.grimoireofalice.common.danmaku.GOADanmaku;
+import arekkuusu.grimoireofalice.common.inventory.ModMenus;
 import arekkuusu.grimoireofalice.api.sound.GrimoireSoundEvents;
 import arekkuusu.grimoireofalice.common.block.ModBlocks;
 import arekkuusu.grimoireofalice.common.block.tile.ModTiles;
@@ -44,6 +48,9 @@ public final class Alice {
 		GrimoireSoundEvents.register(modBus);
 		ModPotions.register(modBus);
 		AliceCreativeTab.register(modBus);
+		GOADanmaku.register(modBus);
+		ModMenus.register(modBus);
+		modBus.addListener(AliceCapabilities::register);
 		context.registerConfig(ModConfig.Type.COMMON, ConfigHandler.SPEC);
 		modBus.addListener(this::commonSetup);
 		LOGGER.info("Oh Deep Voice, we want the Answer to the ultimate question of life the universe and everything");
@@ -51,6 +58,7 @@ public final class Alice {
 
 	private void commonSetup(FMLCommonSetupEvent event) {
 		event.enqueueWork(ModItems::init);
+		PacketHandler.register();
 	}
 
 	public static ResourceLocation id(String path) {

@@ -27,10 +27,17 @@ import net.minecraft.util.RandomSource;
  */
 public class GlowParticle extends TextureSheetParticle {
 
+	/** How fast the red mist is pulled back. */
+	private static final double RETURN_STRENGTH = 0.01D;
+
 	private final SpriteSet sprites;
 	private final boolean fade;
 	private final float initSize;
 	private final float initAlpha;
+	private final boolean homing;
+	private double targetX;
+	private double targetY;
+	private double targetZ;
 
 	protected GlowParticle(ClientLevel level, double x, double y, double z, double vx, double vy, double vz, SpriteSet sprites,
 						   Kind kind) {
@@ -43,7 +50,18 @@ public class GlowParticle extends TextureSheetParticle {
 		this.gravity = 0;
 		RandomSource rand = level.random;
 		boolean fades;
+		this.homing = kind == Kind.RED_MIST;
 		switch(kind) {
+			case RED_MIST -> {
+				// The speed is where the mist returns to
+				targetX = vx;
+				targetY = vy;
+				targetZ = vz;
+				xd = yd = zd = 0;
+				lifetime = (int) Math.sqrt(distanceToSqr(x, y, z, vx, vy, vz)) * 3;
+				quadSize = 0.1F * (16F + rand.nextInt(4));
+				fades = false;
+			}
 			case NEEDLE_SWING -> {
 				lifetime = 20;
 				quadSize = 0.1F * (0.5F + rand.nextFloat());
@@ -81,8 +99,23 @@ public class GlowParticle extends TextureSheetParticle {
 		setSpriteFromAge(sprites);
 	}
 
+	private static double distanceToSqr(double x, double y, double z, double tx, double ty, double tz) {
+		return (tx - x) * (tx - x) + (ty - y) * (ty - y) + (tz - z) * (tz - z);
+	}
+
 	@Override
 	public void tick() {
+		if(homing) {
+			double dx = x - targetX;
+			double dy = y - targetY;
+			double dz = z - targetZ;
+			double d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+			if(d > 1.0E-4) {
+				xd -= RETURN_STRENGTH * dx / d;
+				yd -= RETURN_STRENGTH * dy / d;
+				zd -= RETURN_STRENGTH * dz / d;
+			}
+		}
 		super.tick();
 		if(fade) {
 			float life = (float) age / (float) lifetime;
@@ -106,7 +139,9 @@ public class GlowParticle extends TextureSheetParticle {
 		NEEDLE_SWING,
 		NETHER_FIRE,
 		GAS,
-		SPARKLE
+		SPARKLE,
+		/** Drifts back to the position given as its speed. */
+		RED_MIST
 	}
 
 	public record Provider(SpriteSet sprites, Kind kind) implements ParticleProvider<SimpleParticleType> {

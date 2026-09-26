@@ -34,6 +34,7 @@ public final class ConfigHandler {
 	public static final ForgeConfigSpec.BooleanValue TIME_STOP_EFFECT;
 	public static final ForgeConfigSpec.IntValue GAP_RANGE;
 	public static final ForgeConfigSpec.BooleanValue SHRINK_ANIMATION;
+	public static final ForgeConfigSpec.BooleanValue HEAVENLY_PEACH;
 
 	public static final ForgeConfigSpec.BooleanValue BOOK_SPAWNING;
 	public static final ForgeConfigSpec.IntValue MIN_BOOKS;
@@ -66,6 +67,8 @@ public final class ConfigHandler {
 				.define("timeStopEffect", true);
 		GAP_RANGE = builder.comment("Max range between Gaps").defineInRange("gapRange", 100, 1, 30_000_000);
 		SHRINK_ANIMATION = builder.comment("Do mallet shrink animation").define("shrinkAnimation", true);
+		HEAVENLY_PEACH = builder.comment("Can players get the heavenly peach from high leaves with the sword of Hisou?")
+				.define("heavenlyPeach", true);
 		builder.pop();
 
 		builder.comment("Here you can turn mob spawning on and off").push("spawning");

@@ -18,6 +18,7 @@ import arekkuusu.grimoireofalice.common.entity.EntityGap;
 import arekkuusu.grimoireofalice.common.entity.EntitySpiritualStrikeTalisman;
 import arekkuusu.grimoireofalice.common.entity.EntityYoukaiBook;
 import arekkuusu.grimoireofalice.common.entity.ModEntities;
+import arekkuusu.grimoireofalice.common.item.food.ItemHouraiElixir;
 import arekkuusu.grimoireofalice.common.item.food.ItemIbarakiBoxFilled;
 import arekkuusu.grimoireofalice.common.item.food.ItemIbukiGourd;
 import arekkuusu.grimoireofalice.common.item.food.ItemKappasNostrum;
@@ -56,10 +57,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 
-/**
- * Items whose behaviour needs entities, danmaku, capabilities or a screen are still plain items, they get their
- * classes in the next steps of the port.
- */
 public final class ModItems {
 
 	private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, LibMod.MOD_ID);
@@ -117,7 +114,8 @@ public final class ModItems {
 	public static final RegistryObject<Item> SPIRITUAL_STRIKE_TALISMAN = ITEMS.register(LibName.SPIRITUAL_STRIKE_TALISMAN, () -> new ItemSpawnEntity(ModItems::talisman, SoundEvents.FIRE_EXTINGUISH, 50, false, true, props().stacksTo(16).rarity(Rarity.UNCOMMON)));
 	public static final RegistryObject<Item> GAP = ITEMS.register(LibName.GAP, () -> new ItemSpawnEntity(EntityGap::new, SoundEvents.SHULKER_TELEPORT, 0, false, false, props().stacksTo(1).rarity(Rarity.RARE)));
 	public static final RegistryObject<Item> SEAMLESS_CEILING_OF_KINKAKUJI = ITEMS.register(LibName.SEAMLESS_CEILING_OF_KINKAKUJI, () -> new ItemKinkakuJiCeiling(props().stacksTo(1).rarity(Rarity.EPIC)));
-	public static final RegistryObject<Item> RED_STONE_OF_AJA = pending(LibName.RED_STONE_OF_AJA, props().durability(150).rarity(Rarity.EPIC));
+	public static final RegistryObject<Item> RED_STONE_OF_AJA = ITEMS.register(LibName.RED_STONE_OF_AJA,
+			() -> new ItemRedStoneofAja(props().durability(150).rarity(Rarity.EPIC)));
 	public static final RegistryObject<Item> LEAF = ITEMS.register(LibName.LEAF, () -> new ItemLeaf(props().rarity(Rarity.UNCOMMON)));
 
 	//--------------------------------Food--------------------------------//
@@ -145,7 +143,8 @@ public final class ModItems {
 			() -> new ItemIbukiGourd(1, true, props().stacksTo(1).rarity(Rarity.UNCOMMON)));
 	public static final RegistryObject<Item> SWALLOW_COWRIE_SHELL = ITEMS.register(LibName.SWALLOW_COWRIE_SHELL, () -> new ItemSwallowCowrieShell(props().stacksTo(1).rarity(Rarity.EPIC)));
 	public static final RegistryObject<Item> ORB_ELIXIR = ITEMS.register(LibName.ORB_ELIXIR, () -> new ItemUltramarineOrbElixir(props().stacksTo(1).rarity(Rarity.RARE)));
-	public static final RegistryObject<Item> HOURAI_ELIXIR = pending(LibName.HOURAI_ELIXIR, props().durability(2).rarity(Rarity.EPIC));
+	public static final RegistryObject<Item> HOURAI_ELIXIR = ITEMS.register(LibName.HOURAI_ELIXIR,
+			() -> new ItemHouraiElixir(props().durability(2).rarity(Rarity.EPIC)));
 	public static final RegistryObject<Item> YUUGI_SAKE = ITEMS.register(LibName.YUUGI_SAKE,
 			() -> new ItemIbukiGourd(5, false, props().stacksTo(1).rarity(Rarity.EPIC)));
 
@@ -206,7 +205,7 @@ public final class ModItems {
 	public static final RegistryObject<Item> KAPPA_HAT = ITEMS.register(LibName.KAPPA_HAT,
 			() -> new ItemKappaHat(props().rarity(Rarity.UNCOMMON)));
 	public static final RegistryObject<Item> MARISA_HAT = ITEMS.register(LibName.MARISA_HAT,
-			() -> new ItemBaseArmor(ModMaterials.Armor.STRONG_LEATHER, ArmorItem.Type.HELMET, "marisa_hat", props().rarity(Rarity.UNCOMMON)));
+			() -> new ItemMarisaHat(props().rarity(Rarity.UNCOMMON)));
 	public static final RegistryObject<Item> MIKO_CLOAK = ITEMS.register(LibName.MIKO_CLOAK,
 			() -> new ItemToyosatomimiCloak(props().rarity(Rarity.UNCOMMON)));
 	public static final RegistryObject<Item> SHINMYOUMARU_HAT = ITEMS.register(LibName.SHINMYOUMARU_HAT,
@@ -264,20 +263,33 @@ public final class ModItems {
 
 	//--------------------------------Danmaku and spellcard items--------------------------------//
 	public static final RegistryObject<Item> STOPWATCH = ITEMS.register(LibName.STOPWATCH, () -> new ItemStopWatch(props().stacksTo(1).rarity(Rarity.EPIC)));
-	public static final RegistryObject<Item> MIRACLE_MALLET = pending(LibName.MIRACLE_MALLET, props().stacksTo(1).rarity(Rarity.EPIC));
-	public static final RegistryObject<Item> LUNASA_VIOLIN = pending(LibName.LUNASA_VIOLIN, props().stacksTo(1).rarity(Rarity.RARE));
-	public static final RegistryObject<Item> LYRICA_PIANO = pending(LibName.LYRICA_PIANO, props().stacksTo(1).rarity(Rarity.RARE));
-	public static final RegistryObject<Item> MERLIN_TRUMPET = pending(LibName.MERLIN_TRUMPET, props().stacksTo(1).rarity(Rarity.RARE));
-	public static final RegistryObject<Item> TENGU_FAN = pending(LibName.TENGU_FAN, props().stacksTo(1).rarity(Rarity.RARE));
-	public static final RegistryObject<Item> LAEVATEIN = pending(LibName.LAEVATEIN, props().rarity(Rarity.EPIC));
-	public static final RegistryObject<Item> SHOU_LAMP = pending(LibName.SHOU_LAMP, props().stacksTo(1).rarity(Rarity.RARE));
-	public static final RegistryObject<Item> JEWELED_HOURAI = pending(LibName.JEWELED_HOURAI, props().stacksTo(1).rarity(Rarity.EPIC));
-	public static final RegistryObject<Item> SPELLCARD_POUCH = pending(LibName.POUCH, props().stacksTo(1).rarity(Rarity.UNCOMMON));
+	public static final RegistryObject<Item> MIRACLE_MALLET = ITEMS.register(LibName.MIRACLE_MALLET,
+			() -> new ItemMiracleMallet(props().stacksTo(1).rarity(Rarity.EPIC)));
+	public static final RegistryObject<Item> LUNASA_VIOLIN = ITEMS.register(LibName.LUNASA_VIOLIN, () -> new ItemInstrument(0.5D, 1F, 1D,
+			() -> Ingredient.of(Items.STRING), props().durability(50).rarity(Rarity.RARE)));
+	public static final RegistryObject<Item> LYRICA_PIANO = ITEMS.register(LibName.LYRICA_PIANO, () -> new ItemInstrument(0.8D, 2F, 2D,
+			() -> Ingredient.EMPTY, props().durability(150).rarity(Rarity.RARE)));
+	public static final RegistryObject<Item> MERLIN_TRUMPET = ITEMS.register(LibName.MERLIN_TRUMPET, () -> new ItemInstrument(1D, 0.5F, 0.4D,
+			() -> Ingredient.of(Items.GOLD_INGOT), props().durability(100).rarity(Rarity.RARE)));
+	public static final RegistryObject<Item> TENGU_FAN = ITEMS.register(LibName.TENGU_FAN,
+			() -> new ItemTenguFan(props().durability(500).rarity(Rarity.UNCOMMON)));
+	public static final RegistryObject<Item> LAEVATEIN = ITEMS.register(LibName.LAEVATEIN,
+			() -> new ItemLaevatein(props().rarity(Rarity.UNCOMMON)));
+	public static final RegistryObject<Item> SHOU_LAMP = ITEMS.register(LibName.SHOU_LAMP,
+			() -> new ItemShouLamp(props().stacksTo(1).rarity(Rarity.RARE)));
+	public static final RegistryObject<Item> JEWELED_HOURAI = ITEMS.register(LibName.JEWELED_HOURAI,
+			() -> new ItemJeweledHourai(props().stacksTo(1).rarity(Rarity.EPIC)));
+	public static final RegistryObject<Item> SPELLCARD_POUCH = ITEMS.register(LibName.POUCH,
+			() -> new ItemSpellCardPouch(props().stacksTo(1).rarity(Rarity.UNCOMMON)));
 	public static final RegistryObject<Item> ELLY_SCYTHE = ITEMS.register(LibName.ELLY_SCYTHE, () -> new ItemEllyScythe(props().rarity(Rarity.RARE)));
-	public static final RegistryObject<Item> HISOU_SWORD = pending(LibName.HISOU_SWORD, props().rarity(Rarity.EPIC));
-	public static final RegistryObject<Item> NUCLEAR_ROD = pending(LibName.NUCLEAR_ROD, props().stacksTo(1).rarity(Rarity.EPIC));
-	public static final RegistryObject<Item> AYA_CAMERA = pending(LibName.AYA_CAMERA, props().stacksTo(1).rarity(Rarity.RARE));
-	public static final RegistryObject<Item> HATATE_CAMERA = pending(LibName.HATATE_CAMERA, props().stacksTo(1).rarity(Rarity.RARE));
+	public static final RegistryObject<Item> HISOU_SWORD = ITEMS.register(LibName.HISOU_SWORD,
+			() -> new ItemSwordOfHisou(props()));
+	public static final RegistryObject<Item> NUCLEAR_ROD = ITEMS.register(LibName.NUCLEAR_ROD,
+			() -> new ItemNuclearRod(props().stacksTo(1).rarity(Rarity.RARE)));
+	public static final RegistryObject<Item> AYA_CAMERA = ITEMS.register(LibName.AYA_CAMERA,
+			() -> new ItemCamera(4, 0F, props().durability(180).rarity(Rarity.UNCOMMON)));
+	public static final RegistryObject<Item> HATATE_CAMERA = ITEMS.register(LibName.HATATE_CAMERA,
+			() -> new ItemCamera(2, 90F, props().durability(180).rarity(Rarity.UNCOMMON)));
 
 	//--------------------------------Blocks--------------------------------//
 	public static final RegistryObject<Item> COMPACT_STONE = blockItem(ModBlocks.COMPACT_STONE);
@@ -325,11 +337,6 @@ public final class ModItems {
 
 	private static RegistryObject<Item> simple(String name) {
 		return ITEMS.register(name, () -> new Item(props()));
-	}
-
-	/** An item whose behaviour is not ported yet. */
-	private static RegistryObject<Item> pending(String name, Item.Properties properties) {
-		return ITEMS.register(name, () -> new Item(properties));
 	}
 
 	private static RegistryObject<Item> mask(String name, int level, List<Effect> low, List<Effect> high,

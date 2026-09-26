@@ -161,12 +161,12 @@ GoA 许可证要求注明作者并标出修改，所以子项目带有原 `LICEN
 | A | 骨架、资源、方块（含小神社祭坛与石球）、材料、食物、面具、帽子与护甲、不依赖实体的武器、创造标签页、箱子/钓鱼战利品 | ✅ |
 | B | 19 个实体（阴阳玉、魔法阵、云山拳头、隙间、妖怪书等）、GoA 的 5 种粒子，以及用到它们的 30 多个物品（两把御币和奇迹、秒表、冰剑、艾丽的镰刀、草薙剑等）；物品相关事件 | ✅ |
 | C | 客户端：25 个 Tabula 模型由脚本转成 LayerDefinition；护甲模型（帽子、面具、翅膀、第三只眼、云山等）、18 个实体渲染器、小神社的光束 | ✅ |
-| D | 弹幕与符卡物品（乐器、天狗扇、莱瓦汀、相机等），GoA 的弹幕形状/子实体/变体 | ⏳ |
-| E | 蓬莱人与万宝槌 capability、飞行物品、事件、网络包、魔理沙帽子的 GUI | ⏳ |
+| D | 弹幕物品（三把乐器、天狗扇、莱瓦汀、寅丸星的宝塔、蓬莱玉枝、绯想之剑、核能棒、两台相机、阿贾的红石），GoA 自己的弹幕：风（形状 + 子实体）、太阳（子实体） | ✅ |
+| E | 蓬莱人与万宝槌 capability、网络包、飞行物品、蓬莱药、万宝槌、魔理沙帽子与符卡袋的界面、时停反色 | ✅ |
 | F | JEI（祭坛配方、说明）、成就 → 进度、世界生成（矿石、蘑菇、巨石） | ⏳ |
 | G | 恢复 GoP 的「明珠暗投」 | ⏳ |
 
-批次 A 尚未移植的物品先注册为普通物品（有贴图和名字，没有行为），在对应批次换成正式的类。
+批次 A 尚未移植的物品先注册为普通物品（有贴图和名字，没有行为），在对应批次换成正式的类；到批次 E 为止所有物品都有了正式的类。
 
 与 1.12 版的差异：
 - 元数据物品被拆分：16 色的蘑菇和蘑菇粉变成 `shroom_<颜色>` / `shroom_powder_<颜色>`（`silver` 改名 `light_gray`）。旧配方把蘑菇的颜色顺序和染料的颜色顺序弄混了（例如淡蓝色蘑菇磨出棕色粉），现在同色对应。
@@ -184,6 +184,14 @@ GoA 许可证要求注明作者并标出修改，所以子项目带有原 `LICEN
 - 1.12 的模型由脚本 `port_goa_models.py` 从旧模型类的构造函数生成（`AliceModelLayers`，部件名是字段名的蛇形写法）。护甲里被 `bipedHead = hat` 这类写法替换的部件，直接成为玩家模型对应的部件，由 Forge 的 `IClientItemExtensions` 提供。
 - 1.12 渲染器手动设置的 GL 混合改成了自定义 RenderType：`additive`（SRC_ALPHA, ONE）和 `screen`（ONE, ONE_MINUS_SRC_COLOR）；原来的 bright 着色器只是忽略光照，现在用满亮度光照代替。小神社的光束用三角形 RenderType（原版龙死亡光线用四边形模式画三角形，顶点对不齐）。
 - 护甲渲染器给的缓冲区固定是不透明的镂空类型。云山半透明的云要在最后另外取一个半透明缓冲区来画；云按 1.12 的实际比例（0.05 而不是 1/16）缩小了。
+- DanmakuCore 联动（`compat/danmakucore`）改为 `common/danmaku`，因为 kekkai 是必需依赖：风的形状只显示爆炸粒子（不渲染本体），风的子实体只推开周围的生物、不造成伤害；太阳（泡泡形状）点燃周围的生物并在方块上反弹。1.12 里风想让伤害逐 tick 增长、想在撞到方块时消失，但写法无效（ShotData 不可变，`end()` 只是读取），所以保持实际表现：伤害不变，撞到方块按默认规则消失。没用上的变体注册表去掉了。
+- 万宝槌变小改用 `EntityEvent.Size`（1.20.1 里已标记弃用，但仍是给玩家改尺寸的唯一办法）：缩小动画的 10 个 tick 里碰撞箱不变、视线高度跟着缩，结束后变成 0.3×0.3、视线 0.2；变回原样时碰撞箱立刻恢复。动画在两端同时计算，服务端在变化、登录、重生、换维度和被看到时同步。1.12 死亡后复制状态的代码写错了（新旧都取了旧玩家），实际死后会变回原样；现在按本意保留。
+- 蓬莱人等级和变小状态在从末地返回时也会保留（1.12 只在死亡时复制）。
+- 飞行物品不再监听丢弃/扔出事件，改为服务端每 tick 检查，只在状态变化时同步能力；判断物品时忽略 NBT（蓬莱玉枝的宝石数存在 NBT 里，1.12 的比较会漏掉）。
+- 魔理沙帽子和符卡袋的物品栏存在物品自己的标签里（1.12 是物品 capability，1.20 不会同步到客户端）；两个界面合成一个 `ItemInventoryMenu`。帽子不收容器类物品（`canFitInsideContainerItems` 为假或带物品栏 capability 的），符卡袋只收 kekkai 的符卡。帽子每次吸收最多 5 点伤害、按吸收量掉耐久，坏掉时里面的东西掉出来（1.12 的判断写成了耐久为 0 时，实际不会触发）。
+- 蓬莱药不再是食物类，只是可以随时喝的物品（1.12 覆盖了进食逻辑，本来就不加饱食度）。
+- 绯想之剑的红雾粒子飘回使用者当时的位置（粒子拿不到实体，把目标坐标当作速度参数传入）；高处树叶掉桃子的开关移到 `features.heavenlyPeach`。
+- 时停反色用原版的 `shaders/post/invert.json`，受 `timeStopEffect` 配置控制。
 - 龙之颈玉的号角声现在听得到（1.12 在客户端以空玩家播放，实际没有声音）；云山的拳头按 ±45° 分开（1.12 把角度当弧度传了进去）；早苗御币的"时间"奇迹保留天数（1.12 直接把时间设成 0 或 14000）。
 
 ## 开发
@@ -197,5 +205,5 @@ JAVA_HOME=D:/Software/jdk/jdk17 ./gradlew :kekkai:build -Porg.gradle.java.instal
 - 运行客户端：`./gradlew :kekkai:runClient`，创造模式物品栏的 Kekkai 标签页里有调试杖（右键发射一圈球弹，潜行右键发射符札）。
 - 运行 GameTest：`./gradlew :kekkai:runGameTestServer`（注意：测试结构的地板在相对坐标 y=1，站在地上的实体放在 y=2）
 - GoP：`./gradlew :grimoireofpatchouli:runClient`（同时加载 kekkai 和 JEI）、`:grimoireofpatchouli:runGameTestServer`、`:grimoireofpatchouli:runShowcase`（依次宣言每张 GoP 符卡并截图）
-- GoA：`./gradlew :grimoireofalice:runGameTestServer`（祭坛配方、小神社合成、蘑菇、面具等）、`:grimoireofalice:runShowcase`（摆出所有方块、所有物品的展示框墙、穿着每件护甲的盔甲架和每种实体的客户端副本，截图到 `grimoireofalice/run-showcase/screenshots/`）
+- GoA：`./gradlew :grimoireofalice:runGameTestServer`（祭坛配方、小神社合成、蘑菇、面具、实体、蓬莱人复活、万宝槌、飞行、弹幕物品、太阳反弹、物品栏等）、`:grimoireofalice:runShowcase`（摆出所有方块、所有物品的展示框墙、穿着每件护甲的盔甲架、每种实体和物品弹幕的客户端副本、变小的玩家、时停反色，再打开魔理沙帽子和符卡袋的界面，截图到 `grimoireofalice/run-showcase/screenshots/`）
 - 渲染截图：`./gradlew :kekkai:runShowcase`，自动建一个超平坦世界，在面前摆一排弹幕，从 4 个角度截图，再拍符卡、东方道具、HUD 和物品图标到 `kekkai/run-showcase/screenshots/` 后退出。代码在 `kekkai/src/devtools`，不会打进发布的 jar。

@@ -5,14 +5,28 @@ import arekkuusu.grimoireofalice.common.Alice;
 import arekkuusu.grimoireofalice.common.block.ModBlocks;
 import arekkuusu.grimoireofalice.common.block.tile.TileMiniShrine;
 import arekkuusu.grimoireofalice.common.block.tile.TileStoneSphere;
+import arekkuusu.grimoireofalice.common.core.capability.AliceCapabilities;
+import arekkuusu.grimoireofalice.common.danmaku.GOADanmaku;
 import arekkuusu.grimoireofalice.common.entity.*;
+import arekkuusu.grimoireofalice.common.inventory.ItemInventory;
+import arekkuusu.grimoireofalice.common.inventory.ItemInventoryMenu;
 import arekkuusu.grimoireofalice.common.item.ModItems;
 import arekkuusu.grimoireofalice.common.lib.LibMod;
+import com.mojang.authlib.GameProfile;
+import io.github.teamgensouspark.kekkai.danmaku.DanmakuManager;
+import io.github.teamgensouspark.kekkai.danmaku.DanmakuTemplate;
+import io.github.teamgensouspark.kekkai.danmaku.data.ShotData;
+import io.github.teamgensouspark.kekkai.item.KekkaiItems;
+import io.github.teamgensouspark.kekkai.lib.LibColor;
+import io.github.teamgensouspark.kekkai.lib.LibShotData;
+import io.github.teamgensouspark.kekkai.math.Vector3;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.RemotePlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -49,6 +63,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.List;
+import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 /**
@@ -62,7 +78,12 @@ public final class AliceShowcase {
 	private static final String WORLD = "alice_showcase";
 	private static final int WALL_WIDTH = 16;
 
-	private record View(String name, double x, double y, double z, float yaw, float pitch) {
+	private record View(String name, double x, double y, double z, float yaw, float pitch, Consumer<ServerPlayer> action) {
+
+		View(String name, double x, double y, double z, float yaw, float pitch) {
+			this(name, x, y, z, yaw, pitch, player -> {
+			});
+		}
 	}
 
 	private static final List<View> VIEWS = List.of(
@@ -84,7 +105,14 @@ public final class AliceShowcase {
 			new View("entities_3", 108.5, 1.5, 1.5, 0, 10),
 			new View("entities_4", 120.5, 1.5, 1.5, 0, 10),
 			new View("entities_book", 128.5, 1.5, 4, 0, 10),
-			new View("shrine_beams", 7.5, 1, 0.5, 0, -5));
+			new View("shrine_beams", 7.5, 1, 0.5, 0, -5),
+			new View("danmaku", 155.5, 1.5, 1.5, 0, 10),
+			new View("small_player", 171.5, 1, 3.5, 0, 10),
+			new View("stop_watch", 240.5, 1.5, 3.5, 0, 10),
+			new View("gui_hat", 8.5, 5, 4.5, 0, 0, player -> openInventory(player, ModItems.MARISA_HAT.get(),
+					ItemInventoryMenu.Kind.HAT, new ItemStack(Items.DIAMOND), new ItemStack(Items.BOOK))),
+			new View("gui_pouch", 8.5, 5, 4.5, 0, 0, player -> openInventory(player, ModItems.SPELLCARD_POUCH.get(),
+					ItemInventoryMenu.Kind.POUCH, new ItemStack(KekkaiItems.SPELLCARD.get()), new ItemStack(KekkaiItems.SPELLCARD.get()))));
 
 	private static boolean worldCreated;
 	private static int ticksInWorld;
@@ -162,7 +190,22 @@ public final class AliceShowcase {
 		double ground = player.serverLevel().getSharedSpawnPos().getY();
 		player.getAbilities().flying = true;
 		player.onUpdateAbilities();
+		player.closeContainer();
 		player.teleportTo(player.serverLevel(), view.x(), ground + view.y(), view.z(), view.yaw(), view.pitch());
+		view.action().accept(player);
+	}
+
+	/** Opens the screen of an item holding the given stacks, like using it would. */
+	private static void openInventory(ServerPlayer player, Item item, ItemInventoryMenu.Kind kind, ItemStack... contents) {
+		ItemStack stack = new ItemStack(item);
+		ItemInventory inventory = kind.inventory(stack);
+		for(int i = 0; i < contents.length; i++) {
+			inventory.insertItem(i, contents[i], false);
+		}
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		// The client builds its screen from the item in its hand, send it first
+		player.inventoryMenu.broadcastChanges();
+		ItemInventoryMenu.open(player, kind, InteractionHand.MAIN_HAND);
 	}
 
 	private static void setUpScene(MinecraftServer server) {
@@ -284,7 +327,6 @@ public final class AliceShowcase {
 				new EntitySpiritualStrikeTalisman(ModEntities.SPIRITUAL_STRIKE_TALISMAN.get(), level),
 				new EntityGap(ModEntities.GAP.get(), level),
 				new EntityKinkakuJiCeiling(ModEntities.KINKAKU_JI_CEILING.get(), level),
-				new EntityStopWatch(ModEntities.STOP_WATCH.get(), level),
 				new EntityNazrinPendulum(ModEntities.NAZRIN_PENDULUM.get(), level),
 				new EntityCursedDecoyDoll(ModEntities.CURSED_DECOY_DOLL.get(), level),
 				new EntityYoukaiBook(ModEntities.YOUKAI_BOOK.get(), level));
@@ -295,5 +337,53 @@ public final class AliceShowcase {
 			level.putNonPlayerEntity(-1000 - i, entity);
 		}
 		Alice.LOGGER.info("Showcase: {} entities", entities.size());
+
+		// Far from the rest, it inverts the colors of everything within 32 blocks
+		EntityStopWatch watch = new EntityStopWatch(ModEntities.STOP_WATCH.get(), level);
+		watch.setNoGravity(true);
+		watch.moveTo(240.5, y, 6.5, 180, 0);
+		level.putNonPlayerEntity(-2000, watch);
+
+		setUpDanmaku(level, y);
+		setUpPlayers(level, ground + 1);
+	}
+
+	/** Still danmaku of the shots the items use. They are only on the client. */
+	private static void setUpDanmaku(ClientLevel level, double y) {
+		List<ShotData> shots = List.of(
+				LibShotData.SHOT_NOTE1.setMainColor(LibColor.COLOR_SATURATED_CYAN),
+				GOADanmaku.sun(),
+				GOADanmaku.sun().setMainColor(LibColor.COLOR_SATURATED_RED).setSize(2),
+				LibShotData.SHOT_CRYSTAL1.setMainColor(LibColor.COLOR_SATURATED_MAGENTA),
+				LibShotData.SHOT_POINTED_LASER_LONG.setMainColor(LibColor.COLOR_SATURATED_YELLOW).setSizeZ(4),
+				LibShotData.SHOT_SPHERE_DARK.setMainColor(LibColor.COLOR_SATURATED_RED).setSize(2F),
+				LibShotData.SHOT_POINTED_LASER.setSizeZ(4),
+				LibShotData.SHOT_CIRCLE.setSize(1.5F));
+		DanmakuManager manager = DanmakuManager.get(level);
+		for(int i = 0; i < shots.size(); i++) {
+			manager.spawn(DanmakuTemplate.builder()
+					.setLevel(level)
+					.setShot(shots.get(i).setEnd(100_000))
+					.setPos(new Vector3(150.5 + i * 1.5, y + 0.5, 6.5))
+					.setDirection(Vector3.NORTH)
+					.setMovementData(0D)
+					.build());
+		}
+	}
+
+	/** A player made small by the mallet, next to one of normal size. */
+	private static void setUpPlayers(ClientLevel level, double y) {
+		for(int i = 0; i < 2; i++) {
+			RemotePlayer player = new RemotePlayer(level, new GameProfile(UUID.randomUUID(), "alice_" + i));
+			player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.MIRACLE_MALLET.get()));
+			player.moveTo(170.5 + i * 2, y, 6.5, 180, 0);
+			player.setYHeadRot(180);
+			player.setYBodyRot(180);
+			if(i == 1) {
+				AliceCapabilities.mallet(player).ifPresent(mallet -> mallet.setSmall(true));
+				player.refreshDimensions();
+			}
+			level.addPlayer(-3000 - i, player);
+		}
 	}
 }

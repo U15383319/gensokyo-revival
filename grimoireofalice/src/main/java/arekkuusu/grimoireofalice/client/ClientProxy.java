@@ -11,14 +11,18 @@
 package arekkuusu.grimoireofalice.client;
 
 import arekkuusu.grimoireofalice.client.effect.GlowParticle;
+import arekkuusu.grimoireofalice.client.gui.GuiItemInventory;
 import arekkuusu.grimoireofalice.client.render.AliceEntityRenderers;
 import arekkuusu.grimoireofalice.client.render.RenderYoukaiBook;
 import arekkuusu.grimoireofalice.client.render.model.AliceModelLayers;
 import arekkuusu.grimoireofalice.client.render.tile.TileItemStackRenderer;
 import arekkuusu.grimoireofalice.client.render.tile.TileMiniShrineRenderer;
 import arekkuusu.grimoireofalice.common.ModParticles;
+import arekkuusu.grimoireofalice.common.danmaku.GOADanmaku;
 import arekkuusu.grimoireofalice.common.entity.ModEntities;
 import arekkuusu.grimoireofalice.common.event.GeneralEvents;
+import arekkuusu.grimoireofalice.common.inventory.ModMenus;
+import arekkuusu.grimoireofalice.common.item.ItemJeweled;
 import arekkuusu.grimoireofalice.common.item.ItemNazrinStick;
 import arekkuusu.grimoireofalice.common.item.ItemRodOfRemorse;
 import arekkuusu.grimoireofalice.common.block.tile.ModTiles;
@@ -26,12 +30,16 @@ import arekkuusu.grimoireofalice.common.item.ItemGhostAnchor;
 import arekkuusu.grimoireofalice.common.item.ItemThirdEye;
 import arekkuusu.grimoireofalice.common.item.ModItems;
 import arekkuusu.grimoireofalice.common.lib.LibMod;
+import io.github.teamgensouspark.kekkai.client.render.FormRenderer;
+import io.github.teamgensouspark.kekkai.client.render.FormRenderers;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -39,7 +47,10 @@ import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 
 /**
@@ -74,6 +85,19 @@ public final class ClientProxy {
 					(stack, level, entity, seed) -> entity != null && entity.swinging ? 1F : 0F);
 			ItemProperties.register(ModItems.NAZRIN_STICK.get(), property("stick"),
 					(stack, level, entity, seed) -> ItemNazrinStick.getType(stack));
+			for(RegistryObject<Item> instrument : List.of(ModItems.LUNASA_VIOLIN, ModItems.LYRICA_PIANO, ModItems.MERLIN_TRUMPET)) {
+				ItemProperties.register(instrument.get(), property("playing"), ClientProxy::isUsing);
+			}
+			for(RegistryObject<Item> jeweled : List.of(ModItems.JEWELED_HOURAI, ModItems.SHOU_LAMP)) {
+				ItemProperties.register(jeweled.get(), property("jewels"), (stack, level, entity, seed) -> ItemJeweled.getJewels(stack));
+			}
+			for(RegistryObject<Item> camera : List.of(ModItems.AYA_CAMERA, ModItems.HATATE_CAMERA)) {
+				ItemProperties.register(camera.get(), property("taking_photo"), ClientProxy::isUsing);
+			}
+			ItemProperties.register(ModItems.NUCLEAR_ROD.get(), property("using"), ClientProxy::isUsing);
+			MenuScreens.register(ModMenus.MARISA_HAT.get(), GuiItemInventory::new);
+			MenuScreens.register(ModMenus.SPELLCARD_POUCH.get(), GuiItemInventory::new);
+			FormRenderers.register(GOADanmaku.WIND_FORM, FormRenderer.NONE);
 		});
 	}
 
@@ -86,7 +110,7 @@ public final class ClientProxy {
 		event.registerSpriteSet(ModParticles.NEEDLE_SWING.get(), sprites -> new GlowParticle.Provider(sprites, GlowParticle.Kind.NEEDLE_SWING));
 		event.registerSpriteSet(ModParticles.NETHER_FIRE.get(), sprites -> new GlowParticle.Provider(sprites, GlowParticle.Kind.NETHER_FIRE));
 		event.registerSpriteSet(ModParticles.RED_GAS.get(), sprites -> new GlowParticle.Provider(sprites, GlowParticle.Kind.GAS));
-		event.registerSpriteSet(ModParticles.RED_MIST.get(), sprites -> new GlowParticle.Provider(sprites, GlowParticle.Kind.GAS));
+		event.registerSpriteSet(ModParticles.RED_MIST.get(), sprites -> new GlowParticle.Provider(sprites, GlowParticle.Kind.RED_MIST));
 		event.registerSpriteSet(ModParticles.SHINMYOUMARU_SPARKLE.get(),
 				sprites -> new GlowParticle.Provider(sprites, GlowParticle.Kind.SPARKLE));
 	}

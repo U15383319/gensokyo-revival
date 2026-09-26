@@ -57,7 +57,7 @@ public final class AliceEntityGameTests {
 	}
 
 	/** Like GoP's: the helper's mock server player does not work with Forge. */
-	private static ServerPlayer mockPlayer(GameTestHelper helper, Vec3 relativePos) {
+	static ServerPlayer mockPlayer(GameTestHelper helper, Vec3 relativePos) {
 		ServerLevel level = helper.getLevel();
 		ServerPlayer player = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "alice-test-player"));
 		player.connection = new ServerGamePacketListenerImpl(level.getServer(), new Connection(PacketFlow.SERVERBOUND), player);
