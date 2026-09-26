@@ -159,8 +159,8 @@ GoA 许可证要求注明作者并标出修改，所以子项目带有原 `LICEN
 | 批次 | 内容 | 状态 |
 |---|---|---|
 | A | 骨架、资源、方块（含小神社祭坛与石球）、材料、食物、面具、帽子与护甲、不依赖实体的武器、创造标签页、箱子/钓鱼战利品 | ✅ |
-| B | 19 个实体（阴阳玉、魔法阵、云山拳头、隙间、妖怪书等）、GoA 的 5 种粒子，以及用到它们的 30 多个物品（两把御币和奇迹、秒表、冰剑、艾丽的镰刀、草薙剑等）；物品相关事件 | ✅（实体暂时不可见，模型在 C） |
-| C | 客户端：25 个 ModelBase 模型（帽子、面具、翅膀等）→ LayerDefinition，实体渲染，粒子，祭坛光束 | ⏳ |
+| B | 19 个实体（阴阳玉、魔法阵、云山拳头、隙间、妖怪书等）、GoA 的 5 种粒子，以及用到它们的 30 多个物品（两把御币和奇迹、秒表、冰剑、艾丽的镰刀、草薙剑等）；物品相关事件 | ✅ |
+| C | 客户端：25 个 Tabula 模型由脚本转成 LayerDefinition；护甲模型（帽子、面具、翅膀、第三只眼、云山等）、18 个实体渲染器、小神社的光束 | ✅ |
 | D | 弹幕与符卡物品（乐器、天狗扇、莱瓦汀、相机等），GoA 的弹幕形状/子实体/变体 | ⏳ |
 | E | 蓬莱人与万宝槌 capability、飞行物品、事件、网络包、魔理沙帽子的 GUI | ⏳ |
 | F | JEI（祭坛配方、说明）、成就 → 进度、世界生成（矿石、蘑菇、巨石） | ⏳ |
@@ -181,6 +181,9 @@ GoA 许可证要求注明作者并标出修改，所以子项目带有原 `LICEN
 - 纳兹琳的摆锤原来按矿物词典名查找指定矿石，现在用方块标签（如 `forge:ores/iron`）。
 - 隙间可以用任何染料染色（原来要求矿物词典里的 dye 名）。
 - GoA 的 5 种粒子注册成了粒子类型，服务端也能发送；少名针的挥击粒子由服务端发出，所有人都能看到。
+- 1.12 的模型由脚本 `port_goa_models.py` 从旧模型类的构造函数生成（`AliceModelLayers`，部件名是字段名的蛇形写法）。护甲里被 `bipedHead = hat` 这类写法替换的部件，直接成为玩家模型对应的部件，由 Forge 的 `IClientItemExtensions` 提供。
+- 1.12 渲染器手动设置的 GL 混合改成了自定义 RenderType：`additive`（SRC_ALPHA, ONE）和 `screen`（ONE, ONE_MINUS_SRC_COLOR）；原来的 bright 着色器只是忽略光照，现在用满亮度光照代替。小神社的光束用三角形 RenderType（原版龙死亡光线用四边形模式画三角形，顶点对不齐）。
+- 护甲渲染器给的缓冲区固定是不透明的镂空类型。云山半透明的云要在最后另外取一个半透明缓冲区来画；云按 1.12 的实际比例（0.05 而不是 1/16）缩小了。
 - 龙之颈玉的号角声现在听得到（1.12 在客户端以空玩家播放，实际没有声音）；云山的拳头按 ±45° 分开（1.12 把角度当弧度传了进去）；早苗御币的"时间"奇迹保留天数（1.12 直接把时间设成 0 或 14000）。
 
 ## 开发
@@ -194,5 +197,5 @@ JAVA_HOME=D:/Software/jdk/jdk17 ./gradlew :kekkai:build -Porg.gradle.java.instal
 - 运行客户端：`./gradlew :kekkai:runClient`，创造模式物品栏的 Kekkai 标签页里有调试杖（右键发射一圈球弹，潜行右键发射符札）。
 - 运行 GameTest：`./gradlew :kekkai:runGameTestServer`（注意：测试结构的地板在相对坐标 y=1，站在地上的实体放在 y=2）
 - GoP：`./gradlew :grimoireofpatchouli:runClient`（同时加载 kekkai 和 JEI）、`:grimoireofpatchouli:runGameTestServer`、`:grimoireofpatchouli:runShowcase`（依次宣言每张 GoP 符卡并截图）
-- GoA：`./gradlew :grimoireofalice:runGameTestServer`（祭坛配方、小神社合成、蘑菇、面具等）、`:grimoireofalice:runShowcase`（摆出所有方块，并把所有物品放进展示框墙，截图到 `grimoireofalice/run-showcase/screenshots/`）
+- GoA：`./gradlew :grimoireofalice:runGameTestServer`（祭坛配方、小神社合成、蘑菇、面具等）、`:grimoireofalice:runShowcase`（摆出所有方块、所有物品的展示框墙、穿着每件护甲的盔甲架和每种实体的客户端副本，截图到 `grimoireofalice/run-showcase/screenshots/`）
 - 渲染截图：`./gradlew :kekkai:runShowcase`，自动建一个超平坦世界，在面前摆一排弹幕，从 4 个角度截图，再拍符卡、东方道具、HUD 和物品图标到 `kekkai/run-showcase/screenshots/` 后退出。代码在 `kekkai/src/devtools`，不会打进发布的 jar。

@@ -11,7 +11,11 @@
 package arekkuusu.grimoireofalice.client;
 
 import arekkuusu.grimoireofalice.client.effect.GlowParticle;
+import arekkuusu.grimoireofalice.client.render.AliceEntityRenderers;
+import arekkuusu.grimoireofalice.client.render.RenderYoukaiBook;
+import arekkuusu.grimoireofalice.client.render.model.AliceModelLayers;
 import arekkuusu.grimoireofalice.client.render.tile.TileItemStackRenderer;
+import arekkuusu.grimoireofalice.client.render.tile.TileMiniShrineRenderer;
 import arekkuusu.grimoireofalice.common.ModParticles;
 import arekkuusu.grimoireofalice.common.entity.ModEntities;
 import arekkuusu.grimoireofalice.common.event.GeneralEvents;
@@ -27,8 +31,6 @@ import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
@@ -37,10 +39,8 @@ import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
 
 /**
  * Client setup: item model properties and renderers.
@@ -49,10 +49,6 @@ import java.util.List;
 public final class ClientProxy {
 
 	private ClientProxy() {
-	}
-
-	private static <T extends Entity> void registerNoop(EntityRenderersEvent.RegisterRenderers event, EntityType<T> type) {
-		event.registerEntityRenderer(type, NoopRenderer::new);
 	}
 
 	private static ResourceLocation property(String name) {
@@ -96,17 +92,33 @@ public final class ClientProxy {
 	}
 
 	@SubscribeEvent
+	public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+		AliceModelLayers.register(event);
+	}
+
+	@SubscribeEvent
 	public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-		// The entity models are ported in the next step, until then the entities are invisible
-		for(RegistryObject<? extends EntityType<?>> type : List.of(ModEntities.NAZRIN_PENDULUM, ModEntities.MAGIC_CIRCLE,
-				ModEntities.DRAGON_JEWEL, ModEntities.UNZAN_FIST, ModEntities.ELLY_SCYTHE, ModEntities.CURSED_DECOY_DOLL,
-				ModEntities.HAKUREI_ORB, ModEntities.BARRIER, ModEntities.MIRACLE_LANTERN, ModEntities.NETHER_SOUL,
-				ModEntities.FIERY_SWORD, ModEntities.ICE_BLOCK, ModEntities.MIRACLE_CIRCLE, ModEntities.SPIRITUAL_STRIKE_TALISMAN,
-				ModEntities.GAP, ModEntities.KINKAKU_JI_CEILING, ModEntities.CAMERA_SQUARE, ModEntities.STOP_WATCH,
-				ModEntities.YOUKAI_BOOK)) {
-			registerNoop(event, type.get());
-		}
+		event.registerEntityRenderer(ModEntities.NAZRIN_PENDULUM.get(), AliceEntityRenderers.NazrinPendulum::new);
+		event.registerEntityRenderer(ModEntities.MAGIC_CIRCLE.get(), AliceEntityRenderers.MagicCircle::new);
+		event.registerEntityRenderer(ModEntities.DRAGON_JEWEL.get(), AliceEntityRenderers.DragonJewel::new);
+		event.registerEntityRenderer(ModEntities.UNZAN_FIST.get(), AliceEntityRenderers.UnzanFist::new);
+		event.registerEntityRenderer(ModEntities.ELLY_SCYTHE.get(), AliceEntityRenderers.EllyScythe::new);
+		event.registerEntityRenderer(ModEntities.CURSED_DECOY_DOLL.get(), AliceEntityRenderers.DecoyDoll::new);
+		event.registerEntityRenderer(ModEntities.HAKUREI_ORB.get(), AliceEntityRenderers.HakureiOrb::new);
+		event.registerEntityRenderer(ModEntities.BARRIER.get(), AliceEntityRenderers.Barrier::new);
+		event.registerEntityRenderer(ModEntities.MIRACLE_LANTERN.get(), AliceEntityRenderers.MiracleLantern::new);
+		// The nether soul is only its particles
+		event.registerEntityRenderer(ModEntities.NETHER_SOUL.get(), NoopRenderer::new);
+		event.registerEntityRenderer(ModEntities.FIERY_SWORD.get(), AliceEntityRenderers.FierySword::new);
+		event.registerEntityRenderer(ModEntities.ICE_BLOCK.get(), AliceEntityRenderers.IceBlock::new);
+		event.registerEntityRenderer(ModEntities.MIRACLE_CIRCLE.get(), AliceEntityRenderers.MiracleCircle::new);
+		event.registerEntityRenderer(ModEntities.SPIRITUAL_STRIKE_TALISMAN.get(), AliceEntityRenderers.Talisman::new);
+		event.registerEntityRenderer(ModEntities.GAP.get(), AliceEntityRenderers.Gap::new);
+		event.registerEntityRenderer(ModEntities.KINKAKU_JI_CEILING.get(), AliceEntityRenderers.KinkakuJiCeiling::new);
+		event.registerEntityRenderer(ModEntities.CAMERA_SQUARE.get(), AliceEntityRenderers.CameraSquare::new);
+		event.registerEntityRenderer(ModEntities.STOP_WATCH.get(), AliceEntityRenderers.StopWatch::new);
+		event.registerEntityRenderer(ModEntities.YOUKAI_BOOK.get(), RenderYoukaiBook::new);
 		event.registerBlockEntityRenderer(ModTiles.STONE_SPHERE.get(), context -> new TileItemStackRenderer<>(context, 0.38F));
-		event.registerBlockEntityRenderer(ModTiles.MINI_SHRINE.get(), context -> new TileItemStackRenderer<>(context, 1.38F));
+		event.registerBlockEntityRenderer(ModTiles.MINI_SHRINE.get(), TileMiniShrineRenderer::new);
 	}
 }

@@ -100,6 +100,11 @@ public class EntityCameraSquare extends EntityOwned {
 				e -> e != player && !e.isInvulnerable() && !(e instanceof HangingEntity) && !(e instanceof EntityOwned));
 	}
 
+	/** For showing the square without a player, like in screenshots. */
+	public void setShowcaseSize(float size) {
+		entityData.set(SIZE, size);
+	}
+
 	public float getSize() {
 		return entityData.get(SIZE);
 	}

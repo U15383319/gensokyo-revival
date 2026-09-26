@@ -75,6 +75,11 @@ public class EntityMagicCircle extends EntityOwned {
 		}
 	}
 
+	/** For showing the circle without a host, like in screenshots. */
+	public void setShowcaseSize(float size) {
+		entityData.set(SIZE, size);
+	}
+
 	public float getCircleSize() {
 		return entityData.get(SIZE);
 	}

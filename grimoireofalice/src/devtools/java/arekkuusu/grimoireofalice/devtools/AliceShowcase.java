@@ -3,13 +3,19 @@ package arekkuusu.grimoireofalice.devtools;
 
 import arekkuusu.grimoireofalice.common.Alice;
 import arekkuusu.grimoireofalice.common.block.ModBlocks;
+import arekkuusu.grimoireofalice.common.block.tile.TileMiniShrine;
 import arekkuusu.grimoireofalice.common.block.tile.TileStoneSphere;
+import arekkuusu.grimoireofalice.common.entity.*;
 import arekkuusu.grimoireofalice.common.item.ModItems;
 import arekkuusu.grimoireofalice.common.lib.LibMod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -66,7 +72,19 @@ public final class AliceShowcase {
 			new View("items_top_left", 4.5, 7, 9, 0, 0),
 			new View("items_top_right", 12.5, 7, 9, 0, 0),
 			new View("items_bottom_left", 4.5, 2.5, 9, 0, 0),
-			new View("items_bottom_right", 12.5, 2.5, 9, 0, 0));
+			new View("items_bottom_right", 12.5, 2.5, 9, 0, 0),
+			new View("armor_top", 38, 6, 4.5, 0, 90),
+			new View("armor_heads_1", 35, 1.2, 1.2, 0, 5),
+			new View("armor_heads_2", 43, 1.2, 1.2, 0, 5),
+			new View("armor_heads_3", 50.5, 1.2, 1.2, 0, 5),
+			new View("armor_body", 66, 1.2, 0.5, 0, 5),
+			new View("armor_back", 66, 1.2, 7.5, 180, 5),
+			new View("entities_1", 84.5, 1.5, 1.5, 0, 10),
+			new View("entities_2", 96.5, 1.5, 1.5, 0, 10),
+			new View("entities_3", 108.5, 1.5, 1.5, 0, 10),
+			new View("entities_4", 120.5, 1.5, 1.5, 0, 10),
+			new View("entities_book", 128.5, 1.5, 4, 0, 10),
+			new View("shrine_beams", 7.5, 1, 0.5, 0, -5));
 
 	private static boolean worldCreated;
 	private static int ticksInWorld;
@@ -198,5 +216,84 @@ public final class AliceShowcase {
 			level.addFreshEntity(frame);
 		}
 		Alice.LOGGER.info("Showcase: {} items on the wall", items.size());
+
+		if(level.getBlockEntity(base.offset(7, 0, 3)) instanceof TileMiniShrine shrine) {
+			shrine.setItemStack(new ItemStack(Items.DIAMOND_SWORD));
+		}
+		setUpArmor(level, base);
+		Minecraft.getInstance().execute(() -> setUpEntities(ground));
+	}
+
+	/** Armor stands facing the camera, wearing each armor piece. */
+	private static void setUpArmor(ServerLevel level, BlockPos base) {
+		List<Item> heads = List.of(ModItems.FOX_MASK.get(), ModItems.RAIDEN_MASK.get(), ModItems.MONKEY_MASK.get(),
+				ModItems.HYOTTOKO_MASK.get(), ModItems.FUKU_NO_KAMI_MASK.get(), ModItems.UBA_MASK.get(), ModItems.HANNYA_MASK.get(),
+				ModItems.KOOMOTE_MASK.get(), ModItems.MASK_OF_HOPE.get(), ModItems.KOKORO_MASKS.get(), ModItems.TOYOSATOMIMI_HAT.get(),
+				ModItems.SUWAKO_HAT.get(), ModItems.KAPPA_HAT.get(), ModItems.MARISA_HAT.get(), ModItems.SHINMYOUMARU_HAT.get(),
+				ModItems.TENSHI_HAT.get());
+		for(int i = 0; i < heads.size(); i++) {
+			armorStand(level, base.getX() + 30.5 + i * 1.5, base.getY(), base.getZ() + 4.5, EquipmentSlot.HEAD, heads.get(i));
+		}
+		List<Item> bodies = List.of(ModItems.KANAKO_SHIMENAWA.get(), ModItems.ICHIRIN_UNZAN.get(), ModItems.FIRE_ROBE.get(),
+				ModItems.UTSUHO_WINGS.get(), ModItems.MIKO_CLOAK.get(), ModItems.THIRD_EYE.get(), ModItems.NUCLEAR_BOOTS.get());
+		for(int i = 0; i < bodies.size(); i++) {
+			Item item = bodies.get(i);
+			EquipmentSlot slot = item == ModItems.NUCLEAR_BOOTS.get() ? EquipmentSlot.FEET : EquipmentSlot.CHEST;
+			ArmorStand stand = armorStand(level, base.getX() + 60.5 + i * 2, base.getY(), base.getZ() + 4.5, slot, item);
+			if(item == ModItems.ICHIRIN_UNZAN.get()) {
+				stand.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.ICHIRIN_RING.get()));
+			}
+		}
+	}
+
+	private static ArmorStand armorStand(ServerLevel level, double x, double y, double z, EquipmentSlot slot, Item item) {
+		ArmorStand stand = new ArmorStand(level, x, y, z);
+		stand.setYRot(180);
+		stand.setYBodyRot(180);
+		stand.setYHeadRot(180);
+		stand.setShowArms(true);
+		stand.setNoBasePlate(true);
+		stand.setItemSlot(slot, new ItemStack(item));
+		level.addFreshEntity(stand);
+		return stand;
+	}
+
+	/**
+	 * Client side copies of the entities: on the server most of them would go away right away without an owner.
+	 */
+	private static void setUpEntities(int ground) {
+		ClientLevel level = Minecraft.getInstance().level;
+		if(level == null) {
+			return;
+		}
+		double y = ground + 1.5;
+		EntityHakureiOrb orb = new EntityHakureiOrb(ModEntities.HAKUREI_ORB.get(), level);
+		orb.setSize(2);
+		EntityMagicCircle circle = new EntityMagicCircle(ModEntities.MAGIC_CIRCLE.get(), level);
+		circle.setShowcaseSize(0.5F);
+		EntityCameraSquare camera = new EntityCameraSquare(ModEntities.CAMERA_SQUARE.get(), level);
+		camera.setShowcaseSize(2);
+		EntityEllyScythe scythe = new EntityEllyScythe(ModEntities.ELLY_SCYTHE.get(), level);
+		List<Entity> entities = List.of(orb, circle, camera, scythe,
+				new EntityBarrier(ModEntities.BARRIER.get(), level),
+				new EntityDragonJewel(ModEntities.DRAGON_JEWEL.get(), level),
+				new EntityUnzanFist(ModEntities.UNZAN_FIST.get(), level),
+				new EntityMiracleLantern(ModEntities.MIRACLE_LANTERN.get(), level),
+				new EntityFierySword(ModEntities.FIERY_SWORD.get(), level),
+				new EntityMiracleCircle(ModEntities.MIRACLE_CIRCLE.get(), level),
+				new EntitySpiritualStrikeTalisman(ModEntities.SPIRITUAL_STRIKE_TALISMAN.get(), level),
+				new EntityGap(ModEntities.GAP.get(), level),
+				new EntityKinkakuJiCeiling(ModEntities.KINKAKU_JI_CEILING.get(), level),
+				new EntityStopWatch(ModEntities.STOP_WATCH.get(), level),
+				new EntityNazrinPendulum(ModEntities.NAZRIN_PENDULUM.get(), level),
+				new EntityCursedDecoyDoll(ModEntities.CURSED_DECOY_DOLL.get(), level),
+				new EntityYoukaiBook(ModEntities.YOUKAI_BOOK.get(), level));
+		for(int i = 0; i < entities.size(); i++) {
+			Entity entity = entities.get(i);
+			entity.setNoGravity(true);
+			entity.moveTo(80.5 + i * 3, y, 6.5, 180, 0);
+			level.putNonPlayerEntity(-1000 - i, entity);
+		}
+		Alice.LOGGER.info("Showcase: {} entities", entities.size());
 	}
 }
