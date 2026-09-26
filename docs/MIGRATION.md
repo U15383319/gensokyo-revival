@@ -126,7 +126,7 @@ rework 分支的实际完成度比预期低：渲染器只画两颗写死的测�
 - [ ] 老 DC 的 Boss 相关：悬浮移动 AI、Boss 血条（GoA/GoP 未使用，需要时再做）
 - [ ] 东方音效（老 DC 的音效文件来源不明，暂用原版音效）
 
-### 阶段 3：Grimoire of Patchouli（已完成，GoA 联动部分除外）
+### 阶段 3：Grimoire of Patchouli（已完成）
 
 子项目 `grimoireofpatchouli/`，modid 不变，GPL-3.0，版本 `2.0.0-alpha.1`，依赖 kekkai；JEI 为可选依赖。
 
@@ -138,7 +138,7 @@ rework 分支的实际完成度比预期低：渲染器只画两颗写死的测�
 | 符卡台方块（对使用者宣言符卡，用于练习） | ✅ |
 | 铁砧配方 API + 黑樱剑配方（装了 GoA 时用楼观剑+白楼剑，否则用钻石剑+下界之星），JEI 显示 | ✅ |
 | 击杀生物 1% 概率（Boss 必定）掉落符卡袋 | ✅ |
-| 「明珠暗投」（`pearl_dark_cast`）：发射 GoA 的博丽阴阳玉实体 | ⏳ 等 GoA 移植后通过联动模块恢复 |
+| 「明珠暗投」（`pearl_dark_cast`）：发射 GoA 的博丽阴阳玉实体 | ✅ 只在装了 GoA 时注册（`compat/goa`） |
 
 与 1.12 版的差异：
 - 月相仪不再只在装了 GoA 时才注册：它只用到了月相名称，现在由 GoP 自己提供。
@@ -148,7 +148,7 @@ rework 分支的实际完成度比预期低：渲染器只画两颗写死的测�
 
 移植过程中发现并修复了 kekkai 的一个性能问题：长条弹幕的碰撞检测原先按"能包住任意朝向的立方体"搜索，Master Spark 长到 200 多格时，每 tick 要检查数千万个方块。现在把碰撞盒沿长轴切段，每段单独搜索。
 
-### 阶段 4：Grimoire of Alice（进行中）
+### 阶段 4：Grimoire of Alice（已完成）
 
 子项目 `grimoireofalice/`，modid 和包名 `arekkuusu.grimoireofalice` 不变，版本 `4.0.0-alpha.1`，依赖 kekkai。
 GoA 许可证要求注明作者并标出修改，所以子项目带有原 `LICENSE.md` 和列出改动的 `NOTICE`，每个移植后的源文件头部也保留原作者声明，并注明已修改。
@@ -164,7 +164,7 @@ GoA 许可证要求注明作者并标出修改，所以子项目带有原 `LICEN
 | D | 弹幕物品（三把乐器、天狗扇、莱瓦汀、寅丸星的宝塔、蓬莱玉枝、绯想之剑、核能棒、两台相机、阿贾的红石），GoA 自己的弹幕：风（形状 + 子实体）、太阳（子实体） | ✅ |
 | E | 蓬莱人与万宝槌 capability、网络包、飞行物品、蓬莱药、万宝槌、魔理沙帽子与符卡袋的界面、时停反色 | ✅ |
 | F | JEI 祭坛配方分类（显示合成条件）、9 个成就 → 进度、世界生成（非想非非想石矿、蘑菇、京丸牡丹）、妖怪书的自然生成 | ✅ |
-| G | 恢复 GoP 的「明珠暗投」 | ⏳ |
+| G | 恢复 GoP 的「明珠暗投」：GoP 对 GoA 是 `compileOnly` 依赖，联动类只在装了 GoA 时加载；在第 10、30、60 tick 各扔出一个 4 倍大的阴阳玉（1.12 用反射调用 `setSize`，现在直接调用） | ✅ |
 
 批次 A 尚未移植的物品先注册为普通物品（有贴图和名字，没有行为），在对应批次换成正式的类；到批次 E 为止所有物品都有了正式的类。
 
@@ -208,6 +208,6 @@ JAVA_HOME=D:/Software/jdk/jdk17 ./gradlew :kekkai:build -Porg.gradle.java.instal
 
 - 运行客户端：`./gradlew :kekkai:runClient`，创造模式物品栏的 Kekkai 标签页里有调试杖（右键发射一圈球弹，潜行右键发射符札）。
 - 运行 GameTest：`./gradlew :kekkai:runGameTestServer`（注意：测试结构的地板在相对坐标 y=1，站在地上的实体放在 y=2）
-- GoP：`./gradlew :grimoireofpatchouli:runClient`（同时加载 kekkai 和 JEI）、`:grimoireofpatchouli:runGameTestServer`、`:grimoireofpatchouli:runShowcase`（依次宣言每张 GoP 符卡并截图）
+- GoP：`./gradlew :grimoireofpatchouli:runClient`（同时加载 kekkai 和 JEI）、`:grimoireofpatchouli:runGameTestServer`、`:grimoireofpatchouli:runShowcase`（依次宣言每张 GoP 符卡并截图）。加 `-PwithGoA` 会同时加载 GoA，用来测试联动（「明珠暗投」、黑樱剑改用楼观剑+白楼剑的配方）；不加则测试没有 GoA 的情况，两种都应该通过。
 - GoA：`./gradlew :grimoireofalice:runGameTestServer`（祭坛配方、小神社合成、蘑菇、面具、实体、蓬莱人复活、万宝槌、飞行、弹幕物品、太阳反弹、物品栏、生物群系修改器、地下特性、进度等）、`:grimoireofalice:runShowcase`（摆出所有方块、所有物品的展示框墙、穿着每件护甲的盔甲架、每种实体和物品弹幕的客户端副本、变小的玩家、时停反色，再打开魔理沙帽子和符卡袋的界面以及 JEI 的祭坛配方页，截图到 `grimoireofalice/run-showcase/screenshots/`）
 - 渲染截图：`./gradlew :kekkai:runShowcase`，自动建一个超平坦世界，在面前摆一排弹幕，从 4 个角度截图，再拍符卡、东方道具、HUD 和物品图标到 `kekkai/run-showcase/screenshots/` 后退出。代码在 `kekkai/src/devtools`，不会打进发布的 jar。

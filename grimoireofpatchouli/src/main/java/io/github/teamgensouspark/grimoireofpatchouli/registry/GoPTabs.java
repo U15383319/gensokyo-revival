@@ -4,6 +4,7 @@ package io.github.teamgensouspark.grimoireofpatchouli.registry;
 
 import io.github.teamgensouspark.grimoireofpatchouli.Patchouli;
 import io.github.teamgensouspark.kekkai.item.ItemSpellcard;
+import io.github.teamgensouspark.kekkai.registry.KekkaiRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -21,8 +22,10 @@ public final class GoPTabs {
             .icon(() -> new ItemStack(GoPItems.CARD_BAG.get()))
             .displayItems((params, output) -> {
                 GoPItems.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
-                GoPSpellcards.SPELLCARDS.getEntries()
-                        .forEach(card -> output.accept(ItemSpellcard.createStack(card.get())));
+                // All of GoP's, including those only there with other mods
+                KekkaiRegistries.SPELLCARDS.get().getEntries().stream()
+                        .filter(card -> card.getKey().location().getNamespace().equals(Patchouli.MOD_ID))
+                        .forEach(card -> output.accept(ItemSpellcard.createStack(card.getValue())));
             })
             .build());
 

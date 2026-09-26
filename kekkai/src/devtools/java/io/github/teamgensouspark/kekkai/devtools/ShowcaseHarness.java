@@ -214,6 +214,12 @@ public final class ShowcaseHarness {
         ServerLevel level = player.serverLevel();
         double ground = level.getSharedSpawnPos().getY();
         DanmakuManager.get(level).clear();
+        // Clearing is not sent to clients, the previous spellcard would still show there
+        Minecraft.getInstance().execute(() -> {
+            if (Minecraft.getInstance().level != null) {
+                DanmakuManager.get(Minecraft.getInstance().level).clear();
+            }
+        });
         // Some spellcards blind or slow their target, which would spoil the next screenshots
         player.removeAllEffects();
         level.getEntitiesOfClass(Villager.class, player.getBoundingBox().inflate(64)).forEach(Villager::discard);

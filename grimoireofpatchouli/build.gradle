@@ -51,6 +51,12 @@ minecraft {
                 grimoireofpatchouli {
                     source sourceSets.main
                 }
+                // With -PwithGoA, to try the GoA spellcards
+                if (project.hasProperty('withGoA')) {
+                    grimoireofalice {
+                        source project(':grimoireofalice').sourceSets.main
+                    }
+                }
             }
         }
 
@@ -69,8 +75,10 @@ minecraft {
             parent runs.client
             workingDirectory project.file('run-showcase')
             property 'kekkai.showcase', 'true'
-            property 'kekkai.showcase.spellcards', ['id_release', 'dream_seal', 'milky_way', 'master_spark',
-                    'wave_particle', 'wonder_godwind', 'earth_light'].collect { "grimoireofpatchouli:$it" }.join(',')
+            property 'kekkai.showcase.spellcards', (['id_release', 'dream_seal', 'milky_way', 'master_spark',
+                    'wave_particle', 'wonder_godwind', 'earth_light']
+                    + (project.hasProperty('withGoA') ? ['pearl_dark_cast'] : []))
+                    .collect { "grimoireofpatchouli:$it" }.join(',')
             args '--width', '1280', '--height', '720'
             mods {
                 kekkai {
@@ -80,6 +88,12 @@ minecraft {
                 grimoireofpatchouli {
                     source sourceSets.main
                 }
+                // With -PwithGoA, to try the GoA spellcards
+                if (project.hasProperty('withGoA')) {
+                    grimoireofalice {
+                        source project(':grimoireofalice').sourceSets.main
+                    }
+                }
             }
         }
     }
@@ -88,6 +102,11 @@ minecraft {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation project(':kekkai')
+    // Optional: the GoA spellcards are only registered when GoA is installed
+    compileOnly project(':grimoireofalice')
+    if (project.hasProperty('withGoA')) {
+        runtimeOnly project(':grimoireofalice')
+    }
 
     compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
     compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")

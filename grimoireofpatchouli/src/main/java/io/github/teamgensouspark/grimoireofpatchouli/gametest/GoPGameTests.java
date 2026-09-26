@@ -8,10 +8,12 @@ import io.github.teamgensouspark.grimoireofpatchouli.registry.GoPBlocks;
 import io.github.teamgensouspark.grimoireofpatchouli.registry.GoPItems;
 import io.github.teamgensouspark.grimoireofpatchouli.registry.GoPSpellcards;
 import io.github.teamgensouspark.grimoireofpatchouli.registry.GoPSubEntities;
+import io.github.teamgensouspark.grimoireofpatchouli.util.ModCompat;
 import io.github.teamgensouspark.kekkai.danmaku.Danmaku;
 import io.github.teamgensouspark.kekkai.danmaku.DanmakuManager;
 import io.github.teamgensouspark.kekkai.danmaku.subentity.BuiltinSubEntities;
 import io.github.teamgensouspark.kekkai.item.ItemSpellcard;
+import io.github.teamgensouspark.kekkai.registry.KekkaiRegistries;
 import io.github.teamgensouspark.kekkai.spellcard.EntitySpellcard;
 import io.github.teamgensouspark.kekkai.spellcard.Spellcard;
 import io.github.teamgensouspark.kekkai.touhou.TouhouHelper;
@@ -23,6 +25,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
@@ -34,6 +37,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -46,12 +50,15 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -169,19 +176,50 @@ public final class GoPGameTests {
         helper.succeed();
     }
 
+    /**
+     * "Pearl Cast into the Dark" only exists with GoA, and then throws three of its yin-yang orbs. GoA's classes are
+     * not used here, the orbs are found by their id.
+     */
+    @GameTest(template = FLOOR, batch = "goa", timeoutTicks = 200)
+    public static void pearlDarkCastThrowsOrbs(GameTestHelper helper) {
+        ResourceLocation id = Patchouli.id("pearl_dark_cast");
+        Spellcard spellcard = KekkaiRegistries.SPELLCARDS.get().getValue(id);
+        if (!ModCompat.GOA.isLoaded()) {
+            helper.assertTrue(spellcard == null, "Registered without GoA");
+            helper.succeed();
+            return;
+        }
+        helper.assertTrue(spellcard != null, "Not registered with GoA");
+        EntityType<?> orbType = ForgeRegistries.ENTITY_TYPES.getValue(ResourceLocation.tryBuild("grimoireofalice", "orb"));
+        Zombie user = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new Vec3(4.5, 2, 1.5));
+        Pig target = helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(4.5, 2, 7.5));
+        user.setInvulnerable(true);
+        target.setInvulnerable(true);
+        TouhouHelper.declareSpellcard(user, target, spellcard, false, false);
+
+        Set<UUID> orbs = new HashSet<>();
+        helper.onEachTick(() -> helper.getLevel().getEntities(orbType, user.getBoundingBox().inflate(64), e -> true)
+                .forEach(orb -> orbs.add(orb.getUUID())));
+        helper.runAfterDelay(spellcard.endTime() + 5, () -> {
+            helper.assertTrue(orbs.size() == 3, "Threw " + orbs.size() + " orbs");
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = FLOOR)
     public static void blackSakuraAnvilRecipe(GameTestHelper helper) {
         ServerPlayer player = mockPlayer(helper, new Vec3(4.5, 2, 4.5));
-        AnvilUpdateEvent event = new AnvilUpdateEvent(new ItemStack(Items.DIAMOND_SWORD),
-                new ItemStack(Items.NETHER_STAR), "", 0, player);
+        // With GoA, the recipe uses its two Youmu swords instead
+        Item left = ModCompat.GOA.item("hakurouken").orElse(Items.DIAMOND_SWORD);
+        Item right = ModCompat.GOA.item("roukanken").orElse(Items.NETHER_STAR);
+        AnvilUpdateEvent event = new AnvilUpdateEvent(new ItemStack(left), new ItemStack(right), "", 0, player);
         MinecraftForge.EVENT_BUS.post(event);
         helper.assertTrue(event.getOutput().is(GoPItems.BLACK_SAKURA.get()), "Output is " + event.getOutput());
         helper.assertTrue(event.getCost() == 30, "Cost is " + event.getCost());
         helper.assertTrue(EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SMITE, event.getOutput()) == 10,
                 "Missing Smite X");
 
-        AnvilUpdateEvent reversed = new AnvilUpdateEvent(new ItemStack(Items.NETHER_STAR),
-                new ItemStack(Items.DIAMOND_SWORD), "", 0, player);
+        AnvilUpdateEvent reversed = new AnvilUpdateEvent(new ItemStack(right), new ItemStack(left), "", 0, player);
         MinecraftForge.EVENT_BUS.post(reversed);
         helper.assertTrue(reversed.getOutput().isEmpty(), "Shaped recipe matched in the wrong order");
         helper.succeed();
