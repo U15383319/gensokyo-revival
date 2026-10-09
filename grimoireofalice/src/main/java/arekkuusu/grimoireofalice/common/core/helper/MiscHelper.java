@@ -13,10 +13,13 @@ package arekkuusu.grimoireofalice.common.core.helper;
 import arekkuusu.grimoireofalice.common.lib.LibMod;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -27,6 +30,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.items.ItemHandlerHelper;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.WeakHashMap;
@@ -83,6 +87,14 @@ public final class MiscHelper {
 		if(!rest.isEmpty()) {
 			entity.spawnAtLocation(rest);
 		}
+	}
+
+	/**
+	 * The hostile creatures in an area. 1.12.2 mostly asked for {@code EntityMob}, which left out hostile creatures
+	 * like slimes, ghasts and phantoms. This takes everything the game counts as an enemy.
+	 */
+	public static List<Mob> enemiesIn(Level level, AABB area) {
+		return level.getEntitiesOfClass(Mob.class, area, mob -> mob instanceof Enemy);
 	}
 
 	/**

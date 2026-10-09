@@ -20,7 +20,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -85,7 +84,7 @@ public class ItemSwordOfKusanagi extends ItemSwordOwner {
 			}
 			if(!level.isClientSide) {
 				float damage = convert;
-				level.getEntitiesOfClass(Monster.class, player.getBoundingBox().inflate(4.0D)).forEach(mob -> {
+				MiscHelper.enemiesIn(level, player.getBoundingBox().inflate(4.0D)).forEach(mob -> {
 					mob.hurt(level.damageSources().magic(), damage);
 					MiscHelper.pushEntity(player, mob);
 				});

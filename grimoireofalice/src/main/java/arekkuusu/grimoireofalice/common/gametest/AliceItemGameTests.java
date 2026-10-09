@@ -32,7 +32,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -221,6 +224,21 @@ public final class AliceItemGameTests {
 		helper.assertTrue(player.getItemBySlot(EquipmentSlot.HEAD).isEmpty(), "The hat did not break");
 		helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(2))
 				.stream().anyMatch(item -> item.getItem().is(Items.DIAMOND)), "The diamond did not fall out");
+		helper.succeed();
+	}
+
+	/** Every hostile creature glows, not only those 1.12.2 counted as monsters: slimes too. */
+	@SuppressWarnings("removal")
+	@GameTest(template = FLOOR)
+	public static void thirdEyeShowsSlimes(GameTestHelper helper) {
+		ServerPlayer player = AliceEntityGameTests.mockPlayer(helper, new Vec3(4.5, 2, 4.5));
+		ItemStack eye = new ItemStack(ModItems.THIRD_EYE.get());
+		player.setItemSlot(EquipmentSlot.CHEST, eye);
+		Slime slime = helper.spawnWithNoFreeWill(EntityType.SLIME, new Vec3(6.5, 2, 6.5));
+		Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(2.5, 2, 2.5));
+		eye.onArmorTick(helper.getLevel(), player);
+		helper.assertTrue(slime.hasEffect(MobEffects.GLOWING), "The slime doesn't glow");
+		helper.assertFalse(pig.hasEffect(MobEffects.GLOWING), "The pig glows");
 		helper.succeed();
 	}
 

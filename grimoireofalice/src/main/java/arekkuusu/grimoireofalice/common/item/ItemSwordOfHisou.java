@@ -30,8 +30,8 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -80,7 +80,7 @@ public class ItemSwordOfHisou extends ItemSwordOwner {
 	public void onUseTick(Level level, LivingEntity living, ItemStack stack, int count) {
 		if(count > 260 && count % 5 == 0 && level.isClientSide) {
 			Vec3 eyes = living.getEyePosition();
-			for(Monster monster : level.getEntitiesOfClass(Monster.class, living.getBoundingBox().inflate(20))) {
+			for(Mob monster : MiscHelper.enemiesIn(level, living.getBoundingBox().inflate(20))) {
 				Vec3 center = monster.getBoundingBox().getCenter();
 				level.addParticle(ModParticles.RED_MIST.get(), center.x, center.y, center.z, eyes.x, eyes.y, eyes.z);
 			}
@@ -102,7 +102,7 @@ public class ItemSwordOfHisou extends ItemSwordOwner {
 		int timeUsed = getUseDuration(stack) - timeLeft;
 		entity.playSound(GrimoireSoundEvents.WAVE.get(), 0.2F, 1F);
 		if(!level.isClientSide && entity instanceof Player player && isOwner(stack, player) && timeUsed < 20 && timeUsed > 5) {
-			List<Monster> list = level.getEntitiesOfClass(Monster.class, player.getBoundingBox().inflate(20));
+			List<Mob> list = MiscHelper.enemiesIn(level, player.getBoundingBox().inflate(20));
 			if(!list.isEmpty()) {
 				int count = (int) (list.stream().mapToDouble(LivingEntity::getHealth).sum() * 2);
 				level.addFreshEntity(new EntityMagicCircle(level, player, EntityMagicCircle.EnumTextures.RED_NORMAL, count));
@@ -130,7 +130,7 @@ public class ItemSwordOfHisou extends ItemSwordOwner {
 			}
 		}
 		if(!level.isClientSide) {
-			for(Monster mob : level.getEntitiesOfClass(Monster.class, player.getBoundingBox().inflate(10.0D))) {
+			for(Mob mob : MiscHelper.enemiesIn(level, player.getBoundingBox().inflate(10.0D))) {
 				mob.hurt(player.damageSources().drown(), 1);
 				MiscHelper.pushEntity(player, mob);
 			}

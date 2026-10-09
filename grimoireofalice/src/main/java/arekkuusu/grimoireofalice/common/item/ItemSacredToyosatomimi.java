@@ -18,7 +18,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.WaterAnimal;
-import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -80,7 +80,7 @@ public class ItemSacredToyosatomimi extends ItemSwordOwner {
 	}
 
 	private static ChatFormatting getColorForEntity(LivingEntity entity) {
-		if(entity instanceof Monster) {
+		if(entity instanceof Enemy) {
 			return ChatFormatting.DARK_RED;
 		} else if(entity instanceof Animal) {
 			return ChatFormatting.GOLD;

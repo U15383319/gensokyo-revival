@@ -10,6 +10,7 @@
  */
 package arekkuusu.grimoireofalice.common.item;
 
+import arekkuusu.grimoireofalice.common.core.helper.MiscHelper;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -18,7 +19,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
@@ -57,7 +57,7 @@ public class ItemThirdEye extends ItemBaseArmor {
 	}
 
 	private static void applyEffectNearby(Level level, Player player, MobEffectInstance effect) {
-		level.getEntitiesOfClass(Monster.class, player.getBoundingBox().inflate(20D))
+		MiscHelper.enemiesIn(level, player.getBoundingBox().inflate(20D))
 				.forEach(mob -> mob.addEffect(new MobEffectInstance(effect)));
 	}
 
