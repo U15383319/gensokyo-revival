@@ -10,6 +10,7 @@
  */
 package arekkuusu.grimoireofalice.common.item;
 
+import arekkuusu.grimoireofalice.common.core.helper.MiscHelper;
 import arekkuusu.grimoireofalice.common.entity.EntityUnzanFist;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,7 +39,8 @@ public class ItemIchirinUnzan extends ItemBaseArmor {
 			spawnFist(level, player, -45F);
 			player.setDeltaMovement(Vec3.ZERO);
 			if(player instanceof ServerPlayer serverPlayer) {
-				serverPlayer.teleportTo(serverPlayer.xo, serverPlayer.getY(), serverPlayer.zo);
+				Vec3 back = MiscHelper.previousPosition(serverPlayer);
+				serverPlayer.teleportTo(back.x, serverPlayer.getY(), back.z);
 			}
 		}
 	}

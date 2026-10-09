@@ -19,7 +19,8 @@ import org.lwjgl.glfw.GLFW;
  */
 public final class BackgroundWindow {
 
-	private static final boolean ENABLED = Boolean.getBoolean("grimoireofalice.showcase") || Boolean.getBoolean("grimoireofalice.worldgen");
+	private static final boolean ENABLED = Boolean.getBoolean("grimoireofalice.showcase") || Boolean.getBoolean("grimoireofalice.worldgen")
+			|| Boolean.getBoolean("grimoireofalice.interaction");
 
 	private BackgroundWindow() {
 	}

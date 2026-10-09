@@ -173,7 +173,8 @@ GoA 许可证要求注明作者并标出修改，所以子项目带有原 `LICEN
 - 祭坛配方从代码注册改为数据包配方 `grimoireofalice:altar`（`data/grimoireofalice/recipes/altar/`），月相、维度、雨天、雷雨条件写在 `condition` 里。1.12 配置里默认关闭的配方（简易 UFO、阿燐的头骨、妖怪书）没有生成。合成配置开关因此去掉，想改配方用数据包。
 - 小神社以前只在区块加载时查找周围的石球，之后放的石球要重新加载区块才算数；现在每次合成时查找。合成成功会播放原来没用上的 `crafting_spell` 音效。
 - Forge 删掉了 `ISpecialArmor`，改为 `LivingHurtEvent` 里调用护甲自己的 `ISpecialArmor` 接口：面具的弱点伤害（受到十倍伤害，面具也掉十倍耐久）、心的面具的伤害吸收、火鼠皮衣、八坂的注连绳。
-- 楼观剑和幽灵船锚的冲刺伤害改为在服务端根据玩家实际移动的距离判断（玩家的运动在客户端计算，服务端拿不到 1.12 用的 motion）。
+- 楼观剑和幽灵船锚的冲刺伤害改为在服务端根据玩家实际移动的距离判断（玩家的运动在客户端计算，服务端拿不到 1.12 用的 motion）。服务端每 tick 结束时记录玩家位置，用它和下一 tick 的位置相减；不能用 `xo`，服务端在玩家的移动包到达之前就重置了它。入道云山连打时把玩家按在原地也用这个位置。
+- 万宝槌的使用不再手动挥手：客户端会先发出挥手包、再发出使用包，服务端会先把挥手当成攻击并进入冷却，导致不潜行时"使用"变成攻击、无法变小。
 - 治愈护符按满时长也会生效（1.12 只有提前松开才治疗）；觉之眼闭合时让怪物清除仇恨（1.12 调用了一个无效的方法）；核能靴原本想检查手持核能棒，实际检查的是手上有无物品，保持后者。
 - 村庄铁匠箱子在 1.14 拆分了，原来塞进铁匠箱子的战利品现在放在武器匠箱子里。
 - 1.12 的 `updateBlocked` 字段没有了。秒表和冰块改用 `FreezeHelper`：生物直接跳过 tick，其他实体（弹射物、掉落物）照常 tick 但被按在原位。冻结要每 tick 续期，来源消失后自动解除。1.12 的弹幕是实体，会被秒表冻住；kekkai 2 的弹幕不是实体，改用 kekkai 的 `Danmaku.freeze(ticks)`：秒表每 tick 把范围内的弹幕冻结 2 tick，冻结中的弹幕不移动、不碰撞、不增加存活时间。冻结只在服务端计时，开始和结束时把状态同步给客户端（弹幕快照多了 `frozen` 字段，kekkai 网络协议版本升到 2）。
@@ -218,5 +219,5 @@ JAVA_HOME=D:/Software/jdk/jdk17 ./gradlew :kekkai:build -Porg.gradle.java.instal
 - 运行客户端：`./gradlew :kekkai:runClient`，创造模式物品栏的 Kekkai 标签页里有调试杖（右键发射一圈球弹，潜行右键发射符札）。
 - 运行 GameTest：`./gradlew :kekkai:runGameTestServer`（注意：测试结构的地板在相对坐标 y=1，站在地上的实体放在 y=2）
 - GoP：`./gradlew :grimoireofpatchouli:runClient`（同时加载 kekkai 和 JEI）、`:grimoireofpatchouli:runGameTestServer`、`:grimoireofpatchouli:runShowcase`（依次宣言每张 GoP 符卡并截图）。加 `-PwithGoA` 会同时加载 GoA，用来测试联动（「明珠暗投」、黑樱剑改用楼观剑+白楼剑的配方）；不加则测试没有 GoA 的情况，两种都应该通过。
-- GoA：`./gradlew :grimoireofalice:runGameTestServer`（祭坛配方、小神社合成、蘑菇、面具、实体、蓬莱人复活、万宝槌、飞行、弹幕物品、太阳反弹、物品栏、生物群系修改器、地下特性、进度等）、`:grimoireofalice:runShowcase`（摆出所有方块、所有物品的展示框墙、穿着每件护甲的盔甲架、每种实体和物品弹幕的客户端副本、变小的玩家、时停反色，再打开魔理沙帽子和符卡袋的界面以及 JEI 的祭坛配方页，截图到 `grimoireofalice/run-showcase/screenshots/`）、`:grimoireofalice:runWorldgenShowcase`（用固定种子建一个正常地形的世界，在日志里统计出生点周围生成的矿石、蘑菇和京丸牡丹，并在洞穴里的蘑菇前截图）
+- GoA：`./gradlew :grimoireofalice:runGameTestServer`（祭坛配方、小神社合成、蘑菇、面具、实体、蓬莱人复活、万宝槌、飞行、弹幕物品、太阳反弹、物品栏、生物群系修改器、地下特性、进度等）、`:grimoireofalice:runShowcase`（摆出所有方块、所有物品的展示框墙、穿着每件护甲的盔甲架、每种实体和物品弹幕的客户端副本、变小的玩家、时停反色，再打开魔理沙帽子和符卡袋的界面以及 JEI 的祭坛配方页，截图到 `grimoireofalice/run-showcase/screenshots/`）、`:grimoireofalice:runInteractionTest`（在真实客户端里按游戏按键操作道具——按住/松开右键、潜行、跳跃、挥手——并在日志里记录结果，`-Ponly=mallet,lamp` 只跑指定场景）、`:grimoireofalice:runWorldgenShowcase`（用固定种子建一个正常地形的世界，在日志里统计出生点周围生成的矿石、蘑菇和京丸牡丹，并在洞穴里的蘑菇前截图）
 - 渲染截图：`./gradlew :kekkai:runShowcase`，自动建一个超平坦世界，在面前摆一排弹幕，从 4 个角度截图，再拍符卡、东方道具、HUD 和物品图标到 `kekkai/run-showcase/screenshots/` 后退出。代码在 `kekkai/src/devtools`，不会打进发布的 jar。

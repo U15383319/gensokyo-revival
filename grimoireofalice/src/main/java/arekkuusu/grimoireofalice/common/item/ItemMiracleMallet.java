@@ -35,24 +35,25 @@ public class ItemMiracleMallet extends Item {
 		super(properties);
 	}
 
-	private void useMallet(Player player, InteractionHand hand) {
+	private void useMallet(Player player) {
 		if(!player.level().isClientSide && (!player.getFoodData().needsFood() || player.getAbilities().instabuild)) {
 			MalletServerEvent.toggle(player);
 		}
+		// No swing here: the client would send it before the use, and the server would take it for an attacking
+		// swing first. The use swings the arm by itself afterwards.
 		player.getCooldowns().addCooldown(this, 50);
-		player.swing(hand);
 	}
 
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-		useMallet(player, hand);
+		useMallet(player);
 		return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide);
 	}
 
 	@Override
 	public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
 		if(target instanceof Player targetPlayer) {
-			useMallet(targetPlayer, hand);
+			useMallet(targetPlayer);
 		}
 		return InteractionResult.sidedSuccess(player.level().isClientSide);
 	}

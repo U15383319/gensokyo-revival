@@ -63,7 +63,8 @@ public class ItemGhostAnchor extends ItemBaseSword {
 			hit.hurt(user.damageSources().mobAttack(user), 16.0F);
 			server.sendParticles(ParticleTypes.EXPLOSION_EMITTER, user.getX(), user.getY() + 1, user.getZ(), 5, 0D, 0D, 0D, 0D);
 			if(user instanceof ServerPlayer player) {
-				player.teleportTo(player.xo, player.getY(), player.zo);
+				Vec3 back = MiscHelper.previousPosition(player);
+				player.teleportTo(back.x, player.getY(), back.z);
 			}
 			level.playSound(null, user.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1F, 1F);
 			user.setDeltaMovement(0, user.getDeltaMovement().y, 0);

@@ -65,6 +65,25 @@ minecraft {
         gameTestServer {
         }
 
+        // Plays some items like a player would, by pressing the game's keys, and logs what happened
+        interactionTest {
+            parent runs.client
+            workingDirectory project.file('run-showcase')
+            property 'grimoireofalice.interaction', 'true'
+            // -Ponly=mallet,lamp runs only those scenarios
+            property 'grimoireofalice.interaction.only', project.findProperty('only') ?: ''
+            args '--width', '1280', '--height', '720'
+            mods {
+                kekkai {
+                    source project(':kekkai').sourceSets.main
+                }
+                grimoireofalice {
+                    source sourceSets.main
+                    source sourceSets.showcase
+                }
+            }
+        }
+
         // Makes a world with normal terrain, counts what GoA generated around spawn and takes a screenshot in a cave
         worldgenShowcase {
             parent runs.client

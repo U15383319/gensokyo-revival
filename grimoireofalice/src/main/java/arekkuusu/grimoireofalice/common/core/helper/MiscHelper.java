@@ -10,6 +10,7 @@
  */
 package arekkuusu.grimoireofalice.common.core.helper;
 
+import arekkuusu.grimoireofalice.common.lib.LibMod;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -21,12 +22,20 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.items.ItemHandlerHelper;
 
+import java.util.Map;
 import java.util.Optional;
+import java.util.WeakHashMap;
 import java.util.function.Predicate;
 
+@Mod.EventBusSubscriber(modid = LibMod.MOD_ID)
 public final class MiscHelper {
+
+	private static final Map<Player, Vec3> PLAYER_POSITIONS = new WeakHashMap<>();
 
 	private MiscHelper() {
 	}
@@ -76,8 +85,25 @@ public final class MiscHelper {
 		}
 	}
 
-	/** The distance an entity moved in the last tick. On the server this also works for players. */
+	/**
+	 * The distance an entity moved in the last tick. Players are moved by their client between their ticks, after
+	 * the server already set their previous position, so their move is measured from where they were at the end of
+	 * their last tick instead. 1.12.2 used the motion, which servers no longer know for players.
+	 */
 	public static Vec3 lastMovement(Entity entity) {
-		return new Vec3(entity.getX() - entity.xo, entity.getY() - entity.yo, entity.getZ() - entity.zo);
+		return entity.position().subtract(previousPosition(entity));
+	}
+
+	/** Where the entity was a tick ago, see {@link #lastMovement}. */
+	public static Vec3 previousPosition(Entity entity) {
+		Vec3 tracked = entity.level().isClientSide ? null : PLAYER_POSITIONS.get(entity);
+		return tracked != null ? tracked : new Vec3(entity.xo, entity.yo, entity.zo);
+	}
+
+	@SubscribeEvent
+	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+		if(event.phase == TickEvent.Phase.END && !event.player.level().isClientSide) {
+			PLAYER_POSITIONS.put(event.player, event.player.position());
+		}
 	}
 }
