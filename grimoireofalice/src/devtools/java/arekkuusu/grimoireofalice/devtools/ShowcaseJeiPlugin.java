@@ -6,9 +6,16 @@ import arekkuusu.grimoireofalice.common.Alice;
 import arekkuusu.grimoireofalice.compat.jei.AliceJeiPlugin;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.recipe.IFocus;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.vanilla.IJeiIngredientInfoRecipe;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.Arrays;
@@ -36,6 +43,18 @@ public class ShowcaseJeiPlugin implements IModPlugin {
 		if(runtime != null) {
 			runtime.getRecipesGui().showTypes(List.of(AliceJeiPlugin.ALTAR));
 		}
+	}
+
+	/** The JEI information page of an item. */
+	static void showInfo(Item item) {
+		if(runtime == null) {
+			return;
+		}
+		IFocus<ItemStack> focus = runtime.getJeiHelpers().getFocusFactory()
+				.createFocus(RecipeIngredientRole.INPUT, VanillaTypes.ITEM_STACK, new ItemStack(item));
+		List<IJeiIngredientInfoRecipe> pages = runtime.getRecipeManager().createRecipeLookup(RecipeTypes.INFORMATION)
+				.limitFocus(List.of(focus)).get().toList();
+		runtime.getRecipesGui().showRecipes(runtime.getRecipeManager().getRecipeCategory(RecipeTypes.INFORMATION), pages, List.of(focus));
 	}
 
 	/** The altar recipes with the given ids, like {@code altar/fox_mask}. */

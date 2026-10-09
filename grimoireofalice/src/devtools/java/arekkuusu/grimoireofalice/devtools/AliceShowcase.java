@@ -1,7 +1,9 @@
 // Development only, not part of the mod jar.
 package arekkuusu.grimoireofalice.devtools;
 
+import arekkuusu.grimoireofalice.client.event.AltarPreview;
 import arekkuusu.grimoireofalice.common.Alice;
+import arekkuusu.grimoireofalice.common.block.AltarLayout;
 import arekkuusu.grimoireofalice.common.block.ModBlocks;
 import arekkuusu.grimoireofalice.common.block.tile.TileMiniShrine;
 import arekkuusu.grimoireofalice.common.block.tile.TileStoneSphere;
@@ -86,6 +88,10 @@ public final class AliceShowcase {
 		}
 	}
 
+	/** Where the mini shrine with the half built altar stands. */
+	private static final int ALTAR_X = 280;
+	private static final int ALTAR_Z = 6;
+
 	private static final List<View> VIEWS = List.of(
 			new View("blocks", 8.5, 1.5, -3.5, 0, 20),
 			new View("blocks_close", 3.5, 1, 1.5, 0, 25),
@@ -115,7 +121,18 @@ public final class AliceShowcase {
 					ItemInventoryMenu.Kind.POUCH, new ItemStack(KekkaiItems.SPELLCARD.get()), new ItemStack(KekkaiItems.SPELLCARD.get()))),
 			new View("jei_altar", 8.5, 5, 4.5, 0, 0, player -> Minecraft.getInstance().execute(ShowcaseJeiPlugin::showAltar)),
 			new View("jei_conditions", 8.5, 5, 4.5, 0, 0, player -> Minecraft.getInstance().execute(() ->
-					ShowcaseJeiPlugin.showAltarRecipes("altar/fox_mask", "altar/fuku_no_kami_mask", "altar/kanako_onbashira"))));
+					ShowcaseJeiPlugin.showAltarRecipes("altar/fox_mask", "altar/fuku_no_kami_mask", "altar/kanako_onbashira"))),
+			new View("jei_info_gohei", 8.5, 5, 4.5, 0, 0, player -> Minecraft.getInstance().execute(() ->
+					ShowcaseJeiPlugin.showInfo(ModItems.HAKUREI_GOHEI.get()))),
+			new View("jei_info_shrine", 8.5, 5, 4.5, 0, 0, player -> Minecraft.getInstance().execute(() ->
+					ShowcaseJeiPlugin.showInfo(ModItems.CRAFTING_ALTAR.get()))),
+			new View("tooltips", 8.5, 5, 4.5, 0, 0, player -> Minecraft.getInstance().execute(() ->
+					Minecraft.getInstance().setScreen(new TooltipScreen(List.of(new ItemStack(ModItems.HAKUREI_GOHEI.get()),
+							new ItemStack(ModItems.SHROOMS.get(DyeColor.RED).get()), new ItemStack(ModItems.STOPWATCH.get())))))),
+			new View("altar_preview", ALTAR_X + 0.5, 7, ALTAR_Z - 6.5, 0, 40, player -> Minecraft.getInstance().execute(() -> {
+				Minecraft.getInstance().setScreen(null);
+				AltarPreview.toggle(new BlockPos(ALTAR_X, (int) player.serverLevel().getSharedSpawnPos().getY(), ALTAR_Z));
+			})));
 
 	private static boolean worldCreated;
 	private static int ticksInWorld;
@@ -267,7 +284,29 @@ public final class AliceShowcase {
 			shrine.setItemStack(new ItemStack(Items.DIAMOND_SWORD));
 		}
 		setUpArmor(level, base);
+		setUpAltar(level, ground);
 		Minecraft.getInstance().execute(() -> setUpEntities(ground));
+	}
+
+	/** A mini shrine with three of its sixteen pillars built, the rest is shown by the preview. */
+	private static void setUpAltar(ServerLevel level, int ground) {
+		BlockPos shrine = new BlockPos(ALTAR_X, ground, ALTAR_Z);
+		level.setBlockAndUpdate(shrine, ModBlocks.CRAFTING_ALTAR.get().defaultBlockState());
+		List<BlockPos> pillars = AltarLayout.pillars().subList(0, 3);
+		for(AltarLayout.Part part : AltarLayout.parts()) {
+			BlockPos offset = part.offset();
+			boolean built = pillars.stream().anyMatch(p -> p.getX() == offset.getX() && p.getZ() == offset.getZ());
+			if(built && !part.isWater()) {
+				level.setBlockAndUpdate(shrine.offset(offset), part.state());
+			}
+		}
+		for(AltarLayout.Part part : AltarLayout.parts()) {
+			BlockPos offset = part.offset();
+			boolean nextToBuilt = pillars.stream().anyMatch(p -> Math.abs(p.getX() - offset.getX()) + Math.abs(p.getZ() - offset.getZ()) == 1);
+			if(part.isWater() && nextToBuilt) {
+				level.setBlockAndUpdate(shrine.offset(offset), part.state());
+			}
+		}
 	}
 
 	/** Armor stands facing the camera, wearing each armor piece. */

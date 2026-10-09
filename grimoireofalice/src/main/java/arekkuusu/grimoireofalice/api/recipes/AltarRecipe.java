@@ -54,9 +54,12 @@ public class AltarRecipe implements Recipe<Container> {
 	}
 
 	public boolean matches(List<ItemStack> usedItems, Level level) {
-		return usedItems.size() == ingredients.size()
-				&& condition.test(level)
-				&& RecipeMatcher.findMatches(usedItems, ingredients) != null;
+		return condition.test(level) && matchesItems(usedItems);
+	}
+
+	/** If the items fit, whatever the condition. */
+	public boolean matchesItems(List<ItemStack> usedItems) {
+		return usedItems.size() == ingredients.size() && RecipeMatcher.findMatches(usedItems, ingredients) != null;
 	}
 
 	@Override

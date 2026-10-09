@@ -21,6 +21,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -107,7 +108,9 @@ public class AltarRecipeCategory implements IRecipeCategory<AltarRecipe> {
 	public void setRecipe(IRecipeLayoutBuilder builder, AltarRecipe recipe, IFocusGroup focuses) {
 		builder.addSlot(RecipeIngredientRole.OUTPUT, GRID_X + 41, 41)
 				.addItemStack(recipe.getResult())
-				.setBackground(outputSlot, -5, -5);
+				.setBackground(outputSlot, -5, -5)
+				.addRichTooltipCallback((view, tooltip) ->
+						tooltip.add(Component.translatable("grimoire.jei.altar.build_hint").withStyle(ChatFormatting.GRAY)));
 		List<Ingredient> inputs = recipe.getIngredients();
 		for(int i = 0; i < 8; i++) {
 			var inner = builder.addSlot(RecipeIngredientRole.INPUT, GRID_X + INNER_PILLARS[i][0] + 1, INNER_PILLARS[i][1] + 1)

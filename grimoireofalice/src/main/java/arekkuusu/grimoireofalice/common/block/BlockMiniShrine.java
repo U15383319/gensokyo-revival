@@ -10,8 +10,11 @@
  */
 package arekkuusu.grimoireofalice.common.block;
 
+import arekkuusu.grimoireofalice.client.event.AltarPreview;
 import arekkuusu.grimoireofalice.common.block.tile.TileMiniShrine;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -22,10 +25,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The crafting altar. Using it with an empty hand crafts, or takes the result.
+ * The crafting altar. Using it with an empty hand crafts, or takes the result. When nothing is crafted it says why.
+ * Sneaking and using it with an empty hand shows how to build the altar around it, see {@link AltarLayout}.
  */
 public class BlockMiniShrine extends BlockPedestal {
 
@@ -43,11 +49,18 @@ public class BlockMiniShrine extends BlockPedestal {
 	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if(hand == InteractionHand.MAIN_HAND && level.getBlockEntity(pos) instanceof TileMiniShrine tile
 				&& player.getItemInHand(hand).isEmpty()) {
-			if(!level.isClientSide) {
+			if(player.isShiftKeyDown()) {
+				if(level.isClientSide) {
+					DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> AltarPreview.toggle(pos));
+				}
+			} else if(!level.isClientSide) {
 				if(tile.hasItemStack()) {
 					tile.handleItemTransfer(player, hand);
 				} else {
-					tile.craft();
+					Component problem = tile.craft();
+					if(problem != null) {
+						player.displayClientMessage(problem.copy().withStyle(ChatFormatting.GOLD), true);
+					}
 				}
 			}
 			return InteractionResult.sidedSuccess(level.isClientSide);

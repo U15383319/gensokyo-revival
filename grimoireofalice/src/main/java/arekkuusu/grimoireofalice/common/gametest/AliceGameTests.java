@@ -12,6 +12,8 @@ package arekkuusu.grimoireofalice.common.gametest;
 
 import arekkuusu.grimoireofalice.api.AliceAPI;
 import arekkuusu.grimoireofalice.api.recipes.AltarRecipe;
+import arekkuusu.grimoireofalice.common.Alice;
+import arekkuusu.grimoireofalice.common.block.AltarLayout;
 import arekkuusu.grimoireofalice.common.block.BlockOnbashira;
 import arekkuusu.grimoireofalice.common.block.ModBlocks;
 import arekkuusu.grimoireofalice.common.block.tile.TileMiniShrine;
@@ -23,6 +25,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -33,10 +37,12 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -132,6 +138,80 @@ public final class AliceGameTests {
 		// A sphere whose pillar is no longer in water does not count
 		helper.setBlock(new BlockPos(1, 2, 2), Blocks.STONE);
 		helper.assertTrue(shrine.findSpheres().size() == 4, "A sphere without water still counts");
+		helper.succeed();
+	}
+
+	private static void stoneLayer(GameTestHelper helper) {
+		for(int x = 0; x < 9; x++) {
+			for(int z = 0; z < 9; z++) {
+				helper.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+			}
+		}
+	}
+
+	private static String keyOf(@Nullable Component message) {
+		return message != null && message.getContents() instanceof TranslatableContents translatable ? translatable.getKey() : "";
+	}
+
+	/** The layout shown to players builds an altar where all 16 stone spheres count. */
+	@GameTest(template = FLOOR, batch = "altar_layout")
+	public static void altarLayoutWorks(GameTestHelper helper) {
+		stoneLayer(helper);
+		BlockPos shrinePos = new BlockPos(4, 3, 4);
+		helper.setBlock(shrinePos, ModBlocks.CRAFTING_ALTAR.get());
+		for(AltarLayout.Part part : AltarLayout.parts()) {
+			helper.setBlock(shrinePos.offset(part.offset()), part.state());
+		}
+		TileMiniShrine shrine = (TileMiniShrine) helper.getBlockEntity(shrinePos);
+		List<TileStoneSphere> spheres = shrine.findSpheres();
+		helper.assertTrue(spheres.size() == 16, "Found " + spheres.size() + " stone spheres");
+		helper.assertTrue(keyOf(shrine.craft()).equals("grimoire.altar.no_items"), "Did not ask for ingredients");
+
+		List<Item> ingredients = List.of(Items.CHORUS_FRUIT, Items.REDSTONE_BLOCK, Items.REDSTONE_BLOCK, Items.REDSTONE_BLOCK,
+				Items.REDSTONE_BLOCK);
+		for(int i = 0; i < ingredients.size(); i++) {
+			spheres.get(i).setItemStack(new ItemStack(ingredients.get(i)));
+		}
+		helper.assertTrue(shrine.craft() == null, "Something went wrong");
+		helper.assertTrue(shrine.getItemStack().is(ModItems.GAP.get()), "Crafted " + shrine.getItemStack());
+		helper.succeed();
+	}
+
+	/** The shrine says why nothing was crafted. */
+	@GameTest(template = FLOOR, batch = "altar_feedback")
+	public static void altarExplainsFailures(GameTestHelper helper) {
+		stoneLayer(helper);
+		BlockPos shrinePos = new BlockPos(4, 3, 4);
+		helper.setBlock(shrinePos, ModBlocks.CRAFTING_ALTAR.get());
+		TileMiniShrine shrine = (TileMiniShrine) helper.getBlockEntity(shrinePos);
+		helper.assertTrue(keyOf(shrine.craft()).equals("grimoire.altar.no_spheres"), "No spheres went unnoticed");
+
+		BlockPos loose = new BlockPos(1, 3, 1);
+		helper.setBlock(loose, ModBlocks.STONE_SPHERE.get());
+		Component invalid = shrine.craft();
+		helper.assertTrue(keyOf(invalid).equals("grimoire.altar.invalid_pillars"), "A loose sphere went unnoticed");
+		helper.assertTrue(((TranslatableContents) invalid.getContents()).getArgs()[0].equals(1), "Wrong count of loose spheres");
+		helper.setBlock(loose, Blocks.STONE);
+
+		for(AltarLayout.Part part : AltarLayout.parts()) {
+			helper.setBlock(shrinePos.offset(part.offset()), part.state());
+		}
+		List<TileStoneSphere> spheres = shrine.findSpheres();
+		spheres.get(0).setItemStack(new ItemStack(Items.DIRT));
+		helper.assertTrue(keyOf(shrine.craft()).equals("grimoire.altar.no_recipe"), "Dirt made something");
+
+		// The kanako onbashira needs rain
+		helper.getLevel().setWeatherParameters(6000, 0, false, false);
+		AltarRecipe rainy = helper.getLevel().getRecipeManager().byKey(Alice.id("altar/kanako_onbashira"))
+				.map(AltarRecipe.class::cast).orElseThrow();
+		List<Ingredient> needed = rainy.getIngredients();
+		helper.assertTrue(needed.size() <= spheres.size(), "Not enough spheres for the test recipe");
+		for(int i = 0; i < spheres.size(); i++) {
+			spheres.get(i).setItemStack(i < needed.size() ? needed.get(i).getItems()[0].copy() : ItemStack.EMPTY);
+		}
+		Component condition = shrine.craft();
+		helper.assertTrue(keyOf(condition).equals("grimoire.altar.needs_condition"), "Crafted without rain: " + condition);
+		helper.assertFalse(shrine.hasItemStack(), "Crafted anyway");
 		helper.succeed();
 	}
 

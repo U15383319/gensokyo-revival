@@ -11,22 +11,31 @@
 package arekkuusu.grimoireofalice.compat.jei;
 
 import arekkuusu.grimoireofalice.api.recipes.AltarRecipe;
+import arekkuusu.grimoireofalice.client.event.TooltipEvent;
 import arekkuusu.grimoireofalice.common.Alice;
 import arekkuusu.grimoireofalice.common.item.ModItems;
 import arekkuusu.grimoireofalice.common.item.crafting.ModRecipes;
 import arekkuusu.grimoireofalice.common.lib.LibMod;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * Shows the altar recipes in JEI. Only loaded when JEI is installed.
+ * Shows the altar recipes and what the items do in JEI. Only loaded when JEI is installed.
  */
 @JeiPlugin
 public class AliceJeiPlugin implements IModPlugin {
@@ -48,6 +57,24 @@ public class AliceJeiPlugin implements IModPlugin {
 		if(Minecraft.getInstance().level != null) {
 			registration.addRecipes(ALTAR, Minecraft.getInstance().level.getRecipeManager()
 					.getAllRecipesFor(ModRecipes.ALTAR_TYPE.get()));
+		}
+		addDescriptions(registration);
+	}
+
+	/** The same text as the tooltips, see {@link TooltipEvent}. */
+	private static void addDescriptions(IRecipeRegistration registration) {
+		for(RegistryObject<Item> entry : ModItems.all()) {
+			Item item = entry.get();
+			String key = TooltipEvent.keyOf(item);
+			if(key == null || !I18n.exists(key)) {
+				continue;
+			}
+			List<Component> text = new ArrayList<>();
+			text.add(Component.translatable(key));
+			if(TooltipEvent.hasUsage(key)) {
+				TooltipEvent.usageLines(key).forEach(line -> text.add(Component.literal(line)));
+			}
+			registration.addIngredientInfo(new ItemStack(item), VanillaTypes.ITEM_STACK, text.toArray(Component[]::new));
 		}
 	}
 
