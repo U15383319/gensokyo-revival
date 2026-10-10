@@ -85,36 +85,40 @@ public final class TouhouHelper {
         return pos.offset(Vector3.randomDirection(), amount);
     }
 
-    private static FallingDataEntity create(Level level, FallingDataEntity.DataType type, Vector3 pos,
-                                            Vector3 direction, @Nullable Entity target, float amount) {
+    /**
+     * An item of any type and amount near {@code pos}. It flies to {@code target} if there is one, otherwise along
+     * {@code direction}, and adds its amount to the player who touches it.
+     */
+    public static FallingDataEntity createFallingData(Level level, FallingDataEntity.DataType type, Vector3 pos,
+                                                      Vector3 direction, @Nullable Entity target, float amount) {
         return new FallingDataEntity(level, type, fuzzPosition(pos), Vector3.limitRandomDirection(direction, 7.5F),
                 target, amount);
     }
 
     public static FallingDataEntity createPower(Level level, Vector3 pos, Vector3 direction) {
-        return create(level, FallingDataEntity.DataType.POWER, pos, direction, null, 0.05F);
+        return createFallingData(level, FallingDataEntity.DataType.POWER, pos, direction, null, 0.05F);
     }
 
     public static FallingDataEntity createBigPower(Level level, Vector3 pos, Vector3 direction) {
-        return create(level, FallingDataEntity.DataType.BIG_POWER, pos, direction, null, 1F);
+        return createFallingData(level, FallingDataEntity.DataType.BIG_POWER, pos, direction, null, 1F);
     }
 
     public static FallingDataEntity createLife(Level level, Vector3 pos, Vector3 direction) {
-        return create(level, FallingDataEntity.DataType.LIFE, pos, direction, null, 1);
+        return createFallingData(level, FallingDataEntity.DataType.LIFE, pos, direction, null, 1);
     }
 
     public static FallingDataEntity createBomb(Level level, Vector3 pos, Vector3 direction) {
-        return create(level, FallingDataEntity.DataType.BOMB, pos, direction, null, 1);
+        return createFallingData(level, FallingDataEntity.DataType.BOMB, pos, direction, null, 1);
     }
 
     public static FallingDataEntity createScoreGreen(Level level, @Nullable Entity target, Vector3 pos,
                                                      Vector3 direction) {
-        return create(level, FallingDataEntity.DataType.SCORE_GREEN, pos, direction, target, 10);
+        return createFallingData(level, FallingDataEntity.DataType.SCORE_GREEN, pos, direction, target, 10);
     }
 
     public static FallingDataEntity createScoreBlue(Level level, @Nullable Entity target, Vector3 pos,
                                                     Vector3 direction) {
-        return create(level, FallingDataEntity.DataType.SCORE_BLUE, pos, direction, target, 100);
+        return createFallingData(level, FallingDataEntity.DataType.SCORE_BLUE, pos, direction, target, 100);
     }
 
     /* ============================== Spellcards ============================== */

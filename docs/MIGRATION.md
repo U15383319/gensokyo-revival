@@ -121,6 +121,7 @@ rework 分支的实际完成度比预期低：渲染器只画两颗写死的测�
 - [x] 符卡：`Spellcard` / `SpellcardEntity` / `EntitySpellcard` / `ItemSpellcard`、`SimpleSpellcard`、符卡名 HUD、示例符卡「迷津慈航斩」
 - [x] 东方角色与种族（173 个角色，补充到 TH18.5），阶段系统（`PhaseManager`、4 种内置阶段、`DanmakuMob`）
 - [x] `DanmakuCoreData`（power、score、残机、bomb）、残机复活、东方道具掉落物、左下角 HUD
+- [x] 死亡掉落（`DeathDrops`，配置 `gameplay.deathDrops`，默认开启）：被玩家击杀的 Boss（`forge:bosses` 标签）掉 4–8 个小 P、1 个大 P、3–5 个蓝点、1 个 1UP、1 个 Bomb；被玩家击杀的玩家掉 0–3 个小 P、1–3 个蓝点、1 个 Bomb（不掉 1UP，免得用小号刷残机）。掉落物飞向击杀者，碰到自动拾取。旧 kekkai 只有默认关闭的 `dropPower`（Boss 和玩家死亡掉 0–3 个小 P），残机和 Bomb 除了复活时重置以外没有任何来源。靠残机复活不算死亡，不掉落。
 - [x] `DanmakuVariant`（25 种）、`ItemDanmaku`（6 种阵型），物品图标按 NBT 选择模型
 - [x] 旧 kekkai 便捷 API 的对应功能（见上方对照表）
 - [ ] 老 DC 的 Boss 相关：悬浮移动 AI、Boss 血条（GoA/GoP 未使用，需要时再做）

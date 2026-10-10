@@ -202,6 +202,55 @@ public final class GameplayGameTests {
     }
 
     @GameTest(template = FLOOR)
+    public static void deathsDropItemsForTheKiller(GameTestHelper helper) {
+        ServerPlayer killer = mockPlayer(helper, new Vec3(1.5, 2, 1.5));
+        DanmakuCoreData data = TouhouHelper.getDanmakuCoreData(killer).orElseThrow();
+        data.setBombs(0);
+        data.setLives(0);
+
+        // A player: a bomb, but no life
+        ServerPlayer victim = mockPlayer(helper, new Vec3(4.5, 2, 4.5));
+        helper.assertFalse(ForgeHooks.onLivingDeath(victim, helper.getLevel().damageSources().playerAttack(killer)),
+                "The player's death was cancelled");
+        List<FallingDataEntity> fromPlayer = takeDrops(helper);
+        helper.assertTrue(count(fromPlayer, FallingDataEntity.DataType.BOMB) == 1, "A killed player dropped no bomb");
+        helper.assertTrue(count(fromPlayer, FallingDataEntity.DataType.LIFE) == 0, "A killed player dropped a life");
+        fromPlayer.forEach(item -> item.playerTouch(killer));
+        helper.assertTrue(data.getBombs() == 1, "The bomb was not picked up");
+
+        // A boss: a life, a bomb and a big power
+        var wither = EntityType.WITHER.create(helper.getLevel());
+        Vec3 pos = helper.absoluteVec(new Vec3(4.5, 2, 4.5));
+        wither.moveTo(pos.x, pos.y, pos.z);
+        ForgeHooks.onLivingDeath(wither, helper.getLevel().damageSources().playerAttack(killer));
+        List<FallingDataEntity> fromBoss = takeDrops(helper);
+        helper.assertTrue(count(fromBoss, FallingDataEntity.DataType.LIFE) == 1
+                        && count(fromBoss, FallingDataEntity.DataType.BOMB) == 1
+                        && count(fromBoss, FallingDataEntity.DataType.BIG_POWER) == 1,
+                "The boss dropped " + fromBoss.stream().map(FallingDataEntity::getDataType).toList());
+        fromBoss.forEach(item -> item.playerTouch(killer));
+        helper.assertTrue(data.getLives() == 1 && data.getBombs() == 2 && data.getPower() >= 1.2F,
+                "Picked up lives " + data.getLives() + ", bombs " + data.getBombs() + ", power " + data.getPower());
+
+        // Anything else drops nothing
+        Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(4.5, 2, 4.5));
+        ForgeHooks.onLivingDeath(pig, helper.getLevel().damageSources().playerAttack(killer));
+        helper.assertTrue(takeDrops(helper).isEmpty(), "A pig dropped items");
+        pig.discard();
+        helper.succeed();
+    }
+
+    /** The items dropped in the test area. Picking one up removes it. */
+    private static List<FallingDataEntity> takeDrops(GameTestHelper helper) {
+        return helper.getLevel().getEntitiesOfClass(FallingDataEntity.class,
+                new AABB(helper.absolutePos(net.minecraft.core.BlockPos.ZERO)).inflate(16), item -> !item.isRemoved());
+    }
+
+    private static long count(List<FallingDataEntity> items, FallingDataEntity.DataType type) {
+        return items.stream().filter(item -> item.getDataType() == type).count();
+    }
+
+    @GameTest(template = FLOOR)
     public static void fallingDataIsPickedUp(GameTestHelper helper) {
         ServerPlayer player = mockPlayer(helper, new Vec3(4.5, 2, 4.5));
         DanmakuCoreData data = TouhouHelper.getDanmakuCoreData(player).orElseThrow();

@@ -578,6 +578,31 @@ public final class AliceInteractionTest {
 		});
 		}
 
+		// kekkai: a boss killed by the player drops power, points, a life and a bomb, which fly to the player
+		if(runs("drops")) {
+		reset(520, null);
+		at(1, () -> server(player -> {
+			var wither = EntityType.WITHER.create(player.serverLevel());
+			wither.moveTo(520.5, ground + 1, -5.5, 0, 0);
+			wither.setNoAi(true);
+			player.serverLevel().addFreshEntity(wither);
+			target = wither.getUUID();
+		}));
+		at(5, () -> server(player -> {
+			var wither = (net.minecraft.world.entity.boss.wither.WitherBoss) player.serverLevel().getEntity(target);
+			wither.setInvulnerableTicks(0);
+			wither.hurt(player.damageSources().playerAttack(player), 1000);
+			var items = player.serverLevel().getEntitiesOfClass(io.github.teamgensouspark.kekkai.entity.FallingDataEntity.class,
+					player.getBoundingBox().inflate(20));
+			log("drops: wither dead {}, items {}", wither.isDeadOrDying(), items.stream().map(i -> i.getDataType()).toList());
+		}));
+		at(4, () -> {
+		});
+		screenshot("drops_flying");
+		at(40, () -> io.github.teamgensouspark.kekkai.touhou.TouhouHelper.getDanmakuCoreData(mc().player).ifPresent(d -> log("drops: client lives {}, bombs {}, power {}, score {}", d.getLives(), d.getBombs(), d.getPower(), d.getScore())));
+		screenshot("drops_collected");
+		}
+
 		at(20, () -> {
 			log("done");
 			mc().stop();

@@ -29,6 +29,7 @@ public final class KekkaiConfig {
         public final ForgeConfigSpec.BooleanValue resetBombsOnDeath;
         public final ForgeConfigSpec.IntValue defaultLives;
         public final ForgeConfigSpec.IntValue defaultBombs;
+        public final ForgeConfigSpec.BooleanValue deathDrops;
 
         Common(ForgeConfigSpec.Builder builder) {
             builder.push("danmaku");
@@ -50,6 +51,10 @@ public final class KekkaiConfig {
             defaultBombs = builder
                     .comment("Bombs new players start with. Declaring a spellcard costs as many bombs as its level.")
                     .defineInRange("defaultBombs", 2, 0, 9);
+            deathDrops = builder
+                    .comment("If bosses and players killed by a player drop power, points and bombs (and bosses a life),",
+                            "which fly to the killer")
+                    .define("deathDrops", true);
             builder.pop();
         }
     }
