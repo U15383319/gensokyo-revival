@@ -758,7 +758,7 @@
   "tooltip.grimoireofalice.ghost_dipper.usage": "对着水使用，会吸干整片水域（最多 64 格），同时修复耐久。\n潜行使用会倒出水。在下界，倒出的水会蒸发掉。",
   "tooltip.grimoireofalice.grilled_lamprey": "食用后获得 2 分钟夜视",
   "tooltip.grimoireofalice.hakurei_gohei": "灵梦的御币，有六种模式",
-  "tooltip.grimoireofalice.hakurei_gohei.usage": "潜行使用来切换模式。无法丢弃。\n进攻：攻击造成额外伤害，对亡灵生物最高。\n被动：免疫摔落伤害并缓慢下落。按住使用键朝视线方向飞行，挥动则向前瞬移 5 格。\n操纵光环：按住使用键推开身边的生物。\n博丽阴阳玉：按住使用键在头顶聚起阴阳玉，松开时掷出。\n爆炸屏障与运动屏障：按住使用键在面前竖起屏障，第一个碰到它的东西会被炸开或推走。",
+  "tooltip.grimoireofalice.hakurei_gohei.usage": "潜行使用来切换模式。无法丢弃。\n进攻：攻击造成额外伤害，对亡灵生物最高。\n被动：免疫摔落伤害并缓慢下落。按住使用键朝视线方向飞行，挥动则向前瞬移 5 格。\n操纵光环：按住使用键推开身边的生物。\n博丽阴阳玉：按住使用键在头顶聚起阴阳玉，松开时掷出。碰到生物时炸开，伤害它覆盖到的所有生物，聚得越大伤害越高。\n爆炸屏障与运动屏障：按住使用键在面前竖起屏障，第一个碰到它的东西会被炸开或推走。",
   "tooltip.grimoireofalice.hannya_mask": "随经验等级而变强的面具",
   "tooltip.grimoireofalice.hannya_mask.usage": "经验等级不高于 100 时佩戴：力量。\n经验等级高于 100 时：力量 V。\n弱点是魔法：这类伤害对你造成十倍伤害，面具也以十倍速度损耗。",
   "tooltip.grimoireofalice.hatate_camera": "让取景框里的东西静止，然后伤害它们",

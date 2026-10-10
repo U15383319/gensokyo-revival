@@ -15,12 +15,14 @@ import arekkuusu.grimoireofalice.api.sound.GrimoireSoundEvents;
 import arekkuusu.grimoireofalice.common.entity.EntityBarrier;
 import arekkuusu.grimoireofalice.common.entity.EntityHakureiOrb;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -33,6 +35,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 
 /**
  * Reimu's gohei. Sneak and use it to switch between its modes:
@@ -47,6 +50,10 @@ import net.minecraft.world.phys.Vec3;
 public class ItemHakureiGohei extends Item {
 
 	private static final String MODE = "GoheiMode";
+	private static final double AURA_RADIUS = 4;
+	private static final int AURA_POINTS = 24;
+	private static final DustParticleOptions AURA_RED = new DustParticleOptions(new Vector3f(0.9F, 0.1F, 0.1F), 1.2F);
+	private static final DustParticleOptions AURA_WHITE = new DustParticleOptions(new Vector3f(1F, 1F, 1F), 1.2F);
 
 	public ItemHakureiGohei(Item.Properties properties) {
 		super(properties);
@@ -126,17 +133,38 @@ public class ItemHakureiGohei extends Item {
 		if(getMode(stack) != GoheiMode.AURA_MANIPULATION) {
 			return;
 		}
+		ServerLevel server = level instanceof ServerLevel s ? s : null;
 		for(LivingEntity mob : level.getEntitiesOfClass(LivingEntity.class, user.getBoundingBox().inflate(4.0D), e -> e != user)) {
 			Vec3 away = user.position().subtract(mob.position());
 			double scaling = 1 - away.length() / 4;
 			mob.setDeltaMovement(away.scale(-scaling * 1.2));
 			mob.fallDistance = 0.0F;
-			if(count % 4 == 0) {
-				level.addParticle(ParticleTypes.ENCHANTED_HIT, mob.getX() + (level.random.nextDouble() - 0.5D) * mob.getBbWidth(),
-						mob.getY() + level.random.nextDouble() * mob.getBbHeight() - 0.25D,
-						mob.getZ() + (level.random.nextDouble() - 0.5D) * mob.getBbWidth(),
-						(level.random.nextFloat() - 0.5D) * 0.2, -level.random.nextFloat(), (level.random.nextFloat() - 0.5D) * 0.2);
+			if(server != null && count % 4 == 0) {
+				server.sendParticles(ParticleTypes.ENCHANTED_HIT, mob.getX(), mob.getY(0.5), mob.getZ(), 4,
+						mob.getBbWidth() * 0.5, mob.getBbHeight() * 0.5, mob.getBbWidth() * 0.5, 0.2);
 			}
+		}
+		if(server != null) {
+			auraEffects(server, user, count);
+		}
+	}
+
+	/**
+	 * A red and white ring at the edge of the aura, which 1.12.2 never drew, and a gust now and then. The pushing is
+	 * unchanged.
+	 */
+	private static void auraEffects(ServerLevel level, LivingEntity user, int count) {
+		if(count % 2 == 0) {
+			double turn = count * 0.05;
+			for(int i = 0; i < AURA_POINTS; i++) {
+				double angle = turn + Math.PI * 2 * i / AURA_POINTS;
+				level.sendParticles(i % 2 == 0 ? AURA_RED : AURA_WHITE,
+						user.getX() + Math.cos(angle) * AURA_RADIUS, user.getY() + 0.2, user.getZ() + Math.sin(angle) * AURA_RADIUS,
+						1, 0, 0.1, 0, 0);
+			}
+		}
+		if(count % 20 == 0) {
+			level.playSound(null, user.getX(), user.getY(), user.getZ(), GrimoireSoundEvents.WIND.get(), SoundSource.PLAYERS, 0.4F, 1.2F);
 		}
 	}
 

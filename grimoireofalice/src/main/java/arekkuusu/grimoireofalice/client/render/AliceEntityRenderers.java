@@ -288,7 +288,6 @@ public final class AliceEntityRenderers {
 		public void render(EntityHakureiOrb entity, float yaw, float partialTicks, PoseStack pose, MultiBufferSource buffers, int light) {
 			float size = entity.getSize();
 			pose.pushPose();
-			pose.translate(0, entity.getBbHeight() / 2, 0);
 			pose.scale(size, size, size);
 			pose.mulPose(Axis.YP.rotationDegrees(270F - cameraYaw()));
 			pose.mulPose(Axis.ZP.rotationDegrees(180F - cameraPitch()));

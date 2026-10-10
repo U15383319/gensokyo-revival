@@ -13,6 +13,7 @@ package arekkuusu.grimoireofalice.common.gametest;
 import arekkuusu.grimoireofalice.common.core.helper.FreezeHelper;
 import arekkuusu.grimoireofalice.common.entity.EntityDragonJewel;
 import arekkuusu.grimoireofalice.common.entity.EntityGap;
+import arekkuusu.grimoireofalice.common.entity.EntityHakureiOrb;
 import arekkuusu.grimoireofalice.common.entity.EntityIceBlock;
 import arekkuusu.grimoireofalice.common.entity.EntityStopWatch;
 import arekkuusu.grimoireofalice.common.entity.ModEntities;
@@ -85,6 +86,26 @@ public final class AliceEntityGameTests {
 				});
 		// Entities without an owner remove themselves, which must not crash either
 		helper.runAfterDelay(5, helper::succeed);
+	}
+
+	@GameTest(template = FLOOR)
+	public static void yinYangOrbHurtsEverythingItCovers(GameTestHelper helper) {
+		ServerPlayer player = mockPlayer(helper, new Vec3(4.5, 2, 6.5));
+		player.setYRot(180F);
+		Zombie left = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new Vec3(2.5, 2, 1.5));
+		Zombie right = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new Vec3(6.5, 2, 1.5));
+		EntityHakureiOrb orb = new EntityHakureiOrb(helper.getLevel(), player);
+		orb.setSize(4);
+		Vec3 pos = helper.absoluteVec(new Vec3(4.5, 2.5, 3.5));
+		orb.setPos(pos.x, pos.y, pos.z);
+		helper.getLevel().addFreshEntity(orb);
+		helper.runAfterDelay(5, () -> {
+			helper.assertTrue(orb.isRemoved(), "The orb did not burst");
+			helper.assertTrue(left.getHealth() <= 16 && right.getHealth() <= 16,
+					"Not both zombies were hurt: " + left.getHealth() + ", " + right.getHealth());
+			helper.assertTrue(player.getHealth() == player.getMaxHealth(), "The thrower was hurt");
+			helper.succeed();
+		});
 	}
 
 	@GameTest(template = FLOOR, batch = "freeze", timeoutTicks = 200)

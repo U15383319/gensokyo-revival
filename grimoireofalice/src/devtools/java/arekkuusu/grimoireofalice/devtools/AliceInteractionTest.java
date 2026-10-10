@@ -1,9 +1,11 @@
 // Development only, not part of the mod jar.
 package arekkuusu.grimoireofalice.devtools;
 
+import arekkuusu.grimoireofalice.api.items.GoheiMode;
 import arekkuusu.grimoireofalice.common.Alice;
 import arekkuusu.grimoireofalice.common.core.capability.AliceCapabilities;
 import arekkuusu.grimoireofalice.common.core.capability.MalletCapability;
+import arekkuusu.grimoireofalice.common.entity.EntityHakureiOrb;
 import arekkuusu.grimoireofalice.common.entity.EntityStopWatch;
 import arekkuusu.grimoireofalice.common.item.ModItems;
 import arekkuusu.grimoireofalice.common.lib.LibMod;
@@ -473,6 +475,107 @@ public final class AliceInteractionTest {
 		at(10, () -> {
 		});
 		screenshot("bars");
+		}
+
+		// Hakurei gohei: the aura ring around pushed pigs, then the orb bursting on a zombie
+		if(runs("gohei")) {
+		reset(360, ModItems.HAKUREI_GOHEI.get());
+		at(1, () -> server(player -> {
+			player.getMainHandItem().getOrCreateTag().putByte("GoheiMode", GoheiMode.AURA_MANIPULATION.getType());
+			player.inventoryMenu.broadcastChanges();
+			for(int i = 0; i < 4; i++) {
+				Mob pig = EntityType.PIG.create(player.serverLevel());
+				pig.moveTo(360.5 + (i % 2 == 0 ? 2 : -2), ground, 0.5 + (i < 2 ? 2 : -2), 0, 0);
+				player.serverLevel().addFreshEntity(pig);
+			}
+		}));
+		at(1, () -> {
+			mc().options.setCameraType(CameraType.THIRD_PERSON_BACK);
+			key(mc().options.keyUse, true);
+		});
+		at(20, () -> {
+		});
+		screenshot("gohei_aura");
+		at(20, () -> {
+			key(mc().options.keyUse, false);
+			var pigs = mc().level.getEntitiesOfClass(Mob.class, mc().player.getBoundingBox().inflate(12));
+			log("gohei aura: pigs at {} blocks", pigs.stream().map(p -> String.format("%.1f", p.distanceTo(mc().player))).toList());
+		});
+		reset(400, ModItems.HAKUREI_GOHEI.get());
+		at(1, () -> server(player -> {
+			player.getMainHandItem().getOrCreateTag().putByte("GoheiMode", GoheiMode.YING_YANG_ORB.getType());
+			player.inventoryMenu.broadcastChanges();
+			Mob zombie = EntityType.ZOMBIE.create(player.serverLevel());
+			zombie.moveTo(400.5, ground, -9.5, 0, 0);
+			zombie.setNoAi(true);
+			zombie.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+			player.serverLevel().addFreshEntity(zombie);
+			target = zombie.getUUID();
+			Mob side = EntityType.ZOMBIE.create(player.serverLevel());
+			side.moveTo(402.5, ground, -9.5, 0, 0);
+			side.setNoAi(true);
+			side.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+			player.serverLevel().addFreshEntity(side);
+			Mob pig = EntityType.PIG.create(player.serverLevel());
+			pig.moveTo(400.5, ground, -5.5, 0, 0);
+			pig.setNoAi(true);
+			player.serverLevel().addFreshEntity(pig);
+		}));
+		at(1, () -> mc().options.setCameraType(CameraType.THIRD_PERSON_BACK));
+		logTarget("gohei orb, before");
+		holdUse(40);
+		for(int i = 0; i < 16; i++) {
+			int tick = i;
+			at(1, () -> server(player -> {
+				var orbs = player.serverLevel().getEntitiesOfClass(EntityHakureiOrb.class, player.getBoundingBox().inflate(40));
+				Mob mob = (Mob) player.serverLevel().getEntity(target);
+				if(tick == 15) {
+					log("gohei orb: around the path {}", player.serverLevel().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(16))
+							.stream().map(m -> m.getType().getDescriptionId() + " at x " + (m.getX() - 400.5) + ": " + m.getHealth()).toList());
+				}
+				log("gohei orb +{}: orbs {}, zombie {}", tick, orbs.stream().map(o -> String.format("%.1f %.1f %.1f size %.1f box %.1f",
+						o.getX(), o.getY() - player.getY(), o.getZ(), o.getSize(), o.getBbWidth())).toList(),
+						mob == null ? "gone" : mob.getHealth() + " at " + String.format("%.1f", mob.getZ()));
+			}));
+			if(i == 9 || i == 12) {
+				screenshot("gohei_orb_" + i);
+			}
+		}
+		// Fully grown, as the player sees it while holding it
+		reset(480, ModItems.HAKUREI_GOHEI.get());
+		at(1, () -> server(player -> {
+			player.getMainHandItem().getOrCreateTag().putByte("GoheiMode", GoheiMode.YING_YANG_ORB.getType());
+			player.inventoryMenu.broadcastChanges();
+		}));
+		at(1, () -> key(mc().options.keyUse, true));
+		at(40, () -> {
+		});
+		screenshot("gohei_orb_half_first_person");
+		at(35, () -> server(player -> log("gohei orb, held: size {}", player.serverLevel()
+				.getEntitiesOfClass(EntityHakureiOrb.class, player.getBoundingBox().inflate(20)).stream().map(EntityHakureiOrb::getSize).toList())));
+		screenshot("gohei_orb_full_first_person");
+		at(1, () -> mc().options.setCameraType(CameraType.THIRD_PERSON_BACK));
+		at(3, () -> {
+		});
+		screenshot("gohei_orb_full_third_person");
+		at(1, () -> key(mc().options.keyUse, false));
+		at(10, () -> {
+		});
+		// Thrown at the ground: the bounce
+		reset(440, ModItems.HAKUREI_GOHEI.get());
+		at(1, () -> server(player -> {
+			player.getMainHandItem().getOrCreateTag().putByte("GoheiMode", GoheiMode.YING_YANG_ORB.getType());
+			player.setXRot(60F);
+			player.connection.teleport(player.getX(), player.getY(), player.getZ(), 180F, 60F);
+			player.inventoryMenu.broadcastChanges();
+		}));
+		at(1, () -> mc().options.setCameraType(CameraType.THIRD_PERSON_BACK));
+		holdUse(20);
+		at(4, () -> {
+		});
+		screenshot("gohei_orb_bounce");
+		at(10, () -> {
+		});
 		}
 
 		at(20, () -> {

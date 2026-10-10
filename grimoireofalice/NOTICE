@@ -42,6 +42,11 @@ Alterations by TeamGensouSpark (2026):
     five seconds, and says why nothing was marked. Other items that failed
     silently say why too, and the charge of the Sanae gohei, the light of the
     Shou lamp and the jewels of the Hourai branch show as item bars.
+    The aura of the Hakurei gohei shows a ring around its user. Its yin-yang
+    orb bursts on the first creature it touches and hurts every creature it
+    covers, where 1.12.2 hurt only the one on the line its centre flew along.
+    It grows to half the size it did, and is held above its thrower's head
+    instead of around them.
 
 This project is open source, as the license's Copyleft clause requires, and is
 distributed free of charge.
