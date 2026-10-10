@@ -92,6 +92,8 @@ public class GlowParticle extends TextureSheetParticle {
 				fades = false;
 			}
 		}
+		// The sprite is picked by age over lifetime: a mist from right next to its target would divide by zero
+		lifetime = Math.max(1, lifetime);
 		this.fade = fades;
 		this.initSize = quadSize;
 		this.alpha = fades ? 0.25F : 1F;

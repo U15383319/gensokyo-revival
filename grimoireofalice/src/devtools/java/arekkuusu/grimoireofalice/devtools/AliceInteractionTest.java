@@ -34,6 +34,7 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ClientChatReceivedEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -122,6 +123,14 @@ public final class AliceInteractionTest {
 	public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
 		if(ENABLED && !event.getLevel().isClientSide) {
 			log("server: interact with {}", event.getTarget().getType().getDescriptionId());
+		}
+	}
+
+	/** The hints shown above the hotbar. */
+	@SubscribeEvent
+	public static void onSystemMessage(ClientChatReceivedEvent.System event) {
+		if(ENABLED && event.isOverlay()) {
+			log("hint: {}", event.getMessage().getString());
 		}
 	}
 
@@ -359,6 +368,50 @@ public final class AliceInteractionTest {
 			log("third eye, open: glowing on the client {}", zombies.stream().anyMatch(Mob::isCurrentlyGlowing));
 		});
 		screenshot("third_eye");
+		}
+
+		// Sword of Hisou: red mist from a creature right in front of the eyes used to crash the client
+		if(runs("hisou")) {
+		reset(240, ModItems.HISOU_SWORD.get());
+		at(1, () -> server(player -> {
+			Mob slime = EntityType.SLIME.create(player.serverLevel());
+			slime.moveTo(240.5, ground + 1.3, 0.1, 0, 0);
+			slime.setNoAi(true);
+			slime.setNoGravity(true);
+			player.serverLevel().addFreshEntity(slime);
+			target = slime.getUUID();
+		}));
+		holdUse(40);
+		at(5, () -> log("hisou, red mist next to the eyes: the client is still running"));
+		}
+
+		// Sword of Hisou: tap use near a monster to mark it, then swings strike what you look at
+		if(runs("hisou_mark")) {
+		reset(280, ModItems.HISOU_SWORD.get());
+		at(1, () -> server(player -> {
+			Mob zombie = EntityType.ZOMBIE.create(player.serverLevel());
+			zombie.moveTo(280.5, ground, -7.5, 0, 0);
+			zombie.setNoAi(true);
+			zombie.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+			player.serverLevel().addFreshEntity(zombie);
+			target = zombie.getUUID();
+		}));
+		// Too short, then too long: only hints
+		holdUse(2);
+		at(10, () -> {
+		});
+		holdUse(30);
+		at(10, () -> {
+		});
+		holdUse(10);
+		at(2, () -> server(player -> log("hisou, after the tap: sword on cooldown {}",
+				player.getCooldowns().isOnCooldown(ModItems.HISOU_SWORD.get()))));
+		logTarget("hisou, marked");
+		// Later than the two seconds 1.12.2 gave a lone zombie
+		at(60, () -> KeyMapping.click(mc().options.keyAttack.getKey()));
+		at(5, () -> {
+		});
+		logTarget("hisou, swing at the zombie 8 blocks away after 3 seconds");
 		}
 
 		at(20, () -> {

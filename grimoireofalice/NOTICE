@@ -38,7 +38,8 @@ Alterations by TeamGensouSpark (2026):
   - Added for players, beyond the port: tooltips and JEI pages that tell what
     each item does, messages that tell why the mini shrine crafted nothing,
     and a preview of how to build the altar around it. The altar rules are
-    unchanged.
+    unchanged. The sword of Hisou shows what it marked, marks for at least
+    five seconds, and says why nothing was marked.
 
 This project is open source, as the license's Copyleft clause requires, and is
 distributed free of charge.

@@ -18,8 +18,10 @@ import arekkuusu.grimoireofalice.common.danmaku.GOADanmaku;
 import arekkuusu.grimoireofalice.common.entity.EntityMagicCircle;
 import io.github.teamgensouspark.kekkai.danmaku.DanmakuCreationHelper;
 import io.github.teamgensouspark.kekkai.danmaku.DanmakuTemplate;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -48,6 +50,12 @@ import java.util.List;
  * which lets its swings strike from afar. Sneaking on the ground shakes it, and high leaves sometimes drop peaches.
  */
 public class ItemSwordOfHisou extends ItemSwordOwner {
+
+	private static final int MARK_FROM = 6;
+	private static final int MARK_UNTIL = 19;
+	private static final int SUNS_FROM = 40;
+	/** 1.12.2 gave twice the health of the marked monsters, a lone zombie was marked for only two seconds. */
+	private static final int MIN_MARK_TIME = 5 * 20;
 
 	public ItemSwordOfHisou(Item.Properties properties) {
 		super(ModMaterials.STRONG_GOLD, properties);
@@ -97,18 +105,41 @@ public class ItemSwordOfHisou extends ItemSwordOwner {
 		}
 	}
 
+	/**
+	 * Letting go between {@link #MARK_FROM} and {@link #MARK_UNTIL} ticks marks the monsters around: while the sword
+	 * is on cooldown, its swings strike what its owner looks at. Letting go later is the end of the suns. Unlike in
+	 * 1.12.2, the player is told why nothing was marked, the marked monsters glow, and the marks last at least
+	 * {@link #MIN_MARK_TIME} ticks.
+	 */
 	@Override
 	public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
 		int timeUsed = getUseDuration(stack) - timeLeft;
 		entity.playSound(GrimoireSoundEvents.WAVE.get(), 0.2F, 1F);
-		if(!level.isClientSide && entity instanceof Player player && isOwner(stack, player) && timeUsed < 20 && timeUsed > 5) {
-			List<Mob> list = MiscHelper.enemiesIn(level, player.getBoundingBox().inflate(20));
-			if(!list.isEmpty()) {
-				int count = (int) (list.stream().mapToDouble(LivingEntity::getHealth).sum() * 2);
-				level.addFreshEntity(new EntityMagicCircle(level, player, EntityMagicCircle.EnumTextures.RED_NORMAL, count));
-				player.getCooldowns().addCooldown(this, count);
-			}
+		if(level.isClientSide || !(entity instanceof Player player) || timeUsed >= SUNS_FROM) {
+			return;
 		}
+		if(!isOwner(stack, player)) {
+			hint(player, "not_owner");
+		} else if(timeUsed < MARK_FROM) {
+			hint(player, "too_short");
+		} else if(timeUsed > MARK_UNTIL) {
+			hint(player, "too_long");
+		} else {
+			List<Mob> list = MiscHelper.enemiesIn(level, player.getBoundingBox().inflate(20));
+			if(list.isEmpty()) {
+				hint(player, "nothing");
+				return;
+			}
+			int time = Math.max(MIN_MARK_TIME, (int) (list.stream().mapToDouble(LivingEntity::getHealth).sum() * 2));
+			level.addFreshEntity(new EntityMagicCircle(level, player, EntityMagicCircle.EnumTextures.RED_NORMAL, time));
+			player.getCooldowns().addCooldown(this, time);
+			list.forEach(mob -> mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, time, 0)));
+			hint(player, "marked", list.size(), time / 20);
+		}
+	}
+
+	private static void hint(Player player, String key, Object... args) {
+		player.displayClientMessage(Component.translatable("grimoire.hisou." + key, args).withStyle(ChatFormatting.GOLD), true);
 	}
 
 	@Override
