@@ -17,6 +17,7 @@ import arekkuusu.grimoireofalice.common.entity.EntityHakureiOrb;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -51,8 +52,13 @@ public class ItemHakureiGohei extends Item {
 		super(properties);
 	}
 
+	/**
+	 * Offensive until the mode is first switched. 1.12.2 checked for a missing tag, but damageable items in 1.20 always
+	 * carry one for their damage, and a missing byte reads as 0, which is passive.
+	 */
 	public static GoheiMode getMode(ItemStack stack) {
-		return stack.getTag() == null ? GoheiMode.OFFENSIVE : GoheiMode.fromType(stack.getTag().getByte(MODE));
+		CompoundTag tag = stack.getTag();
+		return tag == null || !tag.contains(MODE) ? GoheiMode.OFFENSIVE : GoheiMode.fromType(tag.getByte(MODE));
 	}
 
 	private static void nextMode(ItemStack stack) {

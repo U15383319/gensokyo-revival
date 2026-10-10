@@ -10,6 +10,7 @@
  */
 package arekkuusu.grimoireofalice.common.gametest;
 
+import arekkuusu.grimoireofalice.api.items.GoheiMode;
 import arekkuusu.grimoireofalice.common.core.capability.AliceCapabilities;
 import arekkuusu.grimoireofalice.common.core.capability.HouraiCapability;
 import arekkuusu.grimoireofalice.common.core.capability.MalletCapability;
@@ -17,6 +18,7 @@ import arekkuusu.grimoireofalice.common.danmaku.GOADanmaku;
 import arekkuusu.grimoireofalice.common.event.MalletServerEvent;
 import arekkuusu.grimoireofalice.common.inventory.ItemInventory;
 import arekkuusu.grimoireofalice.common.inventory.ItemInventoryMenu;
+import arekkuusu.grimoireofalice.common.item.ItemHakureiGohei;
 import arekkuusu.grimoireofalice.common.item.ModItems;
 import arekkuusu.grimoireofalice.common.lib.LibMod;
 import arekkuusu.grimoireofalice.common.potion.ModPotions;
@@ -80,6 +82,21 @@ public final class AliceItemGameTests {
 		player.addEffect(new MobEffectInstance(MobEffects.POISON, 100));
 		tickPlayer(player, 1);
 		helper.assertFalse(player.hasEffect(MobEffects.POISON), "The poison stayed");
+		helper.succeed();
+	}
+
+	@GameTest(template = FLOOR)
+	public static void newGoheiDoesNotSlowJumps(GameTestHelper helper) {
+		ServerPlayer player = AliceEntityGameTests.mockPlayer(helper, new Vec3(4.5, 2, 4.5));
+		ItemStack gohei = new ItemStack(ModItems.HAKUREI_GOHEI.get());
+		helper.assertTrue(ItemHakureiGohei.getMode(gohei) == GoheiMode.OFFENSIVE, "A new gohei is " + ItemHakureiGohei.getMode(gohei));
+		player.setDeltaMovement(0, 0.42, 0);
+		gohei.inventoryTick(helper.getLevel(), player, 9, false);
+		helper.assertTrue(player.getDeltaMovement().y == 0.42, "A gohei in the inventory slowed a jump");
+
+		gohei.getOrCreateTag().putByte("GoheiMode", GoheiMode.PASSIVE.getType());
+		gohei.inventoryTick(helper.getLevel(), player, 9, false);
+		helper.assertTrue(player.getDeltaMovement().y < 0.1, "Passive mode did not float");
 		helper.succeed();
 	}
 
