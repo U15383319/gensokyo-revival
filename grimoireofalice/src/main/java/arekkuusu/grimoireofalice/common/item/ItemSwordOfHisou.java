@@ -119,7 +119,7 @@ public class ItemSwordOfHisou extends ItemSwordOwner {
 			return;
 		}
 		if(!isOwner(stack, player)) {
-			hint(player, "not_owner");
+			ItemHints.hint(player, "not_owner");
 		} else if(timeUsed < MARK_FROM) {
 			hint(player, "too_short");
 		} else if(timeUsed > MARK_UNTIL) {

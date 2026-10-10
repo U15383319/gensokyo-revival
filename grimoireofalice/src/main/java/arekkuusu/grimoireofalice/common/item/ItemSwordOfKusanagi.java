@@ -71,7 +71,9 @@ public class ItemSwordOfKusanagi extends ItemSwordOwner {
 			float convert = timeUsed * 6 / 20F;
 			convert = (convert * convert + convert * 2.0F) / 3F;
 			convert *= 1.5F;
+			// Only a short charge works, which 1.12.2 never said
 			if(convert > 10F) {
+				ItemHints.hint(player, "kusanagi.too_long");
 				return;
 			}
 			for(int t = 0; t < convert; t++) {
@@ -89,6 +91,8 @@ public class ItemSwordOfKusanagi extends ItemSwordOwner {
 					MiscHelper.pushEntity(player, mob);
 				});
 			}
+		} else {
+			ItemHints.hint(player, "not_owner");
 		}
 		level.playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDER_DRAGON_SHOOT, SoundSource.PLAYERS, 1F, 1F);
 	}

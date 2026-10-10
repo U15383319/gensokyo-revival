@@ -34,6 +34,8 @@ import net.minecraft.world.level.Level;
  */
 public class ItemShouLamp extends ItemJeweled {
 
+	private static final int MAX_LIGHT = 500;
+
 	public ItemShouLamp(Item.Properties properties) {
 		super(properties);
 	}
@@ -65,7 +67,7 @@ public class ItemShouLamp extends ItemJeweled {
 
 	@Override
 	public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int count) {
-		if(!level.isClientSide && getJewels(stack) < 500 && entity instanceof Player) {
+		if(!level.isClientSide && getJewels(stack) < MAX_LIGHT && entity instanceof Player) {
 			entity.addEffect(new MobEffectInstance(MobEffects.LUCK, 10, 5));
 			if(count % 4 == 0) {
 				entity.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.1F, 1F);
@@ -76,6 +78,9 @@ public class ItemShouLamp extends ItemJeweled {
 
 	@Override
 	public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
+		if(entity instanceof Player player && !player.isShiftKeyDown() && !isActive(player, stack) && getJewels(stack) > 0) {
+			ItemHints.hint(player, "lamp.sneak");
+		}
 		if(entity instanceof Player player && player.isShiftKeyDown() && !isActive(player, stack)) {
 			short jewels = getJewels(stack);
 			if(!level.isClientSide) {
@@ -91,6 +96,22 @@ public class ItemShouLamp extends ItemJeweled {
 				}
 			}
 		}
+	}
+
+	/** The light gathered, which 1.12.2 never showed. */
+	@Override
+	public boolean isBarVisible(ItemStack stack) {
+		return true;
+	}
+
+	@Override
+	public int getBarWidth(ItemStack stack) {
+		return ItemHints.barWidth(getJewels(stack), MAX_LIGHT);
+	}
+
+	@Override
+	public int getBarColor(ItemStack stack) {
+		return 0xFFE14D;
 	}
 
 	private boolean isActive(Player player, ItemStack stack) {

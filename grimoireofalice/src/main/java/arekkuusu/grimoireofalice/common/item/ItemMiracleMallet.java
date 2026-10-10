@@ -36,8 +36,12 @@ public class ItemMiracleMallet extends Item {
 	}
 
 	private void useMallet(Player player) {
-		if(!player.level().isClientSide && (!player.getFoodData().needsFood() || player.getAbilities().instabuild)) {
-			MalletServerEvent.toggle(player);
+		if(!player.level().isClientSide) {
+			if(!player.getFoodData().needsFood() || player.getAbilities().instabuild) {
+				MalletServerEvent.toggle(player);
+			} else {
+				ItemHints.hint(player, "mallet.hungry");
+			}
 		}
 		// No swing here: the client would send it before the use, and the server would take it for an attacking
 		// swing first. The use swings the arm by itself afterwards.

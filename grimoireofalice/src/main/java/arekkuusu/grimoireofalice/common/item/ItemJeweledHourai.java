@@ -75,6 +75,9 @@ public class ItemJeweledHourai extends ItemJeweled {
 	public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
 		if(!level.isClientSide) {
 			short jewels = getJewels(stack);
+			if(jewels < 1 && entity instanceof Player player) {
+				ItemHints.hint(player, "jeweled.no_jewels");
+			}
 			if(jewels >= 1) {
 				int timeUsed = Math.min(getUseDuration(stack) - timeLeft, 30);
 				RandomSource rand = entity.getRandom();
@@ -102,6 +105,21 @@ public class ItemJeweledHourai extends ItemJeweled {
 		}
 		level.playSound(null, entity.getX() + 0.5D, entity.getY() + 0.5D, entity.getZ() + 0.5D,
 				SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 1.0F, entity.getRandom().nextFloat() * 0.4F + 0.8F);
+	}
+
+	@Override
+	public boolean isBarVisible(ItemStack stack) {
+		return true;
+	}
+
+	@Override
+	public int getBarWidth(ItemStack stack) {
+		return ItemHints.barWidth(getJewels(stack), MAX_JEWELS);
+	}
+
+	@Override
+	public int getBarColor(ItemStack stack) {
+		return 0xFF7FD4;
 	}
 
 	@Override

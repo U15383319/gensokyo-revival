@@ -73,6 +73,8 @@ public class ItemLaevatein extends ItemBaseSword {
 					stack.hurtAndBreak(10, player, p -> p.broadcastBreakEvent(hand));
 				}
 				player.getCooldowns().addCooldown(this, 40);
+			} else {
+				ItemHints.hint(player, "laevatein.fire_charge");
 			}
 		} else {
 			playShootSound(player);

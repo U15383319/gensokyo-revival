@@ -32,6 +32,8 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
@@ -49,8 +51,28 @@ public final class Miracles {
 
 		String getName();
 
+		/** The charge needed to work it. */
+		int required();
+
+		/**
+		 * Why the miracle can't be worked now, besides the charge: the end of a {@code grimoire.hint.sanae.} key, or
+		 * null if it can.
+		 */
+		@Nullable
+		default String blocked(Player player) {
+			return null;
+		}
+
+		/** Why it did nothing when {@link #execute} uses no charge, like {@link #blocked}. */
+		@Nullable
+		default String nothingDone() {
+			return null;
+		}
+
 		/** Tests if the miracle can be used, without side effects. */
-		boolean canUse(int charge, Player player);
+		default boolean canUse(int charge, Player player) {
+			return charge >= required() && blocked(player) == null;
+		}
 
 		/**
 		 * @return The charge used up.
@@ -72,8 +94,13 @@ public final class Miracles {
 		}
 
 		@Override
-		public boolean canUse(int charge, Player player) {
-			return charge >= 1 && !player.isInWater();
+		public int required() {
+			return 1;
+		}
+
+		@Override
+		public String blocked(Player player) {
+			return player.isInWater() ? "in_water" : null;
 		}
 
 		@Override
@@ -101,8 +128,13 @@ public final class Miracles {
 		}
 
 		@Override
-		public boolean canUse(int charge, Player player) {
-			return charge >= 2 && player.isHurt();
+		public int required() {
+			return 2;
+		}
+
+		@Override
+		public String blocked(Player player) {
+			return player.isHurt() ? null : "not_hurt";
 		}
 
 		@Override
@@ -123,8 +155,13 @@ public final class Miracles {
 		}
 
 		@Override
-		public boolean canUse(int charge, Player player) {
-			return charge >= 3;
+		public int required() {
+			return 3;
+		}
+
+		@Override
+		public String nothingDone() {
+			return "no_potions";
 		}
 
 		@Override
@@ -162,8 +199,8 @@ public final class Miracles {
 		}
 
 		@Override
-		public boolean canUse(int charge, Player player) {
-			return charge >= chargeCost;
+		public int required() {
+			return chargeCost;
 		}
 
 		@Override
@@ -189,8 +226,8 @@ public final class Miracles {
 		}
 
 		@Override
-		public boolean canUse(int charge, Player player) {
-			return charge >= 8;
+		public int required() {
+			return 8;
 		}
 
 		@Override
@@ -217,8 +254,8 @@ public final class Miracles {
 		}
 
 		@Override
-		public boolean canUse(int charge, Player player) {
-			return charge >= 15;
+		public int required() {
+			return 15;
 		}
 
 		@Override
@@ -243,8 +280,13 @@ public final class Miracles {
 		}
 
 		@Override
-		public boolean canUse(int charge, Player player) {
-			return charge >= 15;
+		public int required() {
+			return 15;
+		}
+
+		@Override
+		public String nothingDone() {
+			return "no_zombies";
 		}
 
 		@Override

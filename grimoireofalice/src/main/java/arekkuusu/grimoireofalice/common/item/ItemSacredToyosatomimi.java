@@ -74,6 +74,8 @@ public class ItemSacredToyosatomimi extends ItemSwordOwner {
 			} else {
 				player.sendSystemMessage(Component.translatable("item.toyosatomimi.empty").withStyle(ChatFormatting.GOLD));
 			}
+		} else {
+			ItemHints.hint(player, "not_owner");
 		}
 		player.getCooldowns().addCooldown(this, timeLeft);
 		stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(p.getUsedItemHand()));
@@ -88,6 +90,13 @@ public class ItemSacredToyosatomimi extends ItemSwordOwner {
 			return ChatFormatting.DARK_AQUA;
 		}
 		return ChatFormatting.DARK_GRAY;
+	}
+
+	/** Holding it to the end hears the widest, 1.12.2 did nothing then. */
+	@Override
+	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+		releaseUsing(stack, level, entity, 0);
+		return stack;
 	}
 
 	@Override

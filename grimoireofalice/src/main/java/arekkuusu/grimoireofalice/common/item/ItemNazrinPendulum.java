@@ -11,7 +11,9 @@
 package arekkuusu.grimoireofalice.common.item;
 
 import arekkuusu.grimoireofalice.common.entity.EntityNazrinPendulum;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -20,9 +22,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 /**
  * Hangs Nazrin's pendulum in front of the player, or on the used block. Charging it briefly while holding an ore in
@@ -55,6 +61,13 @@ public class ItemNazrinPendulum extends Item {
 					.findFirst()
 					.orElse("");
 			stack.getOrCreateTag().putString(ORE, offhand.isEmpty() ? "" : ore);
+			if(offhand.isEmpty()) {
+				ItemHints.hint(player, "pendulum.everything");
+			} else if(ore.isEmpty()) {
+				ItemHints.hint(player, "pendulum.not_ore", offhand.getHoverName());
+			} else {
+				ItemHints.hint(player, "pendulum.tuned", ore);
+			}
 			return;
 		}
 		if(!level.isClientSide) {
@@ -83,6 +96,14 @@ public class ItemNazrinPendulum extends Item {
 		player.playSound(SoundEvents.ARMOR_EQUIP_GENERIC, 1F, level.random.nextFloat() * 0.4F + 0.8F);
 		stack.shrink(1);
 		return InteractionResult.sidedSuccess(level.isClientSide);
+	}
+
+	/** Which ore it looks for, which 1.12.2 never showed. */
+	@Override
+	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+		String ore = getOre(stack);
+		tooltip.add((ore.isEmpty() ? Component.translatable("grimoire.tooltip.pendulum.any")
+				: Component.translatable("grimoire.tooltip.pendulum.target", ore)).withStyle(ChatFormatting.GOLD));
 	}
 
 	private static String getOre(ItemStack stack) {

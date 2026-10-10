@@ -44,7 +44,11 @@ public class ItemIchirinRing extends ItemBaseSword {
 
 	@Override
 	public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
-		if(!(entity instanceof Player player) || !isWearingUnzan(player)) {
+		if(!(entity instanceof Player player)) {
+			return;
+		}
+		if(!isWearingUnzan(player)) {
+			ItemHints.hint(player, "ichirin.unzan");
 			return;
 		}
 		if(player.isShiftKeyDown()) {

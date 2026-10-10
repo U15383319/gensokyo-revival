@@ -98,8 +98,17 @@ public class ItemSanaeGohei extends Item {
 				&& !player.getCooldowns().isOnCooldown(this)) {
 			Miracles.Miracle miracle = getMode(stack).behavior;
 			int charge = getCharge(stack);
-			if(miracle.canUse(charge, player)) {
-				setCharge(stack, charge - miracle.execute(this, charge, player));
+			String blocked = miracle.blocked(player);
+			if(charge < miracle.required()) {
+				ItemHints.hint(player, "sanae.faith", modeName(getMode(stack)), miracle.required(), charge);
+			} else if(blocked != null) {
+				ItemHints.hint(player, "sanae." + blocked);
+			} else {
+				int used = miracle.execute(this, charge, player);
+				if(used == 0 && miracle.nothingDone() != null) {
+					ItemHints.hint(player, "sanae." + miracle.nothingDone());
+				}
+				setCharge(stack, charge - used);
 			}
 		}
 		return true;
@@ -120,6 +129,22 @@ public class ItemSanaeGohei extends Item {
 	@Override
 	public int getUseDuration(ItemStack stack) {
 		return 2000;
+	}
+
+	/** The charge, which 1.12.2 never showed. */
+	@Override
+	public boolean isBarVisible(ItemStack stack) {
+		return true;
+	}
+
+	@Override
+	public int getBarWidth(ItemStack stack) {
+		return ItemHints.barWidth(getCharge(stack), MAX_CHARGE);
+	}
+
+	@Override
+	public int getBarColor(ItemStack stack) {
+		return 0x7FD4FF;
 	}
 
 	@Override

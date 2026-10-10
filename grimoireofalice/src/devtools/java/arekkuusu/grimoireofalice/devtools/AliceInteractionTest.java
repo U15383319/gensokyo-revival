@@ -129,8 +129,8 @@ public final class AliceInteractionTest {
 	/** The hints shown above the hotbar. */
 	@SubscribeEvent
 	public static void onSystemMessage(ClientChatReceivedEvent.System event) {
-		if(ENABLED && event.isOverlay()) {
-			log("hint: {}", event.getMessage().getString());
+		if(ENABLED) {
+			log("{}: {}", event.isOverlay() ? "hint" : "chat", event.getMessage().getString());
 		}
 	}
 
@@ -412,6 +412,67 @@ public final class AliceInteractionTest {
 		at(5, () -> {
 		});
 		logTarget("hisou, swing at the zombie 8 blocks away after 3 seconds");
+		}
+
+		// Every item that used to fail silently now says why
+		if(runs("hints")) {
+		reset(320, ModItems.SANAE_GOHEI.get());
+		at(5, () -> KeyMapping.click(mc().options.keyAttack.getKey()));
+		at(10, () -> {
+		});
+		reset(320, ModItems.SHOU_LAMP.get());
+		holdUse(10);
+		at(10, () -> {
+		});
+		reset(320, ModItems.SWORD_OF_KUSANAGI.get());
+		holdUse(30);
+		at(10, () -> {
+		});
+		reset(320, ModItems.MIRACLE_MALLET.get());
+		at(1, () -> server(player -> player.getFoodData().setFoodLevel(10)));
+		tapUse();
+		at(10, () -> {
+		});
+		reset(320, ModItems.ICHIRIN_RING.get());
+		holdUse(5);
+		at(10, () -> {
+		});
+		reset(320, ModItems.NAZRIN_STICK.get());
+		at(1, () -> key(mc().options.keyShift, true));
+		tapUse();
+		at(10, () -> key(mc().options.keyShift, false));
+		reset(320, ModItems.LAEVATEIN.get());
+		at(1, () -> key(mc().options.keyShift, true));
+		tapUse();
+		at(10, () -> key(mc().options.keyShift, false));
+		reset(320, ModItems.NAZRIN_PENDULUM.get());
+		at(1, () -> server(player -> {
+			player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.IRON_ORE));
+			player.inventoryMenu.broadcastChanges();
+		}));
+		holdUse(45);
+		at(10, () -> log("pendulum tooltip: {}", mc().player.getMainHandItem().getTooltipLines(mc().player,
+				net.minecraft.world.item.TooltipFlag.NORMAL).stream().map(c -> c.getString()).toList()));
+		reset(320, ModItems.SACRED_SWORD_OF_TOYOSATOMIMI.get());
+		pig(320, 3);
+		holdUse(60);
+		at(10, () -> {
+		});
+		// The bars of the items that keep a charge
+		reset(320, ModItems.SANAE_GOHEI.get());
+		at(1, () -> server(player -> {
+			ItemStack lamp = new ItemStack(ModItems.SHOU_LAMP.get());
+			lamp.getOrCreateTag().putShort("Jewels", (short) 250);
+			ItemStack branch = new ItemStack(ModItems.JEWELED_HOURAI.get());
+			branch.getOrCreateTag().putShort("Jewels", (short) 3);
+			player.getMainHandItem().getOrCreateTag().putInt("GoheiCharge", 10);
+			player.getInventory().setItem(1, lamp);
+			player.getInventory().setItem(2, branch);
+			player.inventoryMenu.broadcastChanges();
+		}));
+		at(10, () -> {
+		});
+		screenshot("bars");
 		}
 
 		at(20, () -> {

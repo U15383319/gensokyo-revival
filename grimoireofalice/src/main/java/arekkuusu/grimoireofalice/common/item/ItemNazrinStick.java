@@ -55,11 +55,14 @@ public class ItemNazrinStick extends ItemBaseSword {
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
-		if(player.isShiftKeyDown() && isHoldingBothHands(player)
-				&& (player.getAbilities().instabuild || player.getInventory().contains(new ItemStack(Items.COAL))
-				|| player.experienceLevel > 30)) {
+		boolean canPay = player.getAbilities().instabuild || player.getInventory().contains(new ItemStack(Items.COAL))
+				|| player.experienceLevel > 30;
+		if(player.isShiftKeyDown() && isHoldingBothHands(player) && canPay) {
 			player.startUsingItem(hand);
 			return InteractionResultHolder.consume(stack);
+		}
+		if(player.isShiftKeyDown()) {
+			ItemHints.hint(player, isHoldingBothHands(player) ? "nazrin_stick.cost" : "nazrin_stick.both_hands");
 		}
 		return InteractionResultHolder.fail(stack);
 	}

@@ -39,7 +39,9 @@ Alterations by TeamGensouSpark (2026):
     each item does, messages that tell why the mini shrine crafted nothing,
     and a preview of how to build the altar around it. The altar rules are
     unchanged. The sword of Hisou shows what it marked, marks for at least
-    five seconds, and says why nothing was marked.
+    five seconds, and says why nothing was marked. Other items that failed
+    silently say why too, and the charge of the Sanae gohei, the light of the
+    Shou lamp and the jewels of the Hourai branch show as item bars.
 
 This project is open source, as the license's Copyleft clause requires, and is
 distributed free of charge.
