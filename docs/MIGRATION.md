@@ -266,7 +266,7 @@ JAVA_HOME=D:/Software/jdk/jdk17 ./gradlew :kekkai:build -Porg.gradle.java.instal
 
 - 运行客户端：`./gradlew :kekkai:runClient`，创造模式物品栏的 Kekkai 标签页里有调试杖（右键发射一圈球弹，潜行右键发射符札）。
 - 运行 GameTest：`./gradlew :kekkai:runGameTestServer`（注意：测试结构的地板在相对坐标 y=1，站在地上的实体放在 y=2）
-- GoP：`./gradlew :grimoireofpatchouli:runClient`（同时加载 kekkai 和 JEI）、`:grimoireofpatchouli:runGameTestServer`、`:grimoireofpatchouli:runShowcase`（依次宣言每张 GoP 符卡并截图）。加 `-PwithGoA` 会同时加载 GoA，用来测试联动（「明珠暗投」、黑樱剑改用楼观剑+白楼剑的配方）；不加则测试没有 GoA 的情况，两种都应该通过。
+- GoP：`./gradlew :grimoireofpatchouli:runClient`（同时加载 kekkai 和 JEI）、`:grimoireofpatchouli:runGameTestServer`、`:grimoireofpatchouli:runShowcase`（依次宣言每张 GoP 符卡并截图）。加 `-PwithGoA` 会同时加载 GoA，用来测试联动（「明珠暗投」、黑樱剑改用楼观剑+白楼剑的配方）；不加则测试没有 GoA 的情况，两种都应该通过。再加 `-PwithJTG` 会同时加载 JTG，`-PwithGoA -PwithJTG` 就是四个模组一起玩。
 - GoA：`./gradlew :grimoireofalice:runGameTestServer`（祭坛配方、小神社合成、蘑菇、面具、实体、蓬莱人复活、万宝槌、飞行、弹幕物品、太阳反弹、物品栏、生物群系修改器、地下特性、进度等）、`:grimoireofalice:runShowcase`（摆出所有方块、所有物品的展示框墙、穿着每件护甲的盔甲架、每种实体和物品弹幕的客户端副本、变小的玩家、时停反色，再打开魔理沙帽子和符卡袋的界面以及 JEI 的祭坛配方页，截图到 `grimoireofalice/run-showcase/screenshots/`）、`:grimoireofalice:runInteractionTest`（在真实客户端里按游戏按键操作道具——按住/松开右键、潜行、跳跃、挥手——并在日志里记录结果，`-Ponly=mallet,lamp` 只跑指定场景）、`:grimoireofalice:runWorldgenShowcase`（用固定种子建一个正常地形的世界，在日志里统计出生点周围生成的矿石、蘑菇和京丸牡丹，并在洞穴里的蘑菇前截图）
 - JTG：`./gradlew :journeytogensokyo:runClient`、`:journeytogensokyo:runGameTestServer`（矿石生成与挖掘、烧炼、箱子战利品、生成群系、生物放弹、友军、连锁爆炸、呼叫同伴、伤害减免、悬浮、5 张符卡、露米娅的阶段、延迟追踪与转向、合成台、灵梦与对话）、`:journeytogensokyo:runShowcase`（方块、物品、生物、战斗、露米娅、每张符卡、合成台界面、JEI 页面、灵梦的对话，截图到 `journeytogensokyo/run-showcase/screenshots/`，`-Ponly=mobs,reimu` 只拍指定视角）
 - 渲染截图：`./gradlew :kekkai:runShowcase`，自动建一个超平坦世界，在面前摆一排弹幕，从 4 个角度截图，再拍符卡、东方道具、HUD 和物品图标到 `kekkai/run-showcase/screenshots/` 后退出。代码在 `kekkai/src/devtools`，不会打进发布的 jar。

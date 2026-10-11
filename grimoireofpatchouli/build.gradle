@@ -57,6 +57,12 @@ minecraft {
                         source project(':grimoireofalice').sourceSets.main
                     }
                 }
+                // With -PwithJTG, to play with Journey to Gensokyo too
+                if (project.hasProperty('withJTG')) {
+                    journeytogensokyo {
+                        source project(':journeytogensokyo').sourceSets.main
+                    }
+                }
             }
         }
 
@@ -106,6 +112,9 @@ dependencies {
     compileOnly project(':grimoireofalice')
     if (project.hasProperty('withGoA')) {
         runtimeOnly project(':grimoireofalice')
+    }
+    if (project.hasProperty('withJTG')) {
+        runtimeOnly project(':journeytogensokyo')
     }
 
     compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
