@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "jtg",
+  "ingredients": [
+    {
+      "item": "kekkai:danmaku"
+    }
+  ],
+  "result": {
+    "item": "journeytogensokyo:bullet_core"
+  }
+}

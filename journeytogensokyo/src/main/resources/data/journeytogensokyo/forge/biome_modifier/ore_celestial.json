@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": "journeytogensokyo:ore_celestial",
+  "step": "underground_ores"
+}

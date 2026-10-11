@@ -1,0 +1,62 @@
+/*
+ * This class was created by <Katrix>. It's distributed as
+ * part of the Journey To Gensokyo Mod. Get the Source Code in github:
+ * https://github.com/Katrix-/JTG
+ *
+ * Journey To Gensokyo is Open Source and distributed under the
+ * a modifed Botania license: https://github.com/Katrix-/JTG/blob/devDanmakuCore/LICENSE.md
+ *
+ * Altered by TeamGensouSpark (2026): ported to Minecraft 1.20.1 and kekkai 2, rewritten in Java. See NOTICE.
+ */
+package net.katsstuff.journeytogensokyo.item;
+
+import net.katsstuff.journeytogensokyo.block.JTGBlocks;
+import net.katsstuff.journeytogensokyo.lib.LibMod;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+/**
+ * Materials. In 1.12.2 only the crystals could be made (by smelting the ores) and only the bullet core was used, for
+ * the danmaku crafting table. The rest come from chest loot and mob drops, and are used for nothing yet.
+ */
+public final class JTGItems {
+
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, LibMod.MOD_ID);
+
+    public static final RegistryObject<Item> BULLET_CORE = item("bullet_core");
+    public static final RegistryObject<Item> GENSOKYO_DUST = item("dust_gensokyo");
+    public static final RegistryObject<Item> MAKAI_DUST = item("dust_makai");
+    public static final RegistryObject<Item> CELESTIAL_DUST = item("dust_celestial");
+    public static final RegistryObject<Item> GENSOKYO_CRYSTAL = item("crystal_gensokyo");
+    public static final RegistryObject<Item> MAKAI_CRYSTAL = item("crystal_makai");
+    public static final RegistryObject<Item> CELESTIAL_CRYSTAL = item("crystal_celestial");
+    public static final RegistryObject<Item> GENSOKYO_SPELL = item("spell_gensokyo");
+    public static final RegistryObject<Item> MAKAI_SPELL = item("spell_makai");
+    public static final RegistryObject<Item> CELESTIAL_SPELL = item("spell_celestial");
+    public static final RegistryObject<Item> GENSOKYO_NOTES = item("gensokyo_notes");
+    public static final RegistryObject<Item> PATCHED_GENSOKYO_NOTES = item("gensokyo_notes_patched");
+
+    public static final RegistryObject<Item> DANMAKU_CRAFTING_TABLE = ITEMS.register("danmaku_crafting_table",
+            () -> new BlockItem(JTGBlocks.DANMAKU_CRAFTING_TABLE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> GENSOKYO_ORE = ITEMS.register("ore_gensokyo",
+            () -> new BlockItem(JTGBlocks.GENSOKYO_ORE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MAKAI_ORE = ITEMS.register("ore_makai",
+            () -> new BlockItem(JTGBlocks.MAKAI_ORE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> CELESTIAL_ORE = ITEMS.register("ore_celestial",
+            () -> new BlockItem(JTGBlocks.CELESTIAL_ORE.get(), new Item.Properties()));
+
+    private JTGItems() {
+    }
+
+    private static RegistryObject<Item> item(String name) {
+        return ITEMS.register(name, () -> new Item(new Item.Properties()));
+    }
+
+    public static void register(IEventBus modBus) {
+        ITEMS.register(modBus);
+    }
+}

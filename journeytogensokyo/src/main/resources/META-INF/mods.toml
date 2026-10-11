@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "Journey to Gensokyo License"
+issueTrackerURL = "https://github.com/TeamNightclipse/Journey-To-Gensokyo/issues"
+
+[[mods]]
+modId = "journeytogensokyo"
+version = "${jtg_version}"
+displayName = "Journey to Gensokyo"
+authors = "Katrix"
+credits = "Kuroanko, creator of the Touhou Items mod. Aya, Nick, Redleaf and Cyros for help with textures. Ported to 1.20.1 by TeamGensouSpark."
+logoFile = "assets/journeytogensokyo/textures/logo.png"
+description = '''
+Adds Touhou mobs, items, spellcards and more to Minecraft.
+This is an altered version of Journey to Gensokyo, see NOTICE.
+'''
+
+[[dependencies.journeytogensokyo]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.journeytogensokyo]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.journeytogensokyo]]
+modId = "kekkai"
+mandatory = true
+versionRange = "${kekkai_version_range}"
+ordering = "AFTER"
+side = "BOTH"

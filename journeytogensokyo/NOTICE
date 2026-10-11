@@ -1,0 +1,20 @@
+Journey to Gensokyo
+Created by Katrix
+https://github.com/TeamNightclipse/Journey-To-Gensokyo
+
+Journey to Gensokyo is distributed under the Journey to Gensokyo License, see
+LICENSE.md. This copy is an altered version, as the license's Attribution
+clause asks to indicate.
+
+Alterations by TeamGensouSpark (2026):
+  - Ported from Minecraft 1.12.2 / Forge 14.23 to Minecraft 1.20.1 / Forge 47,
+    and rewritten from Scala to Java against the new game and Forge APIs.
+  - DanmakuCore and Mirror were replaced by kekkai 2.x, a Java rewrite of them.
+    The mobs, phases, spellcards and danmaku were adapted to it.
+  - Ore dictionary entries became tags, chest loot is injected when the loot
+    tables load, ore generation is data (features and biome modifiers), and
+    the lang files were converted to JSON with the new translation keys. The
+    Chinese lang file was named zh_ch and is now zh_cn.
+
+This project is open source, as the license's Copyleft clause requires, and is
+distributed free of charge.

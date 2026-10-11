@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "journeytogensokyo:ore_gensokyo",
+    "journeytogensokyo:ore_makai",
+    "journeytogensokyo:ore_celestial"
+  ]
+}

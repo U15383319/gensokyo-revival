@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "journeytogensokyo:ore_gensokyo"
+  },
+  "result": "journeytogensokyo:crystal_gensokyo",
+  "experience": 5.0,
+  "cookingtime": 200
+}

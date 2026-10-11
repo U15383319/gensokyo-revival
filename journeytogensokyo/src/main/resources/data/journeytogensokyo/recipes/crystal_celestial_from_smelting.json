@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "journeytogensokyo:ore_celestial"
+  },
+  "result": "journeytogensokyo:crystal_celestial",
+  "experience": 5.0,
+  "cookingtime": 200
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "jtg",
+  "pattern": [
+    "CCC",
+    "CBC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "journeytogensokyo:bullet_core"
+    },
+    "B": {
+      "item": "kekkai:danmaku"
+    }
+  },
+  "result": {
+    "item": "journeytogensokyo:danmaku_crafting_table"
+  }
+}

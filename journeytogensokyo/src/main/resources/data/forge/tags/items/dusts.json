@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:dusts/gensokyo",
+    "#forge:dusts/makai",
+    "#forge:dusts/celestial"
+  ]
+}

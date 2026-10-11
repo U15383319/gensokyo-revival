@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "journeytogensokyo:ore_makai"
+  },
+  "result": "journeytogensokyo:crystal_makai",
+  "experience": 5.0,
+  "cookingtime": 200
+}

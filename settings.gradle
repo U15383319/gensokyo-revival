@@ -20,3 +20,4 @@ include 'kekkai'
 // 迁移中的上层模组，骨架就绪后再逐个打开
 include 'grimoireofpatchouli'
 include 'grimoireofalice'
+include 'journeytogensokyo'

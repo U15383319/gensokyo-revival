@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "journeytogensokyo:item/gensokyo_notes"
+  }
+}
