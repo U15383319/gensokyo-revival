@@ -30,5 +30,9 @@
   "spellcard.journeytogensokyo.moonlight_ray": "Moon Sign \"Moonlight Ray\"",
   "spellcard.journeytogensokyo.night_bird": "Night Sign \"Night Bird\"",
   "spellcard.journeytogensokyo.mesh_light_darkness": "Boundary \"Mesh of Light and Darkness\"",
-  "spellcard.journeytogensokyo.curse_dreams_reality": "Boundary \"Curse of Dreams and Reality\""
+  "spellcard.journeytogensokyo.curse_dreams_reality": "Boundary \"Curse of Dreams and Reality\"",
+  "item.journeytogensokyo.fairy_spawn_egg": "Fairy Spawn Egg",
+  "item.journeytogensokyo.tengu_crow_spawn_egg": "Crow Tengu Spawn Egg",
+  "item.journeytogensokyo.hell_raven_spawn_egg": "Hell raven Spawn Egg",
+  "item.journeytogensokyo.phantom_spawn_egg": "Phantom Spawn Egg"
 }

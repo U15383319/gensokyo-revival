@@ -1,0 +1,16 @@
+{
+  "pools": [
+    {
+      "name": "fairy",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "journeytogensokyo:entities/normal_mob",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "type": "minecraft:entity"
+}

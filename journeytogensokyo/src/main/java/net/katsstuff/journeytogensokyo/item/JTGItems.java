@@ -11,9 +11,11 @@
 package net.katsstuff.journeytogensokyo.item;
 
 import net.katsstuff.journeytogensokyo.block.JTGBlocks;
+import net.katsstuff.journeytogensokyo.entity.JTGEntities;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -48,6 +50,16 @@ public final class JTGItems {
             () -> new BlockItem(JTGBlocks.MAKAI_ORE.get(), new Item.Properties()));
     public static final RegistryObject<Item> CELESTIAL_ORE = ITEMS.register("ore_celestial",
             () -> new BlockItem(JTGBlocks.CELESTIAL_ORE.get(), new Item.Properties()));
+
+    // The colors of the 1.12.2 spawn eggs
+    public static final RegistryObject<Item> FAIRY_SPAWN_EGG = ITEMS.register("fairy_spawn_egg",
+            () -> new ForgeSpawnEggItem(JTGEntities.FAIRY, 0xCCCCCC, 0x65D159, new Item.Properties()));
+    public static final RegistryObject<Item> TENGU_CROW_SPAWN_EGG = ITEMS.register("tengu_crow_spawn_egg",
+            () -> new ForgeSpawnEggItem(JTGEntities.TENGU_CROW, 0x191713, 0x494742, new Item.Properties()));
+    public static final RegistryObject<Item> HELL_RAVEN_SPAWN_EGG = ITEMS.register("hell_raven_spawn_egg",
+            () -> new ForgeSpawnEggItem(JTGEntities.HELL_RAVEN, 0x0F1116, 0x1E5096, new Item.Properties()));
+    public static final RegistryObject<Item> PHANTOM_SPAWN_EGG = ITEMS.register("phantom_spawn_egg",
+            () -> new ForgeSpawnEggItem(JTGEntities.PHANTOM, 0x384FFF, 0xFFFFFF, new Item.Properties()));
 
     private JTGItems() {
     }

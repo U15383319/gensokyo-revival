@@ -8,7 +8,9 @@
 最终目标是把 **Grimoire of Alice (GoA)** 和 **Grimoire of Patchouli (GoP)** 迁移到 1.20.1 Forge。
 两者依赖弹幕库，因此先用 Java 重写弹幕库 **kekkai 2.x**，它取代旧的 kekkai + DanmakuCore + Mirror 三件套。
 
-不在范围内：Journey to Gensokyo（与目标模组无依赖关系）、LunarCapitalFramework（1.12.2 开发模板，不是模组）。
+GoA 和 GoP 完成后，**Journey to Gensokyo (JTG)** 也纳入了迁移（阶段 5）。
+
+不在范围内：LunarCapitalFramework（1.12.2 开发模板，不是模组）。
 
 ## 已定的决策
 
@@ -17,7 +19,8 @@
 | 弹幕库语言 | Java 17，不依赖 Scala 运行时 |
 | 与 DanmakuCore rework 上游的关系 | 独立演进，不跟进上游 |
 | kekkai 许可证 | LGPL-3.0-or-later，与 DanmakuCore 相同；Mirror 派生代码保留 MIT 声明（见 `kekkai/NOTICE`） |
-| GoA / GoP 许可证 | 沿用各自原许可证（GoA 自定义许可证，GoP GPL-3.0） |
+| GoA / GoP / JTG 许可证 | 沿用各自原许可证（GoA 自定义许可证，GoP GPL-3.0，JTG 为 Katrix 的自定义许可证） |
+| DanmakuCore 参考源码 | 旧代码目录 `kekkai/DanmakuCore` 的 `origin/master`（0.8.0-SNAPSHOT，即 JTG 依赖的版本），用 `git show` 只读 |
 | 旧 kekkai（GPL-3.0）代码 | 不逐字复制，只参考其 API 设计 |
 | 基线版本 | Minecraft 1.20.1，Forge 47.4.10，Parchment 2023.09.03，ForgeGradle 6，Gradle 8.8 |
 
@@ -86,6 +89,12 @@ rework 分支的实际完成度比预期低：渲染器只画两颗写死的测�
 | `ItemSpellcard.createStack(card)` / `ItemDanmaku.createStack(variant)` | 相同 |
 | `DanmakuVariantGeneric.withSpeed(name, shot, speed)` | `DanmakuVariant.withSpeed(shotSupplier, speed)`，名称由注册 id 决定 |
 | `PhaseType` / `Phase` / `PhaseManager` | `io.github.teamgensouspark.kekkai.phase.*`；阶段挂在任意 `Mob` 上，或继承 `DanmakuMob` |
+| `EntityDanmakuMob` / `EntityDanmakuCreature` / `EntityDanmakuBoss` | `io.github.teamgensouspark.kekkai.entity.living.DanmakuMob` / `DanmakuCreature` / `DanmakuBoss`（阶段由 `createPhases()` 提供） |
+| `EntityAIWanderHover` / `EntityAIMoveRanged` / `EntityAIMoveTowardsTargetHover` / `FlyingRandomPositionGenerator` | `entity.living.ai.WanderHoverGoal` / `MoveRangedGoal` / `MoveTowardsTargetHoverGoal` / `FlyingRandomPos` |
+| `EntityHoverHelper` / `PathNavigateHover` | `entity.living.ai.HoverMoveControl` / `HoverNavigation` |
+| `AllyDanmakuHitBehavior` / `CallableEntity` capability | 接口 `entity.living.DanmakuAlly` / `CallableMob` |
+| `TouhouHelper.createChargeSpherePacket(...)` | `TouhouHelper.chargeSphere(entity, amount, offset, divSpeed, r, g, b, lifetime)` |
+| Mirror `ParticleUtil.spawnParticleGlow(...)` | 粒子 `kekkai:glow`（`GlowParticleOptions`） |
 | `DanmakuHitBehavior` capability | `DanmakuHitEntityEvent`（Forge 事件总线） |
 
 旧 kekkai 1.x 的便捷 API（GPL-3，未复制代码，按功能重新设计）：
@@ -124,7 +133,12 @@ rework 分支的实际完成度比预期低：渲染器只画两颗写死的测�
 - [x] 死亡掉落（`DeathDrops`，配置 `gameplay.deathDrops`，默认开启）：被玩家击杀的 Boss（`forge:bosses` 标签）掉 4–8 个小 P、1 个大 P、3–5 个蓝点、1 个 1UP、1 个 Bomb；被玩家击杀的玩家掉 0–3 个小 P、1–3 个蓝点、1 个 Bomb（不掉 1UP，免得用小号刷残机）。掉落物飞向击杀者，碰到自动拾取。旧 kekkai 只有默认关闭的 `dropPower`（Boss 和玩家死亡掉 0–3 个小 P），残机和 Bomb 除了复活时重置以外没有任何来源。靠残机复活不算死亡，不掉落。
 - [x] `DanmakuVariant`（25 种）、`ItemDanmaku`（6 种阵型），物品图标按 NBT 选择模型
 - [x] 旧 kekkai 便捷 API 的对应功能（见上方对照表）
-- [ ] 老 DC 的 Boss 相关：悬浮移动 AI、Boss 血条（GoA/GoP 未使用，需要时再做）
+- [x] 老 DC 的生物层（为 JTG 补齐，见阶段 5）：
+  - `DanmakuMob` 移到 `entity.living`，改为继承 `Monster`，和 DC 一样：悬浮飞行（离地即飞，不受重力和摔落伤害，空中的目标点更受青睐）；非弹幕伤害只受 40%；弹幕难度为和平时不索敌；每个阶段结束时掉落 P 点和蓝点（飞向击杀它的玩家，DC 里只是朝击杀者方向飞）；被弹幕击落时连锁爆炸，伤害附近的 `DanmakuAlly`（被炸死的也会继续连锁，记在原击杀者名下）。被死亡掉落覆盖的 `DanmakuMob` 不再重复掉落。
+  - `DanmakuCreature`：非敌对的悬浮生物。`DanmakuBoss`：Boss 血条（符卡阶段为红色），阶段开始时计数为负则无敌，每个阶段掉 3–10 个 P 点、4–13 个蓝点，20% 掉 Bomb，5% 掉 1UP。
+  - `DanmakuAlly`：双方都是友军时弹幕不造成伤害。`CallableMob`：DC 的 `CallableEntity` 从未被调用，现在 `DanmakuMob` 受伤时会叫附近同类一起攻击对方。
+  - 悬浮 AI：移动控制（原版的飞行移动控制不支持侧移，这里补上；DC 侧移时在空中也检查脚下能否行走，结果远程怪在空中总是直冲目标，现在只在地面上检查）、飞行导航（空中跳过 6 格内能直线到达的节点）、悬浮游荡、远程走位（`MoveRangedGoal`，可覆盖 `stopApproaching`）、悬浮靠近目标。
+  - 发光粒子 `kekkai:glow`（Mirror 的 `ParticleGlow`，叠加混合，贴图为 Mirror 的 `particle_mote.png`）和蓄力光球 `TouhouHelper.chargeSphere`（网络协议升到 3）。DC 的蓄力光球所有粒子从同一点出发，现在分布在球面上。蓄力音效用原版信标音效代替 DC 的东方音效。
 - [ ] 东方音效（老 DC 的音效文件来源不明，暂用原版音效）
 
 ### 阶段 3：Grimoire of Patchouli（已完成）
@@ -215,6 +229,27 @@ GoA 许可证要求注明作者并标出修改，所以子项目带有原 `LICEN
 - 博丽阴阳玉改为范围伤害（玩法改动）：1.12 只沿着中心的飞行路线判定命中，只伤害线上的一个生物，不管它画得多大（随大小放大的碰撞箱只决定候选目标）。现在画出来的阴阳玉（半径约为大小 × 0.9 格）碰到任何生物就炸开，覆盖到的生物都受到同样的伤害，不伤害投掷者、投掷者的队友和宠物。1.12 的阴阳玉最大到 8（画出来 16 格宽），蓄力时停在头顶 4 格，长大后会把投掷者罩在里面；改成范围伤害后这样会一松手就炸到身边的生物，所以最大大小降到 4（约 8 格宽，按住 1.5 秒满），每单位大小的伤害翻倍（大小 × 4），满蓄力仍是 16 点，蓄力时停在头顶上方、随大小升高，不再罩住投掷者。移植时碰撞箱改成了从脚下往上长、画在碰撞箱中央，大号阴阳玉会画在实际位置上方好几格；现在碰撞箱照 1.12 向四周扩大，画在实际位置。
 - 丰聪耳的圣剑按满 2.5 秒时，1.12 什么都不发生（使用结束不算松开）；现在按满等于在最远范围松开。
 - 空手潜行使用小神社，显示 30 秒的推荐搭法（`AltarLayout`）：内外两圈共 16 根三格高的御柱，最下面一格和它四周的水都下沉一格，这样水不会流走。已经搭好的部分不显示，被其他方块挡住的位置显示为红色（需要挖开或移走）。JEI 祭坛页的结果格悬停时也会提示这个操作。
+
+### 阶段 5：Journey to Gensokyo
+
+JTG 是 DanmakuCore 的官方内容模组（Scala，约 6800 行）：妖精、鸦天狗、地狱鸦、幽灵、阴阳玉等会放弹幕的飞行生物，Boss 露米娅（简单难度），博丽灵梦 NPC 和对话系统，弹幕合成台（用 Score 设计弹幕），三种矿石与其物品，5 张符卡。用 Java 重写为子项目 `journeytogensokyo`，依赖 kekkai。未写完的部分（灵梦、对话）按现状移植，能看出原意的地方补全并注明。
+
+| 批次 | 内容 | 状态 |
+|---|---|---|
+| A | kekkai 补齐老 DC 的生物层：悬浮飞行（移动控制、导航、游荡、远程走位、靠近目标）、`DanmakuMob` 的伤害减免/和平难度/阶段掉落、`DanmakuBoss`（Boss 血条、阶段切换、无敌时间）、可召唤实体、友军弹幕不互伤、发光粒子与蓄力光球 | 完成 |
+| B | JTG 骨架：子项目、许可证与 NOTICE、注册表、物品、方块、矿石与世界生成、创造栏、语言、配方、战利品表 | 完成 |
+| C | 普通生物：妖精（四种颜色、花朵）、鸦天狗、地狱鸦、幽灵，模型、渲染、自然生成、阶段 | 进行中 |
+| D | Boss 露米娅、5 张符卡 | |
+| E | 弹幕合成台：容器、界面、配方 API、JEI | |
+| F | 博丽灵梦 NPC、对话系统 | |
+| G | 展示截图、交互验证、说明文字、文档 | |
+
+与 1.12 版的差异：
+- 原版写了但从未注册进游戏的生物没有移植：下界妖精、末地妖精（Scala 的 `???` 占位，一创建就抛异常）、阴阳玉（抽象类，没有子类）。
+- 矿粉、古符、笔记在原版就没有用途，只从箱子和怪物身上获得，照旧。矿石的世界生成改为数据（每区块 4 个大小 8 的矿脉，主世界矿在 y 0–31 的石头里，魔界矿在 y 0–127 的下界岩里，天界矿在 y 0–127 的末地石里）。矿石需要铁镐，末影龙破坏不了（`minecraft:dragon_immune`）。
+- 生物的生成权重和群数改为数据 `data/journeytogensokyo/forge/biome_modifier/spawns.json`（自定义的修改器 `journeytogensokyo:spawns`，一个生物命中任意一组群系只加一次）。生物群系字典换成标签：HILLS → `#minecraft:is_hill`，PLAINS → `#forge:is_plains`，FOREST → `#minecraft:is_forest`，MOUNTAIN → `#minecraft:is_mountain`，NETHER → `#minecraft:is_nether`。幽灵在 1.12 用的是地狱鸦的生成设置（数值相同）。脚下方块的材质判断换成方块标签。只保留 `neutralFairies` 一个配置项。
+- 妖精喜欢的花是 1.12 的 10 种小花。射击音效用原版雪球的声音代替 DC 的东方音效。
+- 普通杂兵的阶段在弹幕难度为和平时会因 `nextInt(0)` 崩溃，现在至少 1 颗。地狱鸦的放弹方式现在会存盘（1.12 每次读档重新随机）。
 
 ## 开发
 

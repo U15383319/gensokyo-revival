@@ -1,0 +1,54 @@
+{
+  "type": "journeytogensokyo:spawns",
+  "spawns": [
+    {
+      "biomes": [
+        "#minecraft:is_hill",
+        "#forge:is_plains",
+        "#minecraft:is_forest"
+      ],
+      "spawner": {
+        "type": "journeytogensokyo:fairy",
+        "weight": 15,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    },
+    {
+      "biomes": [
+        "#minecraft:is_mountain"
+      ],
+      "spawner": {
+        "type": "journeytogensokyo:tengu_crow",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    },
+    {
+      "biomes": [
+        "#minecraft:is_nether"
+      ],
+      "spawner": {
+        "type": "journeytogensokyo:hell_raven",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    },
+    {
+      "biomes": [
+        "#minecraft:is_hill",
+        "#forge:is_plains",
+        "#minecraft:is_forest",
+        "#minecraft:is_nether"
+      ],
+      "spawner": {
+        "type": "journeytogensokyo:phantom",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    }
+  ]
+}

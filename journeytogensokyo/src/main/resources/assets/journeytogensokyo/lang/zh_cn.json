@@ -30,5 +30,9 @@
   "spellcard.journeytogensokyo.moonlight_ray": "月符「月光射线」",
   "spellcard.journeytogensokyo.night_bird": "夜符「夜鸟」",
   "spellcard.journeytogensokyo.mesh_light_darkness": "境符「光与暗的网目」",
-  "spellcard.journeytogensokyo.curse_dreams_reality": "境符「梦与现实的诅咒」"
+  "spellcard.journeytogensokyo.curse_dreams_reality": "境符「梦与现实的诅咒」",
+  "item.journeytogensokyo.fairy_spawn_egg": "妖精刷怪蛋",
+  "item.journeytogensokyo.tengu_crow_spawn_egg": "鸦天狗刷怪蛋",
+  "item.journeytogensokyo.hell_raven_spawn_egg": "地狱鸦刷怪蛋",
+  "item.journeytogensokyo.phantom_spawn_egg": "幽灵刷怪蛋"
 }

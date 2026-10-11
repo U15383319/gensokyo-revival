@@ -12,11 +12,16 @@ package net.katsstuff.journeytogensokyo;
 
 import com.mojang.logging.LogUtils;
 import net.katsstuff.journeytogensokyo.block.JTGBlocks;
+import net.katsstuff.journeytogensokyo.entity.JTGEntities;
+import net.katsstuff.journeytogensokyo.handler.JTGConfig;
 import net.katsstuff.journeytogensokyo.item.JTGItems;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
+import net.katsstuff.journeytogensokyo.phase.JTGPhases;
+import net.katsstuff.journeytogensokyo.world.JTGSpawns;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
@@ -29,7 +34,11 @@ public final class JourneyToGensokyo {
         IEventBus modBus = context.getModEventBus();
         JTGBlocks.register(modBus);
         JTGItems.register(modBus);
+        JTGEntities.register(modBus);
+        JTGPhases.register(modBus);
+        JTGSpawns.register(modBus);
         JTGCreativeTab.register(modBus);
+        context.registerConfig(ModConfig.Type.COMMON, JTGConfig.SPEC);
     }
 
     public static ResourceLocation id(String path) {

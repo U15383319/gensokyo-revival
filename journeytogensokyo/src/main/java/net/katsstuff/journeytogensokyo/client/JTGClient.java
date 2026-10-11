@@ -1,0 +1,45 @@
+/*
+ * This class was created by <Katrix>. It's distributed as
+ * part of the Journey To Gensokyo Mod. Get the Source Code in github:
+ * https://github.com/Katrix-/JTG
+ *
+ * Journey To Gensokyo is Open Source and distributed under the
+ * a modifed Botania license: https://github.com/Katrix-/JTG/blob/devDanmakuCore/LICENSE.md
+ *
+ * Altered by TeamGensouSpark (2026): ported to Minecraft 1.20.1 and kekkai 2, rewritten in Java. See NOTICE.
+ */
+package net.katsstuff.journeytogensokyo.client;
+
+import net.katsstuff.journeytogensokyo.JourneyToGensokyo;
+import net.katsstuff.journeytogensokyo.client.model.JTGModelLayers;
+import net.katsstuff.journeytogensokyo.client.render.RenderBigBird;
+import net.katsstuff.journeytogensokyo.client.render.RenderFairy;
+import net.katsstuff.journeytogensokyo.client.render.RenderPhantom;
+import net.katsstuff.journeytogensokyo.entity.JTGEntities;
+import net.katsstuff.journeytogensokyo.lib.LibMod;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(modid = LibMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class JTGClient {
+
+    private JTGClient() {
+    }
+
+    @SubscribeEvent
+    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        JTGModelLayers.register(event);
+    }
+
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(JTGEntities.FAIRY.get(), RenderFairy::new);
+        event.registerEntityRenderer(JTGEntities.TENGU_CROW.get(), context -> new RenderBigBird<>(context,
+                JTGModelLayers.TENGU_CROW, "tengu", JourneyToGensokyo.id("textures/entity/mob/tengu_crow.png")));
+        event.registerEntityRenderer(JTGEntities.HELL_RAVEN.get(), context -> new RenderBigBird<>(context,
+                JTGModelLayers.HELL_RAVEN, "raven", JourneyToGensokyo.id("textures/entity/mob/hell_raven.png")));
+        event.registerEntityRenderer(JTGEntities.PHANTOM.get(), RenderPhantom::new);
+    }
+}
