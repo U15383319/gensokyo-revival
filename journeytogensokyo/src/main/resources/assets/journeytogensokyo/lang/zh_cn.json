@@ -47,5 +47,8 @@
   "dialogue.journeytogensokyo.reimu.answer.no": "就是想说不。",
   "dialogue.journeytogensokyo.reimu.reply.yes": "你人真好，谢谢",
   "dialogue.journeytogensokyo.reimu.reply.no": "哇，真没礼貌。",
-  "item.journeytogensokyo.reimu_npc_spawn_egg": "博丽灵梦刷怪蛋"
+  "item.journeytogensokyo.reimu_npc_spawn_egg": "博丽灵梦刷怪蛋",
+  "sub_entity.journeytogensokyo.delayed_homing": "延迟追踪",
+  "sub_entity.journeytogensokyo.delayed_rotate": "延迟转向",
+  "item.journeytogensokyo.bullet_core.tooltip": "弹幕生物掉落，用于弹幕合成台"
 }

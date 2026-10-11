@@ -14,6 +14,7 @@ import net.katsstuff.journeytogensokyo.block.JTGBlocks;
 import net.katsstuff.journeytogensokyo.entity.JTGEntities;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
 import net.minecraft.ChatFormatting;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -82,8 +83,18 @@ public final class JTGItems {
     private JTGItems() {
     }
 
+    /** With a line of tooltip, if the lang file has one. */
     private static RegistryObject<Item> item(String name) {
-        return ITEMS.register(name, () -> new Item(new Item.Properties()));
+        return ITEMS.register(name, () -> new Item(new Item.Properties()) {
+            @Override
+            public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip,
+                                        TooltipFlag flag) {
+                String key = getDescriptionId() + ".tooltip";
+                if (Language.getInstance().has(key)) {
+                    tooltip.add(Component.translatable(key).withStyle(ChatFormatting.GRAY));
+                }
+            }
+        });
     }
 
     public static void register(IEventBus modBus) {

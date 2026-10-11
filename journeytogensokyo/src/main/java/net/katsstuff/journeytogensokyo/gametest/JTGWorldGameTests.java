@@ -12,6 +12,7 @@ package net.katsstuff.journeytogensokyo.gametest;
 
 import net.katsstuff.journeytogensokyo.JourneyToGensokyo;
 import net.katsstuff.journeytogensokyo.block.JTGBlocks;
+import net.katsstuff.journeytogensokyo.entity.JTGEntities;
 import net.katsstuff.journeytogensokyo.item.JTGItems;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
 import net.minecraft.core.HolderSet;
@@ -24,6 +25,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.biome.Biome;
@@ -64,6 +66,32 @@ public final class JTGWorldGameTests {
         helper.assertTrue(hasOre(level, Biomes.END_HIGHLANDS, "ore_celestial"), "No Celestial ore in the end");
         helper.assertFalse(hasOre(level, Biomes.PLAINS, "ore_makai"), "Makai ore in plains");
         helper.assertFalse(hasOre(level, Biomes.NETHER_WASTES, "ore_gensokyo"), "Gensokyo ore in the nether");
+        helper.succeed();
+    }
+
+    private static long spawns(ServerLevel level, ResourceKey<Biome> key, EntityType<?> type) {
+        Biome biome = level.registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(key);
+        return biome.getMobSettings().getMobs(type.getCategory()).unwrap().stream().filter(data -> data.type == type)
+                .count();
+    }
+
+    @GameTest(template = FLOOR)
+    public static void mobsSpawnInTheirBiomes(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        helper.assertTrue(spawns(level, Biomes.PLAINS, JTGEntities.FAIRY.get()) == 1, "No fairies in plains");
+        helper.assertTrue(spawns(level, Biomes.FOREST, JTGEntities.RUMIA_EASY.get()) == 1, "No Rumia in forests");
+        helper.assertTrue(spawns(level, Biomes.PLAINS, JTGEntities.REIMU_NPC.get()) == 1, "No Reimu in plains");
+        helper.assertTrue(spawns(level, Biomes.JAGGED_PEAKS, JTGEntities.TENGU_CROW.get()) == 1,
+                "No crow tengu on mountains");
+        helper.assertTrue(spawns(level, Biomes.NETHER_WASTES, JTGEntities.HELL_RAVEN.get()) == 1,
+                "No hell ravens in the nether");
+        helper.assertTrue(spawns(level, Biomes.NETHER_WASTES, JTGEntities.PHANTOM.get()) == 1,
+                "No phantoms in the nether");
+        helper.assertTrue(spawns(level, Biomes.DESERT, JTGEntities.FAIRY.get()) == 0, "Fairies in deserts");
+        helper.assertTrue(spawns(level, Biomes.PLAINS, JTGEntities.HELL_RAVEN.get()) == 0, "Hell ravens in plains");
+        // A hill and a forest at once, still only one spawn of each
+        helper.assertTrue(spawns(level, Biomes.WINDSWEPT_FOREST, JTGEntities.FAIRY.get()) == 1,
+                "Fairies were added twice to windswept forests");
         helper.succeed();
     }
 

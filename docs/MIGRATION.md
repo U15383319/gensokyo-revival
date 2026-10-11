@@ -8,7 +8,7 @@
 最终目标是把 **Grimoire of Alice (GoA)** 和 **Grimoire of Patchouli (GoP)** 迁移到 1.20.1 Forge。
 两者依赖弹幕库，因此先用 Java 重写弹幕库 **kekkai 2.x**，它取代旧的 kekkai + DanmakuCore + Mirror 三件套。
 
-GoA 和 GoP 完成后，**Journey to Gensokyo (JTG)** 也纳入了迁移（阶段 5）。
+GoA 和 GoP 完成后，**Journey to Gensokyo (JTG)** 也纳入了迁移（阶段 5，已完成）。
 
 不在范围内：LunarCapitalFramework（1.12.2 开发模板，不是模组）。
 
@@ -230,7 +230,7 @@ GoA 许可证要求注明作者并标出修改，所以子项目带有原 `LICEN
 - 丰聪耳的圣剑按满 2.5 秒时，1.12 什么都不发生（使用结束不算松开）；现在按满等于在最远范围松开。
 - 空手潜行使用小神社，显示 30 秒的推荐搭法（`AltarLayout`）：内外两圈共 16 根三格高的御柱，最下面一格和它四周的水都下沉一格，这样水不会流走。已经搭好的部分不显示，被其他方块挡住的位置显示为红色（需要挖开或移走）。JEI 祭坛页的结果格悬停时也会提示这个操作。
 
-### 阶段 5：Journey to Gensokyo
+### 阶段 5：Journey to Gensokyo（已完成）
 
 JTG 是 DanmakuCore 的官方内容模组（Scala，约 6800 行）：妖精、鸦天狗、地狱鸦、幽灵、阴阳玉等会放弹幕的飞行生物，Boss 露米娅（简单难度），博丽灵梦 NPC 和对话系统，弹幕合成台（用 Score 设计弹幕），三种矿石与其物品，5 张符卡。用 Java 重写为子项目 `journeytogensokyo`，依赖 kekkai。未写完的部分（灵梦、对话）按现状移植，能看出原意的地方补全并注明。
 
@@ -242,7 +242,7 @@ JTG 是 DanmakuCore 的官方内容模组（Scala，约 6800 行）：妖精、�
 | D | Boss 露米娅、5 张符卡（露米娅的「月光射线」「夜鸟」「境界线」，紫的「光与暗的网目」「梦与现实的诅咒」）、延迟追踪与延迟转向子实体、慢速扇形阵型 | 完成 |
 | E | 弹幕合成台：容器、界面、配方（数据包配方类型 `journeytogensokyo:danmaku`）、JEI | 完成 |
 | F | 博丽灵梦 NPC、对话系统 | 完成 |
-| G | 展示截图、交互验证、说明文字、文档 | |
+| G | 展示截图、交互验证、说明文字（语言文件补齐、子弹核心提示）、生成群系测试、文档 | 完成 |
 
 与 1.12 版的差异：
 - 原版写了但从未注册进游戏的生物没有移植：下界妖精、末地妖精（Scala 的 `???` 占位，一创建就抛异常）、阴阳玉（抽象类，没有子类）。
@@ -268,4 +268,5 @@ JAVA_HOME=D:/Software/jdk/jdk17 ./gradlew :kekkai:build -Porg.gradle.java.instal
 - 运行 GameTest：`./gradlew :kekkai:runGameTestServer`（注意：测试结构的地板在相对坐标 y=1，站在地上的实体放在 y=2）
 - GoP：`./gradlew :grimoireofpatchouli:runClient`（同时加载 kekkai 和 JEI）、`:grimoireofpatchouli:runGameTestServer`、`:grimoireofpatchouli:runShowcase`（依次宣言每张 GoP 符卡并截图）。加 `-PwithGoA` 会同时加载 GoA，用来测试联动（「明珠暗投」、黑樱剑改用楼观剑+白楼剑的配方）；不加则测试没有 GoA 的情况，两种都应该通过。
 - GoA：`./gradlew :grimoireofalice:runGameTestServer`（祭坛配方、小神社合成、蘑菇、面具、实体、蓬莱人复活、万宝槌、飞行、弹幕物品、太阳反弹、物品栏、生物群系修改器、地下特性、进度等）、`:grimoireofalice:runShowcase`（摆出所有方块、所有物品的展示框墙、穿着每件护甲的盔甲架、每种实体和物品弹幕的客户端副本、变小的玩家、时停反色，再打开魔理沙帽子和符卡袋的界面以及 JEI 的祭坛配方页，截图到 `grimoireofalice/run-showcase/screenshots/`）、`:grimoireofalice:runInteractionTest`（在真实客户端里按游戏按键操作道具——按住/松开右键、潜行、跳跃、挥手——并在日志里记录结果，`-Ponly=mallet,lamp` 只跑指定场景）、`:grimoireofalice:runWorldgenShowcase`（用固定种子建一个正常地形的世界，在日志里统计出生点周围生成的矿石、蘑菇和京丸牡丹，并在洞穴里的蘑菇前截图）
+- JTG：`./gradlew :journeytogensokyo:runClient`、`:journeytogensokyo:runGameTestServer`（矿石生成与挖掘、烧炼、箱子战利品、生成群系、生物放弹、友军、连锁爆炸、呼叫同伴、伤害减免、悬浮、5 张符卡、露米娅的阶段、延迟追踪与转向、合成台、灵梦与对话）、`:journeytogensokyo:runShowcase`（方块、物品、生物、战斗、露米娅、每张符卡、合成台界面、JEI 页面、灵梦的对话，截图到 `journeytogensokyo/run-showcase/screenshots/`，`-Ponly=mobs,reimu` 只拍指定视角）
 - 渲染截图：`./gradlew :kekkai:runShowcase`，自动建一个超平坦世界，在面前摆一排弹幕，从 4 个角度截图，再拍符卡、东方道具、HUD 和物品图标到 `kekkai/run-showcase/screenshots/` 后退出。代码在 `kekkai/src/devtools`，不会打进发布的 jar。

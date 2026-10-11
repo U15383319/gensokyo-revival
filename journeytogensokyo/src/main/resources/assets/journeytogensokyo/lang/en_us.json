@@ -47,5 +47,8 @@
   "dialogue.journeytogensokyo.reimu.answer.no": "For the fun of it, no.",
   "dialogue.journeytogensokyo.reimu.reply.yes": "That's very kind of you. Thanks",
   "dialogue.journeytogensokyo.reimu.reply.no": "Wow, rude.",
-  "item.journeytogensokyo.reimu_npc_spawn_egg": "Reimu NPC Spawn Egg"
+  "item.journeytogensokyo.reimu_npc_spawn_egg": "Reimu NPC Spawn Egg",
+  "sub_entity.journeytogensokyo.delayed_homing": "Delayed homing",
+  "sub_entity.journeytogensokyo.delayed_rotate": "Delayed turn",
+  "item.journeytogensokyo.bullet_core.tooltip": "Dropped by danmaku mobs. Used in the danmaku crafting table"
 }
