@@ -1,0 +1,9 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "item": "minecraft:ice"
+  },
+  "score_cost": 200,
+  "form": "kekkai:crystal1",
+  "main_color": "vanilla_cyan"
+}

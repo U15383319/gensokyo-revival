@@ -1,0 +1,14 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:sandstone"
+  },
+  "score_cost": 200,
+  "damage": 0.125,
+  "delay": 2,
+  "gravity": [
+    0,
+    -0.03,
+    0
+  ]
+}

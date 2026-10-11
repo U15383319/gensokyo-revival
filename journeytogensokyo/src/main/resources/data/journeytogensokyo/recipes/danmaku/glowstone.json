@@ -1,0 +1,9 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "item": "minecraft:glowstone"
+  },
+  "score_cost": 800,
+  "damage": 0.5,
+  "end": 5
+}

@@ -1,0 +1,9 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:dusts/redstone"
+  },
+  "score_cost": 300,
+  "main_color": "saturated_red",
+  "end": 10
+}

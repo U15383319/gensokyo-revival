@@ -1,0 +1,9 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:gems/diamond"
+  },
+  "score_cost": 3000,
+  "main_color": "saturated_cyan",
+  "damage": 1.2
+}

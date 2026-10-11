@@ -1,0 +1,15 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:ores/quartz"
+  },
+  "score_cost": 1000,
+  "damage": 0.5,
+  "delay": 10,
+  "end": 5,
+  "gravity": [
+    0,
+    -0.03,
+    0
+  ]
+}

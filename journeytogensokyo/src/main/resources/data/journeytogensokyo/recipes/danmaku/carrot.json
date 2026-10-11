@@ -1,0 +1,14 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:crops/carrot"
+  },
+  "score_cost": 300,
+  "damage": -0.5,
+  "end": 10,
+  "gravity": [
+    0,
+    -0.01,
+    0
+  ]
+}

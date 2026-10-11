@@ -1,0 +1,15 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "item": "minecraft:obsidian"
+  },
+  "score_cost": 5000,
+  "main_color": "vanilla_black",
+  "damage": 2,
+  "speed": -3,
+  "gravity": [
+    0,
+    -0.075,
+    0
+  ]
+}

@@ -35,5 +35,10 @@
   "item.journeytogensokyo.tengu_crow_spawn_egg": "Crow Tengu Spawn Egg",
   "item.journeytogensokyo.hell_raven_spawn_egg": "Hell raven Spawn Egg",
   "item.journeytogensokyo.phantom_spawn_egg": "Phantom Spawn Egg",
-  "item.journeytogensokyo.rumia_easy_spawn_egg": "Rumia Spawn Egg"
+  "item.journeytogensokyo.rumia_easy_spawn_egg": "Rumia Spawn Egg",
+  "journeytogensokyo.crafting.danmaku.amount": "Amount",
+  "journeytogensokyo.crafting.danmaku.pattern": "Pattern",
+  "journeytogensokyo.jei.danmaku.title": "Danmaku Crafting",
+  "journeytogensokyo.jei.danmaku_crafting_table": "Changes danmaku items. Put a danmaku left of the plus and a material right of it: the material changes the shot, see the Danmaku Crafting recipes. Bullet cores under Copy add danmaku to the stack, those under Amount add danmaku to each shot (up to 32). Bullet cores in the grid pick the pattern: the middle one for a line, the middle and the top for a random ring, the top row for a wide shot, all but the middle for a circle, the four sides for a ring (3 or more danmaku a shot), and all nine for a sphere (4 or more). Taking the result costs score, and uses up the material and every bullet core. Get score by clearing danmaku with spellcards, and from the bosses and players you defeat.",
+  "block.journeytogensokyo.danmaku_crafting_table.tooltip": "Spends score to change danmaku: their shot, number and pattern"
 }

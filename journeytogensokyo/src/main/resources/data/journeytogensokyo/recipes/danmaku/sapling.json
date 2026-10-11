@@ -1,0 +1,15 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "minecraft:saplings"
+  },
+  "score_cost": 200,
+  "main_color": "saturated_green",
+  "delay": 2,
+  "speed": -0.2,
+  "gravity": [
+    0,
+    0.01,
+    0
+  ]
+}

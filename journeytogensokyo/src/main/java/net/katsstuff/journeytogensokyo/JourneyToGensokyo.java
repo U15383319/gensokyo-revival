@@ -12,6 +12,8 @@ package net.katsstuff.journeytogensokyo;
 
 import com.mojang.logging.LogUtils;
 import net.katsstuff.journeytogensokyo.block.JTGBlocks;
+import net.katsstuff.journeytogensokyo.crafting.JTGMenus;
+import net.katsstuff.journeytogensokyo.crafting.JTGRecipes;
 import net.katsstuff.journeytogensokyo.entity.JTGEntities;
 import net.katsstuff.journeytogensokyo.handler.JTGConfig;
 import net.katsstuff.journeytogensokyo.item.JTGItems;
@@ -37,6 +39,8 @@ public final class JourneyToGensokyo {
         JTGBlocks.register(modBus);
         JTGItems.register(modBus);
         JTGEntities.register(modBus);
+        JTGRecipes.register(modBus);
+        JTGMenus.register(modBus);
         JTGPhases.register(modBus);
         JTGSubEntities.register(modBus);
         JTGSpellcards.register(modBus);

@@ -1,0 +1,12 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "item": "minecraft:lava_bucket"
+  },
+  "score_cost": 300,
+  "form": "kekkai:fire",
+  "main_color": "saturated_red",
+  "damage": 0.5,
+  "sub_entity": "kekkai:fire",
+  "speed": -0.2
+}

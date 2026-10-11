@@ -1,0 +1,12 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "item": "minecraft:ender_pearl"
+  },
+  "score_cost": 5000,
+  "main_color": "vanilla_purple",
+  "damage": -10,
+  "delay": 20,
+  "sub_entity": "kekkai:teleport",
+  "speed": -1
+}

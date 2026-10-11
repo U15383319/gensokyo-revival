@@ -1,0 +1,13 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:ores/diamond"
+  },
+  "score_cost": 3000,
+  "damage": 1,
+  "gravity": [
+    0,
+    -0.03,
+    0
+  ]
+}

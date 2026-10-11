@@ -1,0 +1,10 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "item": "minecraft:snow_block"
+  },
+  "score_cost": 100,
+  "form": "kekkai:sphere",
+  "main_color": "white",
+  "damage": -0.2
+}

@@ -1,0 +1,9 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:gems/emerald"
+  },
+  "score_cost": 2000,
+  "main_color": "saturated_green",
+  "damage": 1
+}

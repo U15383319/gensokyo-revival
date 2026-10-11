@@ -1,0 +1,8 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:dyes/cyan"
+  },
+  "score_cost": 200,
+  "main_color": "vanilla_cyan"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:dyes/blue"
+  },
+  "score_cost": 200,
+  "main_color": "vanilla_blue"
+}

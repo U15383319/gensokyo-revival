@@ -3,10 +3,13 @@
  */
 package net.katsstuff.journeytogensokyo.devtools;
 
+import io.github.teamgensouspark.kekkai.danmaku.KekkaiDanmakuVariants;
+import io.github.teamgensouspark.kekkai.item.ItemDanmaku;
 import io.github.teamgensouspark.kekkai.spellcard.Spellcard;
 import io.github.teamgensouspark.kekkai.touhou.TouhouHelper;
 import net.katsstuff.journeytogensokyo.JourneyToGensokyo;
 import net.katsstuff.journeytogensokyo.block.JTGBlocks;
+import net.katsstuff.journeytogensokyo.crafting.DanmakuCraftingMenu;
 import net.katsstuff.journeytogensokyo.entity.JTGEntities;
 import net.katsstuff.journeytogensokyo.entity.living.EntityFairy;
 import net.katsstuff.journeytogensokyo.entity.living.EntityPhantom;
@@ -20,12 +23,16 @@ import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
@@ -308,6 +315,41 @@ public final class JTGShowcase {
             at(spellcard.get().endTime() / 3, () -> {
             });
             screenshot("spellcard_" + name + "_late");
+        }
+
+        // The crafting table: a danmaku with a gold ingot, cores to copy and add to it, and a line in the grid
+        if (shows("table")) {
+            standAt(520, 30F);
+            at(1, () -> server(player -> {
+                ServerLevel level = player.serverLevel();
+                BlockPos pos = new BlockPos(520, ground, -2);
+                level.setBlockAndUpdate(pos, JTGBlocks.DANMAKU_CRAFTING_TABLE.get().defaultBlockState());
+                TouhouHelper.getDanmakuCoreData(player).ifPresent(data -> data.setScore(1500));
+                TouhouHelper.syncPlayerData(player);
+                player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new DanmakuCraftingMenu(id, inventory,
+                        ContainerLevelAccess.create(level, pos)), Component.translatable(
+                        JTGBlocks.DANMAKU_CRAFTING_TABLE.get().getDescriptionId())));
+                AbstractContainerMenu menu = player.containerMenu;
+                menu.getSlot(DanmakuCraftingMenu.DANMAKU).set(
+                        ItemDanmaku.createStack(KekkaiDanmakuVariants.DEFAULT.get()));
+                menu.getSlot(DanmakuCraftingMenu.COPY).set(new ItemStack(JTGItems.BULLET_CORE.get(), 3));
+                menu.getSlot(DanmakuCraftingMenu.AMOUNT).set(new ItemStack(JTGItems.BULLET_CORE.get(), 2));
+                menu.getSlot(DanmakuCraftingMenu.MATERIAL).set(new ItemStack(Items.GOLD_INGOT));
+                menu.getSlot(DanmakuCraftingMenu.GRID + 4).set(new ItemStack(JTGItems.BULLET_CORE.get()));
+                menu.broadcastChanges();
+            }));
+            at(20, () -> {
+            });
+            screenshot("table");
+            at(1, () -> server(player -> player.closeContainer()));
+        }
+
+        if (shows("jei")) {
+            at(10, ShowcaseJeiPlugin::showDanmakuRecipes);
+            at(20, () -> {
+            });
+            screenshot("jei_danmaku");
+            at(1, () -> Minecraft.getInstance().setScreen(null));
         }
 
         at(20, () -> {

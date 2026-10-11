@@ -1,0 +1,8 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:dyes/green"
+  },
+  "score_cost": 200,
+  "main_color": "vanilla_green"
+}

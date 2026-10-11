@@ -13,13 +13,21 @@ package net.katsstuff.journeytogensokyo.item;
 import net.katsstuff.journeytogensokyo.block.JTGBlocks;
 import net.katsstuff.journeytogensokyo.entity.JTGEntities;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 /**
  * Materials. In 1.12.2 only the crystals could be made (by smelting the ores) and only the bullet core was used, for
@@ -43,7 +51,13 @@ public final class JTGItems {
     public static final RegistryObject<Item> PATCHED_GENSOKYO_NOTES = item("gensokyo_notes_patched");
 
     public static final RegistryObject<Item> DANMAKU_CRAFTING_TABLE = ITEMS.register("danmaku_crafting_table",
-            () -> new BlockItem(JTGBlocks.DANMAKU_CRAFTING_TABLE.get(), new Item.Properties()));
+            () -> new BlockItem(JTGBlocks.DANMAKU_CRAFTING_TABLE.get(), new Item.Properties()) {
+                @Override
+                public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip,
+                                            TooltipFlag flag) {
+                    tooltip.add(Component.translatable(getDescriptionId() + ".tooltip").withStyle(ChatFormatting.GRAY));
+                }
+            });
     public static final RegistryObject<Item> GENSOKYO_ORE = ITEMS.register("ore_gensokyo",
             () -> new BlockItem(JTGBlocks.GENSOKYO_ORE.get(), new Item.Properties()));
     public static final RegistryObject<Item> MAKAI_ORE = ITEMS.register("ore_makai",

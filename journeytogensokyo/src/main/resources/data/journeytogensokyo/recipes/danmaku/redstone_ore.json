@@ -1,0 +1,13 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:ores/redstone"
+  },
+  "score_cost": 250,
+  "end": 5,
+  "gravity": [
+    0,
+    -0.03,
+    0
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:gems/quartz"
+  },
+  "score_cost": 1000,
+  "main_color": "vanilla_white",
+  "damage": 0.6,
+  "delay": 10,
+  "end": 10
+}

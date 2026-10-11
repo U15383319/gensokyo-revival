@@ -1,0 +1,8 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:dyes/lime"
+  },
+  "score_cost": 200,
+  "main_color": "vanilla_lime"
+}

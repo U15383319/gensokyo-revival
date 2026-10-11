@@ -1,0 +1,13 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:ingots/brick"
+  },
+  "score_cost": 300,
+  "damage": 0.25,
+  "gravity": [
+    0,
+    -0.075,
+    0
+  ]
+}

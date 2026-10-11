@@ -1,0 +1,15 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:ores/coal"
+  },
+  "score_cost": 250,
+  "main_color": "vanilla_black",
+  "damage": 0.125,
+  "sub_entity": "kekkai:fire",
+  "gravity": [
+    0,
+    -0.03,
+    0
+  ]
+}

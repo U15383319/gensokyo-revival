@@ -15,6 +15,9 @@ Alterations by TeamGensouSpark (2026):
     tables load, ore generation is data (features and biome modifiers), and
     the lang files were converted to JSON with the new translation keys. The
     Chinese lang file was named zh_ch and is now zh_cn.
+  - The danmaku crafting recipes moved from code to data pack recipes of the
+    type journeytogensokyo:danmaku, and the recipe API was removed. JEI shows
+    them, with a page on how to use the danmaku crafting table.
 
 This project is open source, as the license's Copyleft clause requires, and is
 distributed free of charge.

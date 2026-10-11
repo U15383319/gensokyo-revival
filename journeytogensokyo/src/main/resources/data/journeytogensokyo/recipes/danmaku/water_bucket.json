@@ -1,0 +1,11 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "item": "minecraft:water_bucket"
+  },
+  "score_cost": 400,
+  "main_color": "saturated_blue",
+  "damage": -0.2,
+  "sub_entity": "kekkai:default",
+  "speed": 0.2
+}

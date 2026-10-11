@@ -1,0 +1,9 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "item": "minecraft:flint_and_steel"
+  },
+  "score_cost": 300,
+  "form": "kekkai:fire",
+  "sub_entity": "kekkai:fire"
+}

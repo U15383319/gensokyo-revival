@@ -1,0 +1,10 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "item": "minecraft:packed_ice"
+  },
+  "score_cost": 200,
+  "form": "kekkai:crystal2",
+  "main_color": "vanilla_cyan",
+  "damage": 0.125
+}

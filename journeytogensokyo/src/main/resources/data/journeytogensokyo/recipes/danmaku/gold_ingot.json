@@ -1,0 +1,9 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:ingots/gold"
+  },
+  "score_cost": 1000,
+  "main_color": "saturated_orange",
+  "damage": 0.6
+}

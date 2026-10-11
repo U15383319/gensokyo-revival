@@ -11,23 +11,32 @@
 package net.katsstuff.journeytogensokyo.client;
 
 import net.katsstuff.journeytogensokyo.JourneyToGensokyo;
+import net.katsstuff.journeytogensokyo.client.gui.DanmakuCraftingScreen;
 import net.katsstuff.journeytogensokyo.client.model.JTGModelLayers;
 import net.katsstuff.journeytogensokyo.client.model.TouhouGirlModel;
 import net.katsstuff.journeytogensokyo.client.render.RenderBigBird;
 import net.katsstuff.journeytogensokyo.client.render.RenderFairy;
 import net.katsstuff.journeytogensokyo.client.render.RenderPhantom;
 import net.katsstuff.journeytogensokyo.client.render.RenderTouhouGirl;
+import net.katsstuff.journeytogensokyo.crafting.JTGMenus;
 import net.katsstuff.journeytogensokyo.entity.JTGEntities;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 @Mod.EventBusSubscriber(modid = LibMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class JTGClient {
 
     private JTGClient() {
+    }
+
+    @SubscribeEvent
+    public static void clientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> MenuScreens.register(JTGMenus.DANMAKU_CRAFTING.get(), DanmakuCraftingScreen::new));
     }
 
     @SubscribeEvent

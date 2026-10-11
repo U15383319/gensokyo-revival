@@ -1,0 +1,9 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:glass_panes/colorless"
+  },
+  "score_cost": 200,
+  "damage": 0.125,
+  "end": -5
+}

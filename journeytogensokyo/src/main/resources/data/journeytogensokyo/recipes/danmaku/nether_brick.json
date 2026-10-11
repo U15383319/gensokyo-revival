@@ -1,0 +1,14 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:ingots/nether_brick"
+  },
+  "score_cost": 300,
+  "damage": 0.2,
+  "sub_entity": "kekkai:fire",
+  "gravity": [
+    0,
+    -0.075,
+    0
+  ]
+}

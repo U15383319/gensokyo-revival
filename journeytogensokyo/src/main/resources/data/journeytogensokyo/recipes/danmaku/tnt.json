@@ -1,0 +1,9 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "item": "minecraft:tnt"
+  },
+  "score_cost": 5000,
+  "damage": 1,
+  "sub_entity": "kekkai:explosion"
+}

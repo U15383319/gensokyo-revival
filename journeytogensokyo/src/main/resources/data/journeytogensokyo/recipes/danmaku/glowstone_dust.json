@@ -1,0 +1,10 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:dusts/glowstone"
+  },
+  "score_cost": 200,
+  "main_color": "saturated_yellow",
+  "damage": 0.125,
+  "end": 1
+}

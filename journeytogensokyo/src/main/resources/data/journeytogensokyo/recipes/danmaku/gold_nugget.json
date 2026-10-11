@@ -1,0 +1,8 @@
+{
+  "type": "journeytogensokyo:danmaku",
+  "ingredient": {
+    "tag": "forge:nuggets/gold"
+  },
+  "score_cost": 100,
+  "damage": 0.05
+}
