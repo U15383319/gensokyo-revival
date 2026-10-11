@@ -148,4 +148,18 @@ public abstract class TouhouGirlModel<T extends LivingEntity> extends EntityMode
                                float blue, float alpha) {
         root.render(pose, buffer, light, overlay, red, green, blue, alpha);
     }
+
+    /** Rumia and Reimu: a torso holding the head and arms, and a skirt holding the legs. */
+    public static class Simple<T extends LivingEntity> extends TouhouGirlModel<T> {
+
+        public Simple(ModelPart root, float armSpread) {
+            this(root, root.getChild("torso"), armSpread);
+        }
+
+        private Simple(ModelPart root, ModelPart torso, float armSpread) {
+            super(root, torso, torso.getChild("head"), torso.getChild("arm_right"), torso.getChild("arm_left"),
+                    torso.getChild("skirt_base").getChild("leg_right"), torso.getChild("skirt_base").getChild("leg_left"),
+                    armSpread);
+        }
+    }
 }

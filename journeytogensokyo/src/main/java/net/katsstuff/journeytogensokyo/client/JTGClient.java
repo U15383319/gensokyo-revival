@@ -12,9 +12,11 @@ package net.katsstuff.journeytogensokyo.client;
 
 import net.katsstuff.journeytogensokyo.JourneyToGensokyo;
 import net.katsstuff.journeytogensokyo.client.model.JTGModelLayers;
+import net.katsstuff.journeytogensokyo.client.model.TouhouGirlModel;
 import net.katsstuff.journeytogensokyo.client.render.RenderBigBird;
 import net.katsstuff.journeytogensokyo.client.render.RenderFairy;
 import net.katsstuff.journeytogensokyo.client.render.RenderPhantom;
+import net.katsstuff.journeytogensokyo.client.render.RenderTouhouGirl;
 import net.katsstuff.journeytogensokyo.entity.JTGEntities;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
 import net.minecraftforge.api.distmarker.Dist;
@@ -41,5 +43,8 @@ public final class JTGClient {
         event.registerEntityRenderer(JTGEntities.HELL_RAVEN.get(), context -> new RenderBigBird<>(context,
                 JTGModelLayers.HELL_RAVEN, "raven", JourneyToGensokyo.id("textures/entity/mob/hell_raven.png")));
         event.registerEntityRenderer(JTGEntities.PHANTOM.get(), RenderPhantom::new);
+        event.registerEntityRenderer(JTGEntities.RUMIA_EASY.get(), context -> new RenderTouhouGirl<>(context,
+                new TouhouGirlModel.Simple<>(context.bakeLayer(JTGModelLayers.RUMIA), 1.527163F),
+                JourneyToGensokyo.id("textures/entity/rumia.png")));
     }
 }

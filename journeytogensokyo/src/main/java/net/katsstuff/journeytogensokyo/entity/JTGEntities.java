@@ -10,10 +10,12 @@
  */
 package net.katsstuff.journeytogensokyo.entity;
 
+import io.github.teamgensouspark.kekkai.KekkaiConfig;
 import net.katsstuff.journeytogensokyo.entity.living.EntityFairy;
 import net.katsstuff.journeytogensokyo.entity.living.EntityHellRaven;
 import net.katsstuff.journeytogensokyo.entity.living.EntityPhantom;
 import net.katsstuff.journeytogensokyo.entity.living.EntityTenguCrow;
+import net.katsstuff.journeytogensokyo.entity.living.boss.EntityRumiaEasy;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
@@ -59,6 +61,10 @@ public final class JTGEntities {
             () -> EntityType.Builder.of(EntityPhantom::new, MobCategory.MONSTER).sized(0.5F, 0.5F)
                     .clientTrackingRange(4).build(LibMod.MOD_ID + ":phantom"));
 
+    public static final RegistryObject<EntityType<EntityRumiaEasy>> RUMIA_EASY = ENTITIES.register("rumia_easy",
+            () -> EntityType.Builder.of(EntityRumiaEasy::new, MobCategory.MONSTER).sized(0.5F, 1.2F)
+                    .clientTrackingRange(8).build(LibMod.MOD_ID + ":rumia_easy"));
+
     private JTGEntities() {
     }
 
@@ -73,6 +79,7 @@ public final class JTGEntities {
         event.put(TENGU_CROW.get(), EntityTenguCrow.createAttributes().build());
         event.put(HELL_RAVEN.get(), EntityHellRaven.createAttributes().build());
         event.put(PHANTOM.get(), EntityPhantom.createAttributes().build());
+        event.put(RUMIA_EASY.get(), EntityRumiaEasy.createAttributes().build());
     }
 
     private static void registerSpawnPlacements(SpawnPlacementRegisterEvent event) {
@@ -91,6 +98,12 @@ public final class JTGEntities {
                 SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(PHANTOM.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, reason, pos, random) -> onBlock(level, pos, state -> isDirt(state) || isRock(state))
+                        && Monster.checkMonsterSpawnRules(type, level, reason, pos, random),
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        // Rumia doesn't come at the peaceful danmaku level, where she couldn't fight
+        event.register(RUMIA_EASY.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, reason, pos, random) -> onBlock(level, pos, JTGEntities::isSoil)
+                        && KekkaiConfig.COMMON.danmakuLevel.get() != KekkaiConfig.DanmakuLevel.PEACEFUL
                         && Monster.checkMonsterSpawnRules(type, level, reason, pos, random),
                 SpawnPlacementRegisterEvent.Operation.REPLACE);
     }

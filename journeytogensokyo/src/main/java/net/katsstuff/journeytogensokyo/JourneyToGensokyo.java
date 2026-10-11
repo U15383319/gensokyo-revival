@@ -17,6 +17,8 @@ import net.katsstuff.journeytogensokyo.handler.JTGConfig;
 import net.katsstuff.journeytogensokyo.item.JTGItems;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
 import net.katsstuff.journeytogensokyo.phase.JTGPhases;
+import net.katsstuff.journeytogensokyo.spellcard.JTGSpellcards;
+import net.katsstuff.journeytogensokyo.subentity.JTGSubEntities;
 import net.katsstuff.journeytogensokyo.world.JTGSpawns;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -36,6 +38,8 @@ public final class JourneyToGensokyo {
         JTGItems.register(modBus);
         JTGEntities.register(modBus);
         JTGPhases.register(modBus);
+        JTGSubEntities.register(modBus);
+        JTGSpellcards.register(modBus);
         JTGSpawns.register(modBus);
         JTGCreativeTab.register(modBus);
         context.registerConfig(ModConfig.Type.COMMON, JTGConfig.SPEC);

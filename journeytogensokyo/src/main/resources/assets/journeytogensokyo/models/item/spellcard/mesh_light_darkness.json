@@ -1,0 +1,6 @@
+{
+  "parent": "kekkai:item/spellcard/base",
+  "textures": {
+    "front": "journeytogensokyo:item/spellcard/mesh_light_darkness"
+  }
+}

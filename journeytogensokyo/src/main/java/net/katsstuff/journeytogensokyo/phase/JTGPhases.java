@@ -29,6 +29,12 @@ public final class JTGPhases {
     public static final RegistryObject<PhaseTengu.Type> TENGU = PHASES.register("tengu", PhaseTengu.Type::new);
     public static final RegistryObject<PhaseHellRaven.Type> HELL_RAVEN =
             PHASES.register("hell_raven", PhaseHellRaven.Type::new);
+    public static final RegistryObject<PhaseRumiaEasy.Warmup1Type> RUMIA_EASY_WARMUP_1 =
+            PHASES.register("rumiaeasy_warmup1", PhaseRumiaEasy.Warmup1Type::new);
+    public static final RegistryObject<PhaseRumiaEasy.Warmup2Type> RUMIA_EASY_WARMUP_2 =
+            PHASES.register("rumiaeasy_warmup2", PhaseRumiaEasy.Warmup2Type::new);
+    public static final RegistryObject<PhaseRumiaEasy.Warmup3Type> RUMIA_EASY_WARMUP_3 =
+            PHASES.register("rumiaeasy_warmup3", PhaseRumiaEasy.Warmup3Type::new);
 
     private JTGPhases() {
     }

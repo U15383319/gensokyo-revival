@@ -3,13 +3,17 @@
  */
 package net.katsstuff.journeytogensokyo.devtools;
 
+import io.github.teamgensouspark.kekkai.spellcard.Spellcard;
+import io.github.teamgensouspark.kekkai.touhou.TouhouHelper;
 import net.katsstuff.journeytogensokyo.JourneyToGensokyo;
 import net.katsstuff.journeytogensokyo.block.JTGBlocks;
 import net.katsstuff.journeytogensokyo.entity.JTGEntities;
 import net.katsstuff.journeytogensokyo.entity.living.EntityFairy;
 import net.katsstuff.journeytogensokyo.entity.living.EntityPhantom;
+import net.katsstuff.journeytogensokyo.entity.living.boss.EntityRumiaEasy;
 import net.katsstuff.journeytogensokyo.item.JTGItems;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
+import net.katsstuff.journeytogensokyo.spellcard.JTGSpellcards;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
@@ -266,6 +270,44 @@ public final class JTGShowcase {
                 })));
                 screenshot("fight_" + i);
             }
+        }
+
+        if (shows("rumia")) {
+            standAt(160, 5F);
+            at(1, () -> server(player -> {
+                ServerLevel level = player.serverLevel();
+                level.setDayTime(18000);
+                spawn(level, JTGEntities.RUMIA_EASY.get(), 160.5, ground + 1, -3.5, false);
+            }));
+            at(40, () -> {
+            });
+            screenshot("rumia");
+        }
+
+        // Each spellcard, declared at the player by Rumia, halfway through
+        List<RegistryObject<Spellcard>> spellcards = List.of(JTGSpellcards.MOONLIGHT_RAY, JTGSpellcards.NIGHT_BIRD,
+                JTGSpellcards.DEMARCATION, JTGSpellcards.MESH_LIGHT_DARKNESS, JTGSpellcards.CURSE_DREAMS_REALITY);
+        for (int i = 0; i < spellcards.size(); i++) {
+            RegistryObject<Spellcard> spellcard = spellcards.get(i);
+            String name = spellcard.getId().getPath();
+            if (!shows("spellcards") && !shows(name)) {
+                continue;
+            }
+            int x = 200 + 60 * i;
+            standAt(x, 0F);
+            at(1, () -> server(player -> {
+                ServerLevel level = player.serverLevel();
+                level.setDayTime(18000);
+                EntityRumiaEasy rumia = spawn(level, JTGEntities.RUMIA_EASY.get(), x + 0.5, ground + 2, -12.5,
+                        false);
+                TouhouHelper.declareSpellcard(rumia, player, spellcard.get(), false, true);
+            }));
+            at(spellcard.get().endTime() / 3, () -> {
+            });
+            screenshot("spellcard_" + name);
+            at(spellcard.get().endTime() / 3, () -> {
+            });
+            screenshot("spellcard_" + name + "_late");
         }
 
         at(20, () -> {

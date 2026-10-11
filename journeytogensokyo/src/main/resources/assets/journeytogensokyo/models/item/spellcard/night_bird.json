@@ -1,0 +1,6 @@
+{
+  "parent": "kekkai:item/spellcard/base",
+  "textures": {
+    "front": "journeytogensokyo:item/spellcard/night_bird"
+  }
+}

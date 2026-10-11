@@ -60,6 +60,8 @@ public final class JTGItems {
             () -> new ForgeSpawnEggItem(JTGEntities.HELL_RAVEN, 0x0F1116, 0x1E5096, new Item.Properties()));
     public static final RegistryObject<Item> PHANTOM_SPAWN_EGG = ITEMS.register("phantom_spawn_egg",
             () -> new ForgeSpawnEggItem(JTGEntities.PHANTOM, 0x384FFF, 0xFFFFFF, new Item.Properties()));
+    public static final RegistryObject<Item> RUMIA_EASY_SPAWN_EGG = ITEMS.register("rumia_easy_spawn_egg",
+            () -> new ForgeSpawnEggItem(JTGEntities.RUMIA_EASY, 0xFFFFFF, 0x000000, new Item.Properties()));
 
     private JTGItems() {
     }
