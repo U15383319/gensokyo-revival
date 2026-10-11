@@ -16,7 +16,7 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * The list of phases of a mob, and which one is running. Tick it from the mob's tick, see {@link DanmakuMob} for a
+ * The list of phases of a mob, and which one is running. Tick it from the mob's tick, see {@link io.github.teamgensouspark.kekkai.entity.living.DanmakuMob} for a
  * mob that does everything needed.
  */
 public class PhaseManager implements INBTSerializable<CompoundTag> {

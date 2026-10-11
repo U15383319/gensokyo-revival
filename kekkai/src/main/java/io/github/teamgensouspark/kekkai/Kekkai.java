@@ -10,6 +10,7 @@ import io.github.teamgensouspark.kekkai.danmaku.subentity.KekkaiSubEntities;
 import io.github.teamgensouspark.kekkai.entity.KekkaiEntities;
 import io.github.teamgensouspark.kekkai.item.KekkaiItems;
 import io.github.teamgensouspark.kekkai.network.KekkaiNetwork;
+import io.github.teamgensouspark.kekkai.particle.KekkaiParticles;
 import io.github.teamgensouspark.kekkai.phase.KekkaiPhases;
 import io.github.teamgensouspark.kekkai.registry.KekkaiRegistries;
 import io.github.teamgensouspark.kekkai.spellcard.KekkaiSpellcards;
@@ -37,6 +38,7 @@ public final class Kekkai {
         KekkaiRegistries.register(modBus);
         KekkaiItems.register(modBus);
         KekkaiEntities.register(modBus);
+        KekkaiParticles.register(modBus);
 
         context.registerConfig(ModConfig.Type.COMMON, KekkaiConfig.COMMON_SPEC);
         context.registerConfig(ModConfig.Type.CLIENT, KekkaiConfig.CLIENT_SPEC);

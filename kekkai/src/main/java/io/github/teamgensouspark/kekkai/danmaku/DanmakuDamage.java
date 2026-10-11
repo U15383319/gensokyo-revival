@@ -9,7 +9,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Damage dealt by danmaku. The damage type is defined in {@code data/kekkai/damage_type/danmaku.json}, and tagged as a
@@ -27,6 +29,16 @@ public final class DanmakuDamage {
                 danmaku.source(),
                 danmaku.user() != null ? danmaku.user() : danmaku.source(),
                 danmaku.pos().toVec3());
+    }
+
+    /**
+     * Danmaku damage from the explosion of {@code exploded}, credited to whoever shot it down, so that the mobs it
+     * takes along explode as well.
+     */
+    public static DamageSource chain(Entity exploded, @Nullable Entity shotDownBy) {
+        return new DamageSource(
+                exploded.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DANMAKU),
+                exploded, shotDownBy != null ? shotDownBy : exploded, exploded.position());
     }
 
     /** Damage from non-player danmaku scales with the configured danmaku level. */

@@ -7,12 +7,15 @@ import io.github.teamgensouspark.kekkai.danmaku.DanmakuHelper;
 import io.github.teamgensouspark.kekkai.danmaku.RemoveMode;
 import io.github.teamgensouspark.kekkai.entity.FallingDataEntity;
 import io.github.teamgensouspark.kekkai.math.Vector3;
+import io.github.teamgensouspark.kekkai.network.ClientboundChargeSpherePacket;
 import io.github.teamgensouspark.kekkai.network.ClientboundCoreDataPacket;
 import io.github.teamgensouspark.kekkai.network.KekkaiNetwork;
 import io.github.teamgensouspark.kekkai.spellcard.EntitySpellcard;
 import io.github.teamgensouspark.kekkai.spellcard.Spellcard;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -119,6 +122,28 @@ public final class TouhouHelper {
     public static FallingDataEntity createScoreBlue(Level level, @Nullable Entity target, Vector3 pos,
                                                     Vector3 direction) {
         return createFallingData(level, FallingDataEntity.DataType.SCORE_BLUE, pos, direction, target, 100);
+    }
+
+    /* ============================== Effects ============================== */
+
+    /**
+     * {@code amount} motes of a color gathering into {@code entity} from {@code offset} blocks around, at
+     * {@code 1 / divSpeed} blocks a tick, seen by the players within 32 blocks. Mobs show it while they charge up.
+     */
+    public static void chargeSphere(Entity entity, int amount, double offset, double divSpeed, float red, float green,
+                                    float blue, int lifetime) {
+        if (!(entity.level() instanceof ServerLevel level)) {
+            return;
+        }
+        level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.BEACON_POWER_SELECT,
+                SoundSource.HOSTILE, 0.5F, 1.5F);
+        ClientboundChargeSpherePacket packet = new ClientboundChargeSpherePacket(entity.getId(), amount, offset,
+                divSpeed, red, green, blue, lifetime);
+        for (ServerPlayer player : level.players()) {
+            if (player.distanceToSqr(entity) < 32 * 32) {
+                KekkaiNetwork.sendTo(player, packet);
+            }
+        }
     }
 
     /* ============================== Spellcards ============================== */

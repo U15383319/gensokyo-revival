@@ -38,4 +38,6 @@ Mirror
   SOFTWARE.
 
   The math classes in io.github.teamgensouspark.kekkai.math are derived from
-  Mirror's Vector3 and Quat.
+  Mirror's Vector3 and Quat. The glow particle (kekkai:glow) is derived from
+  Mirror's ParticleGlow, and assets/kekkai/textures/particle/glow_mote.png is
+  Mirror's particle_mote.png.

@@ -13,7 +13,8 @@ import java.util.Optional;
 
 public final class KekkaiNetwork {
     // 2: danmaku snapshots carry whether they are frozen
-    private static final String PROTOCOL = "2";
+    // 3: charge spheres
+    private static final String PROTOCOL = "3";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             Kekkai.id("main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
@@ -35,6 +36,9 @@ public final class KekkaiNetwork {
         CHANNEL.registerMessage(id++, ClientboundSpellcardInfoPacket.class,
                 ClientboundSpellcardInfoPacket::encode, ClientboundSpellcardInfoPacket::decode,
                 ClientboundSpellcardInfoPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, ClientboundChargeSpherePacket.class,
+                ClientboundChargeSpherePacket::encode, ClientboundChargeSpherePacket::decode,
+                ClientboundChargeSpherePacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     /** Sends a packet to a player, skipping players without a live connection (like GameTest mock players). */

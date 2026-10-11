@@ -6,6 +6,7 @@ import io.github.teamgensouspark.kekkai.Kekkai;
 import io.github.teamgensouspark.kekkai.KekkaiConfig;
 import io.github.teamgensouspark.kekkai.entity.FallingDataEntity;
 import io.github.teamgensouspark.kekkai.entity.FallingDataEntity.DataType;
+import io.github.teamgensouspark.kekkai.entity.living.DanmakuMob;
 import io.github.teamgensouspark.kekkai.math.Vector3;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -34,7 +35,9 @@ public final class DeathDrops {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onDeath(LivingDeathEvent event) {
         LivingEntity dead = event.getEntity();
+        // Danmaku mobs drop their own, at the end of each phase
         if (!(dead.level() instanceof ServerLevel level) || !KekkaiConfig.COMMON.deathDrops.get()
+                || dead instanceof DanmakuMob
                 || !(event.getSource().getEntity() instanceof Player killer) || killer == dead) {
             return;
         }

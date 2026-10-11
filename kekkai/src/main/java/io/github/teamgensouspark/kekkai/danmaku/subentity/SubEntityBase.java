@@ -7,6 +7,7 @@ import io.github.teamgensouspark.kekkai.danmaku.Danmaku;
 import io.github.teamgensouspark.kekkai.danmaku.DanmakuDamage;
 import io.github.teamgensouspark.kekkai.danmaku.data.OrientedBoundingBox;
 import io.github.teamgensouspark.kekkai.danmaku.data.ShotData;
+import io.github.teamgensouspark.kekkai.entity.living.DanmakuAlly;
 import io.github.teamgensouspark.kekkai.event.DanmakuHitEntityEvent;
 import io.github.teamgensouspark.kekkai.math.Vector3;
 import net.minecraft.core.BlockPos;
@@ -54,6 +55,10 @@ public abstract class SubEntityBase extends SubEntity {
         float averageSize = (shot.sizeX() + shot.sizeY() + shot.sizeZ()) / 3F;
         if (averageSize < 0.7F) {
             danmaku.kill();
+        }
+
+        if (DanmakuAlly.areAllies(danmaku.user() != null ? danmaku.user() : danmaku.source(), entity)) {
+            return;
         }
 
         DamageSource source = DanmakuDamage.source(danmaku);
