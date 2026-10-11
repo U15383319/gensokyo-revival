@@ -76,6 +76,8 @@ public final class JTGItems {
             () -> new ForgeSpawnEggItem(JTGEntities.PHANTOM, 0x384FFF, 0xFFFFFF, new Item.Properties()));
     public static final RegistryObject<Item> RUMIA_EASY_SPAWN_EGG = ITEMS.register("rumia_easy_spawn_egg",
             () -> new ForgeSpawnEggItem(JTGEntities.RUMIA_EASY, 0xFFFFFF, 0x000000, new Item.Properties()));
+    public static final RegistryObject<Item> REIMU_NPC_SPAWN_EGG = ITEMS.register("reimu_npc_spawn_egg",
+            () -> new ForgeSpawnEggItem(JTGEntities.REIMU_NPC, 0xBE3E3F, 0xFCFCFC, new Item.Properties()));
 
     private JTGItems() {
     }

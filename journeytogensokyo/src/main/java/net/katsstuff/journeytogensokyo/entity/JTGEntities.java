@@ -14,6 +14,7 @@ import io.github.teamgensouspark.kekkai.KekkaiConfig;
 import net.katsstuff.journeytogensokyo.entity.living.EntityFairy;
 import net.katsstuff.journeytogensokyo.entity.living.EntityHellRaven;
 import net.katsstuff.journeytogensokyo.entity.living.EntityPhantom;
+import net.katsstuff.journeytogensokyo.entity.living.EntityReimuNPC;
 import net.katsstuff.journeytogensokyo.entity.living.EntityTenguCrow;
 import net.katsstuff.journeytogensokyo.entity.living.boss.EntityRumiaEasy;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
@@ -65,6 +66,10 @@ public final class JTGEntities {
             () -> EntityType.Builder.of(EntityRumiaEasy::new, MobCategory.MONSTER).sized(0.5F, 1.2F)
                     .clientTrackingRange(8).build(LibMod.MOD_ID + ":rumia_easy"));
 
+    public static final RegistryObject<EntityType<EntityReimuNPC>> REIMU_NPC = ENTITIES.register("reimu_npc",
+            () -> EntityType.Builder.of(EntityReimuNPC::new, MobCategory.CREATURE).sized(0.5F, 1.2F)
+                    .clientTrackingRange(8).build(LibMod.MOD_ID + ":reimu_npc"));
+
     private JTGEntities() {
     }
 
@@ -80,6 +85,7 @@ public final class JTGEntities {
         event.put(HELL_RAVEN.get(), EntityHellRaven.createAttributes().build());
         event.put(PHANTOM.get(), EntityPhantom.createAttributes().build());
         event.put(RUMIA_EASY.get(), EntityRumiaEasy.createAttributes().build());
+        event.put(REIMU_NPC.get(), EntityReimuNPC.createAttributes().build());
     }
 
     private static void registerSpawnPlacements(SpawnPlacementRegisterEvent event) {
@@ -106,6 +112,8 @@ public final class JTGEntities {
                         && KekkaiConfig.COMMON.danmakuLevel.get() != KekkaiConfig.DanmakuLevel.PEACEFUL
                         && Monster.checkMonsterSpawnRules(type, level, reason, pos, random),
                 SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(REIMU_NPC.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Mob::checkMobSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 
     private static boolean onBlock(ServerLevelAccessor level, BlockPos pos,

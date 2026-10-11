@@ -21,6 +21,7 @@ import net.katsstuff.journeytogensokyo.entity.JTGEntities;
 import net.katsstuff.journeytogensokyo.entity.living.EntityFairy;
 import net.katsstuff.journeytogensokyo.entity.living.EntityTenguCrow;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
@@ -61,6 +62,11 @@ public final class JTGEntityGameTests {
         return player;
     }
 
+    /** The test's own floor and the air above it, so tests next to each other don't see each other's things. */
+    static AABB area(GameTestHelper helper) {
+        return new AABB(helper.absolutePos(BlockPos.ZERO), helper.absolutePos(new BlockPos(9, 8, 9)));
+    }
+
     private static <T extends Mob> T spawn(GameTestHelper helper, EntityType<T> type,
                                                                      Vec3 relativePos) {
         T mob = helper.spawn(type, relativePos);
@@ -75,7 +81,7 @@ public final class JTGEntityGameTests {
         zombie.setNoAi(true);
         fairy.setTarget(zombie);
         helper.succeedWhen(() -> helper.assertTrue(DanmakuManager.get(helper.getLevel())
-                        .getDanmakuInAABB(new AABB(fairy.blockPosition()).inflate(16), d -> d.user() == fairy).size() > 0,
+                        .getDanmakuInAABB(area(helper), d -> d.user() == fairy).size() > 0,
                 "The fairy shot nothing"));
     }
 
@@ -117,7 +123,7 @@ public final class JTGEntityGameTests {
         helper.runAfterDelay(30, () -> {
             helper.assertTrue(nearby.getHealth() < nearby.getMaxHealth(), "The explosion didn't hurt the crow tengu");
             List<FallingDataEntity> drops = helper.getLevel().getEntitiesOfClass(FallingDataEntity.class,
-                    new AABB(dead.blockPosition()).inflate(16));
+                    area(helper));
             helper.assertTrue(drops.stream().anyMatch(d -> d.getDataType() == FallingDataEntity.DataType.POWER),
                     "The fairy dropped no power");
             drops.forEach(FallingDataEntity::discard);

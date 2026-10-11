@@ -34,7 +34,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.monster.Zombie;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -103,7 +102,7 @@ public final class JTGBossGameTests {
                     "Rumia is in phase " + rumia.getPhaseManager().currentPhaseIndex());
         }
         List<FallingDataEntity> drops = helper.getLevel().getEntitiesOfClass(FallingDataEntity.class,
-                new AABB(rumia.blockPosition()).inflate(16));
+                JTGEntityGameTests.area(helper));
         helper.assertTrue(drops.stream().filter(d -> d.getDataType() == FallingDataEntity.DataType.POWER).count()
                 >= 4 * 3, "Not enough power from four health bars");
         drops.forEach(FallingDataEntity::discard);

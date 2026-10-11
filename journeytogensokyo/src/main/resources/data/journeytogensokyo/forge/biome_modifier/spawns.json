@@ -63,6 +63,20 @@
         "minCount": 1,
         "maxCount": 1
       }
+    },
+    {
+      "biomes": [
+        "#minecraft:is_hill",
+        "#forge:is_plains",
+        "#minecraft:is_forest",
+        "#forge:is_magical"
+      ],
+      "spawner": {
+        "type": "journeytogensokyo:reimu_npc",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      }
     }
   ]
 }

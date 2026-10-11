@@ -40,5 +40,12 @@
   "journeytogensokyo.crafting.danmaku.pattern": "阵型",
   "journeytogensokyo.jei.danmaku.title": "弹幕合成",
   "journeytogensokyo.jei.danmaku_crafting_table": "用来改造弹幕物品。把弹幕放在加号左边，材料放在右边：材料会改变弹型等属性，具体见「弹幕合成」配方。「复制」下面放子弹核心会增加弹幕的份数，「数量」下面放子弹核心会增加每次发射的弹数（最多 32）。在 3×3 格子里摆放子弹核心来决定阵型：只放中间是直线，中间和上方是随机环，上面一排是扇形，除中间外全放是圆形，上下左右四格是环形（每次至少 3 颗），九格全放是球形（每次至少 4 颗）。取出成品要花费 Score，并消耗材料和所有子弹核心。Score 可以用符卡清除敌方弹幕获得，也可以击败 Boss 和玩家获得。",
-  "block.journeytogensokyo.danmaku_crafting_table.tooltip": "花费 Score 改造弹幕：弹型、份数和阵型"
+  "block.journeytogensokyo.danmaku_crafting_table.tooltip": "花费 Score 改造弹幕：弹型、份数和阵型",
+  "dialogue.journeytogensokyo.reimu.greeting": "喂，那边的，我有个问题想问你",
+  "dialogue.journeytogensokyo.reimu.question": "可以问你一个问题吗？",
+  "dialogue.journeytogensokyo.reimu.answer.yes": "当然可以",
+  "dialogue.journeytogensokyo.reimu.answer.no": "就是想说不。",
+  "dialogue.journeytogensokyo.reimu.reply.yes": "你人真好，谢谢",
+  "dialogue.journeytogensokyo.reimu.reply.no": "哇，真没礼貌。",
+  "item.journeytogensokyo.reimu_npc_spawn_egg": "博丽灵梦刷怪蛋"
 }

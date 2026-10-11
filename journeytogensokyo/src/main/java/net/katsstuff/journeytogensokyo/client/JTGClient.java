@@ -55,5 +55,8 @@ public final class JTGClient {
         event.registerEntityRenderer(JTGEntities.RUMIA_EASY.get(), context -> new RenderTouhouGirl<>(context,
                 new TouhouGirlModel.Simple<>(context.bakeLayer(JTGModelLayers.RUMIA), 1.527163F),
                 JourneyToGensokyo.id("textures/entity/rumia.png")));
+        event.registerEntityRenderer(JTGEntities.REIMU_NPC.get(), context -> new RenderTouhouGirl<>(context,
+                new TouhouGirlModel.Simple<>(context.bakeLayer(JTGModelLayers.REIMU), 0.5061454830783556F),
+                JourneyToGensokyo.id("textures/entity/reimu.png")));
     }
 }

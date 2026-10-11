@@ -9,10 +9,12 @@ import io.github.teamgensouspark.kekkai.spellcard.Spellcard;
 import io.github.teamgensouspark.kekkai.touhou.TouhouHelper;
 import net.katsstuff.journeytogensokyo.JourneyToGensokyo;
 import net.katsstuff.journeytogensokyo.block.JTGBlocks;
+import net.katsstuff.journeytogensokyo.client.dialogue.ClientDialogue;
 import net.katsstuff.journeytogensokyo.crafting.DanmakuCraftingMenu;
 import net.katsstuff.journeytogensokyo.entity.JTGEntities;
 import net.katsstuff.journeytogensokyo.entity.living.EntityFairy;
 import net.katsstuff.journeytogensokyo.entity.living.EntityPhantom;
+import net.katsstuff.journeytogensokyo.entity.living.EntityReimuNPC;
 import net.katsstuff.journeytogensokyo.entity.living.boss.EntityRumiaEasy;
 import net.katsstuff.journeytogensokyo.item.JTGItems;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
@@ -28,6 +30,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -350,6 +353,31 @@ public final class JTGShowcase {
             });
             screenshot("jei_danmaku");
             at(1, () -> Minecraft.getInstance().setScreen(null));
+        }
+
+        // Reimu's dialogue, step by step: the greeting, the question, the second option picked, the reply
+        if (shows("reimu")) {
+            standAt(560, 5F);
+            at(1, () -> server(player -> {
+                ServerLevel level = player.serverLevel();
+                level.setDayTime(6000);
+                EntityReimuNPC reimu = spawn(level, JTGEntities.REIMU_NPC.get(), 560.5, ground + 1, -3.5, false);
+                reimu.interact(player, InteractionHand.MAIN_HAND);
+            }));
+            at(20, () -> {
+            });
+            screenshot("reimu_greeting");
+            at(1, ClientDialogue.INSTANCE::next);
+            at(5, () -> {
+            });
+            screenshot("reimu_question");
+            at(1, () -> ClientDialogue.INSTANCE.select(1));
+            at(5, () -> {
+            });
+            screenshot("reimu_choice");
+            at(1, ClientDialogue.INSTANCE::choose);
+            at(10, () -> log("reimu: showing {}", ClientDialogue.INSTANCE.current()));
+            screenshot("reimu_reply");
         }
 
         at(20, () -> {

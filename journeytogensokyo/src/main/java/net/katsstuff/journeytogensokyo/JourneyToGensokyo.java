@@ -18,6 +18,7 @@ import net.katsstuff.journeytogensokyo.entity.JTGEntities;
 import net.katsstuff.journeytogensokyo.handler.JTGConfig;
 import net.katsstuff.journeytogensokyo.item.JTGItems;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
+import net.katsstuff.journeytogensokyo.network.JTGNetwork;
 import net.katsstuff.journeytogensokyo.phase.JTGPhases;
 import net.katsstuff.journeytogensokyo.spellcard.JTGSpellcards;
 import net.katsstuff.journeytogensokyo.subentity.JTGSubEntities;
@@ -26,6 +27,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
@@ -47,6 +49,7 @@ public final class JourneyToGensokyo {
         JTGSpawns.register(modBus);
         JTGCreativeTab.register(modBus);
         context.registerConfig(ModConfig.Type.COMMON, JTGConfig.SPEC);
+        modBus.addListener((FMLCommonSetupEvent event) -> JTGNetwork.register());
     }
 
     public static ResourceLocation id(String path) {
