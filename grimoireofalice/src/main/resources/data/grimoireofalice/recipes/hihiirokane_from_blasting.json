@@ -1,9 +1,15 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "ingredient": {
-    "item": "grimoireofalice:hihiirokane_ore"
-  },
+  "group": "hihiirokane",
+  "ingredient": [
+    {
+      "item": "grimoireofalice:hihiirokane_ore"
+    },
+    {
+      "item": "grimoireofalice:deepslate_hihiirokane_ore"
+    }
+  ],
   "result": "grimoireofalice:hihiirokane",
   "experience": 5.0,
   "cookingtime": 100

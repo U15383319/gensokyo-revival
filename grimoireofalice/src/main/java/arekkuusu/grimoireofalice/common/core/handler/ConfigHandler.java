@@ -50,7 +50,7 @@ public final class ConfigHandler {
 		KYOUMARUBOTAN_SPAWN_RATE = builder.comment("How many kyoumarubotan spawn tries per chunk?")
 				.defineInRange("kyoumarubotanSpawnRate", 5, 0, 256);
 		IMPURE_STONE_SPAWN_RATE = builder.comment("How many impure stone spawn tries per chunk?")
-				.defineInRange("impureStoneSpawnRate", 5, 0, 256);
+				.defineInRange("impureStoneSpawnRate", 16, 0, 256);
 		IMPURE_STONE_QUANTITY = builder.comment("How many impure stone per chunk?")
 				.defineInRange("impureStoneQuantity", 3, 0, 64);
 		builder.pop();

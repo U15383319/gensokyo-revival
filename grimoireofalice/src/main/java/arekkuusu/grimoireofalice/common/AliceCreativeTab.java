@@ -66,7 +66,8 @@ public final class AliceCreativeTab {
 	private static List<Supplier<Item>> order() {
 		List<Supplier<Item>> list = new ArrayList<>();
 		//Blocks
-		list.addAll(List.of(COMPACT_STONE::get, HIHIIROKANE_ORE::get, ONBASHIRA::get, CRAFTING_ALTAR::get, STONE_SPHERE::get,
+		list.addAll(List.of(COMPACT_STONE::get, HIHIIROKANE_ORE::get, DEEPSLATE_HIHIIROKANE_ORE::get,
+				RAW_HIHIIROKANE_BLOCK::get, ONBASHIRA::get, CRAFTING_ALTAR::get, STONE_SPHERE::get,
 				SHIMENAWA::get, SHIDE::get, KYOUMARUBOTAN::get));
 		for(DyeColor color : DyeColor.values()) {
 			list.add(SHROOMS.get(color)::get);
@@ -76,7 +77,7 @@ public final class AliceCreativeTab {
 		}
 		list.add(MORTAR_AND_PESTLE::get);
 		//Materials
-		list.addAll(List.of(HIHIIROKANE::get, TAMAHAGANE_STEEL::get, SOLIDIFIED_PAPER::get, PASTE::get, BLACK_FEATHER::get,
+		list.addAll(List.of(RAW_HIHIIROKANE::get, HIHIIROKANE::get, TAMAHAGANE_STEEL::get, SOLIDIFIED_PAPER::get, PASTE::get, BLACK_FEATHER::get,
 				COWRIE_SHELL::get, SWALLOW_EGG::get, DRAGON_SCALE::get, DRAGON_STONE::get, NETHER_SHARD::get,
 				HARDENED_LEATHER::get, MASK::get, UFO_BLUE::get, UFO_GREEN::get, UFO_RED::get, TIME_ORB::get,
 				SPELLCARD_POUCH::get));

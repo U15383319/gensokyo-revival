@@ -50,6 +50,12 @@ public final class ModBlocks {
 					.sound(SoundType.STONE).noOcclusion()));
 	public static final RegistryObject<Block> HIHIIROKANE_ORE = BLOCKS.register(LibName.HIHIIROKANE_ORE, () -> new BlockHihiirokaneOre(
 			BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(5F, 6F)));
+	/** As vanilla deepslate ores: harder than the stone one by 1.5. */
+	public static final RegistryObject<Block> DEEPSLATE_HIHIIROKANE_ORE = BLOCKS.register(LibName.DEEPSLATE_HIHIIROKANE_ORE,
+			() -> new BlockHihiirokaneOre(BlockBehaviour.Properties.copy(HIHIIROKANE_ORE.get()).mapColor(MapColor.DEEPSLATE)
+					.strength(6.5F, 6F).sound(SoundType.DEEPSLATE)));
+	public static final RegistryObject<Block> RAW_HIHIIROKANE_BLOCK = BLOCKS.register(LibName.RAW_HIHIIROKANE_BLOCK, () -> new Block(
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).requiresCorrectToolForDrops().strength(5F, 6F)));
 	public static final RegistryObject<Block> DRAGON_STONE = BLOCKS.register(LibName.DRAGON_STONE, () -> new BlockDragonStone(
 			BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(1F).noOcclusion()));
 	public static final RegistryObject<Block> STONE_SPHERE = BLOCKS.register(LibName.STONE_SPHERE, () -> new BlockStoneSphere(

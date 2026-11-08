@@ -18,7 +18,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Drops itself, more of it with fortune, see its loot table.
+ * Drops raw hihiirokane, more of it with fortune, or itself with silk touch, see its loot table. 1.12.2 dropped the
+ * ore itself, also more of it with fortune. The experience is still the one of 1.12.2.
  */
 public class BlockHihiirokaneOre extends Block {
 

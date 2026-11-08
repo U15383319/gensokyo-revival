@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "grimoireofalice:hihiirokane_ore"
+    "grimoireofalice:hihiirokane_ore",
+    "grimoireofalice:deepslate_hihiirokane_ore",
+    "grimoireofalice:raw_hihiirokane_block"
   ]
 }

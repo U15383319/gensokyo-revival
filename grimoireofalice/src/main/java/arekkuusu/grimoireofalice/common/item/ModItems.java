@@ -66,6 +66,8 @@ public final class ModItems {
 			() -> new Item(props().stacksTo(16).rarity(Rarity.UNCOMMON)));
 	public static final RegistryObject<Item> HIHIIROKANE = ITEMS.register(LibName.HIHIIROKANE,
 			() -> new Item(props().stacksTo(32).rarity(Rarity.UNCOMMON)));
+	public static final RegistryObject<Item> RAW_HIHIIROKANE = ITEMS.register(LibName.RAW_HIHIIROKANE,
+			() -> new Item(props().rarity(Rarity.UNCOMMON)));
 	public static final RegistryObject<Item> TIME_ORB = ITEMS.register(LibName.TIME_ORB,
 			() -> new ItemTimeOrb(props().rarity(Rarity.UNCOMMON)));
 	public static final RegistryObject<Item> MASK = simple(LibName.MASK);
@@ -299,6 +301,8 @@ public final class ModItems {
 	public static final RegistryObject<Item> SHIMENAWA = blockItem(ModBlocks.SHIMENAWA);
 	public static final RegistryObject<Item> CRAFTING_ALTAR = blockItem(ModBlocks.CRAFTING_ALTAR);
 	public static final RegistryObject<Item> HIHIIROKANE_ORE = blockItem(ModBlocks.HIHIIROKANE_ORE);
+	public static final RegistryObject<Item> DEEPSLATE_HIHIIROKANE_ORE = blockItem(ModBlocks.DEEPSLATE_HIHIIROKANE_ORE);
+	public static final RegistryObject<Item> RAW_HIHIIROKANE_BLOCK = blockItem(ModBlocks.RAW_HIHIIROKANE_BLOCK);
 	public static final RegistryObject<Item> DRAGON_STONE = blockItem(ModBlocks.DRAGON_STONE);
 	public static final RegistryObject<Item> STONE_SPHERE = blockItem(ModBlocks.STONE_SPHERE);
 	public static final Map<DyeColor, RegistryObject<Item>> SHROOMS = new EnumMap<>(DyeColor.class);

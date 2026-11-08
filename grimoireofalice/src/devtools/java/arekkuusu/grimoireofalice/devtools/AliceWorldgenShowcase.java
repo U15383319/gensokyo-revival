@@ -6,6 +6,7 @@ import arekkuusu.grimoireofalice.common.block.BlockShroom;
 import arekkuusu.grimoireofalice.common.block.ModBlocks;
 import arekkuusu.grimoireofalice.common.entity.ModEntities;
 import arekkuusu.grimoireofalice.common.lib.LibMod;
+import arekkuusu.grimoireofalice.common.world.WorldGenOre;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.AccessibilityOnboardingScreen;
@@ -135,6 +136,7 @@ public final class AliceWorldgenShowcase {
 		ChunkPos center = new ChunkPos(level.getSharedSpawnPos());
 		int chunks = 0;
 		int ores = 0;
+		int deepslateOres = 0;
 		int shrooms = 0;
 		int kyoumarubotan = 0;
 		int chunksWithKyoumarubotan = 0;
@@ -148,10 +150,12 @@ public final class AliceWorldgenShowcase {
 				chunks++;
 				int kyoumarubotanHere = 0;
 				ChunkPos pos = chunk.getPos();
-				for(BlockPos block : BlockPos.betweenClosed(pos.getMinBlockX(), 0, pos.getMinBlockZ(), pos.getMaxBlockX(), 30, pos.getMaxBlockZ())) {
+				for(BlockPos block : BlockPos.betweenClosed(pos.getMinBlockX(), WorldGenOre.MIN_Y, pos.getMinBlockZ(), pos.getMaxBlockX(), 30, pos.getMaxBlockZ())) {
 					BlockState state = chunk.getBlockState(block);
 					if(state.is(ModBlocks.HIHIIROKANE_ORE.get())) {
 						ores++;
+					} else if(state.is(ModBlocks.DEEPSLATE_HIHIIROKANE_ORE.get())) {
+						deepslateOres++;
 					} else if(state.getBlock() instanceof BlockShroom) {
 						shrooms++;
 						if(isInCave(level, block)) {
@@ -167,9 +171,9 @@ public final class AliceWorldgenShowcase {
 				}
 			}
 		}
-		Alice.LOGGER.info("Worldgen: {} generated chunks around spawn: {} impure stone, {} shrooms ({} in open caves), "
-						+ "{} kyoumarubotan in {} chunks", chunks, ores, shrooms, shroomsInCaves.size(), kyoumarubotan,
-				chunksWithKyoumarubotan);
+		Alice.LOGGER.info("Worldgen: {} generated chunks around spawn: {} impure stone, {} in deepslate, {} shrooms "
+						+ "({} in open caves), {} kyoumarubotan in {} chunks", chunks, ores, deepslateOres, shrooms,
+				shroomsInCaves.size(), kyoumarubotan, chunksWithKyoumarubotan);
 		Biome biome = level.getBiome(level.getSharedSpawnPos()).value();
 		boolean books = biome.getMobSettings().getMobs(MobCategory.AMBIENT).unwrap().stream()
 				.anyMatch(data -> data.type == ModEntities.YOUKAI_BOOK.get());

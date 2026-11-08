@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "grimoireofalice:raw_hihiirokane"
+    }
+  },
+  "result": {
+    "item": "grimoireofalice:raw_hihiirokane_block"
+  }
+}
