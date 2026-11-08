@@ -247,7 +247,7 @@ JTG 是 DanmakuCore 的官方内容模组（Scala，约 6800 行）：妖精、�
 
 与 1.12 版的差异：
 - 原版写了但从未注册进游戏的生物没有移植：下界妖精、末地妖精（Scala 的 `???` 占位，一创建就抛异常）、阴阳玉（抽象类，没有子类）。
-- 矿粉、古符、笔记在原版就没有用途，只从箱子和怪物身上获得，照旧。矿石的世界生成改为数据（每区块 4 个大小 8 的矿脉，主世界矿在 y 0–31 的石头里，魔界矿在 y 0–127 的下界岩里，天界矿在 y 0–127 的末地石里）。矿石需要铁镐，末影龙破坏不了（`minecraft:dragon_immune`）。
+- 矿粉、古符、笔记在原版就没有用途，只从箱子和怪物身上获得，照旧。矿石的世界生成改为数据，矿脉大小 8：主世界矿按新版的地下深度从 1.12 的 y 0–31 下延到 y -64–31，石头里生成幻想之矿，深板岩里生成新增的深层幻想之矿，高度范围变为三倍，每区块的矿脉也从 4 个改为 12 个以保持密度；魔界矿在 y 0–127 的下界岩里，天界矿在 y 0–127 的末地石里，每区块 4 个，照旧。矿石需要铁镐，末影龙破坏不了（`minecraft:dragon_immune`）。矿石按新版宝石矿（钻石、青金石、石英）的方式掉落：挖掘直接掉对应的水晶（时运增加数量）和 2–5 点经验，精准采集掉矿石本身；1.12 挖掘掉矿石本身，再烧炼成水晶，现在烧炼也照样可以。矿石贴图从 1.12 的石头、下界岩、末地石换成新版的（脚本把矿点从旧底图上分离出来再叠到新底图上），深层幻想之矿用新版深板岩。
 - 生物的生成权重和群数改为数据 `data/journeytogensokyo/forge/biome_modifier/spawns.json`（自定义的修改器 `journeytogensokyo:spawns`，一个生物命中任意一组群系只加一次）。生物群系字典换成标签：HILLS → `#minecraft:is_hill`，PLAINS → `#forge:is_plains`，FOREST → `#minecraft:is_forest`，MOUNTAIN → `#minecraft:is_mountain`，NETHER → `#minecraft:is_nether`。幽灵在 1.12 用的是地狱鸦的生成设置（数值相同）。脚下方块的材质判断换成方块标签。只保留 `neutralFairies` 一个配置项。
 - 妖精喜欢的花是 1.12 的 10 种小花。射击音效用原版雪球的声音代替 DC 的东方音效。
 - 普通杂兵的阶段在弹幕难度为和平时会因 `nextInt(0)` 崩溃，现在至少 1 颗。地狱鸦的放弹方式现在会存盘（1.12 每次读档重新随机）。
@@ -269,5 +269,5 @@ JAVA_HOME=D:/Software/jdk/jdk17 ./gradlew :kekkai:build -Porg.gradle.java.instal
 - 运行 GameTest：`./gradlew :kekkai:runGameTestServer`（注意：测试结构的地板在相对坐标 y=1，站在地上的实体放在 y=2）
 - GoP：`./gradlew :grimoireofpatchouli:runClient`（同时加载 kekkai 和 JEI）、`:grimoireofpatchouli:runGameTestServer`、`:grimoireofpatchouli:runShowcase`（依次宣言每张 GoP 符卡并截图）。加 `-PwithGoA` 会同时加载 GoA，用来测试联动（「明珠暗投」、黑樱剑改用楼观剑+白楼剑的配方）；不加则测试没有 GoA 的情况，两种都应该通过。再加 `-PwithJTG` 会同时加载 JTG，`-PwithGoA -PwithJTG` 就是四个模组一起玩。
 - GoA：`./gradlew :grimoireofalice:runGameTestServer`（祭坛配方、小神社合成、蘑菇、面具、实体、蓬莱人复活、万宝槌、飞行、弹幕物品、太阳反弹、物品栏、生物群系修改器、地下特性、进度等）、`:grimoireofalice:runShowcase`（摆出所有方块、所有物品的展示框墙、穿着每件护甲的盔甲架、每种实体和物品弹幕的客户端副本、变小的玩家、时停反色，再打开魔理沙帽子和符卡袋的界面以及 JEI 的祭坛配方页，截图到 `grimoireofalice/run-showcase/screenshots/`）、`:grimoireofalice:runInteractionTest`（在真实客户端里按游戏按键操作道具——按住/松开右键、潜行、跳跃、挥手——并在日志里记录结果，`-Ponly=mallet,lamp` 只跑指定场景）、`:grimoireofalice:runWorldgenShowcase`（用固定种子建一个正常地形的世界，在日志里统计出生点周围生成的矿石、蘑菇和京丸牡丹，并在洞穴里的蘑菇前截图）
-- JTG：`./gradlew :journeytogensokyo:runClient`、`:journeytogensokyo:runGameTestServer`（矿石生成与挖掘、烧炼、箱子战利品、生成群系、生物放弹、友军、连锁爆炸、呼叫同伴、伤害减免、悬浮、5 张符卡、露米娅的阶段、延迟追踪与转向、合成台、灵梦与对话）、`:journeytogensokyo:runShowcase`（方块、物品、生物、战斗、露米娅、每张符卡、合成台界面、JEI 页面、灵梦的对话，截图到 `journeytogensokyo/run-showcase/screenshots/`，`-Ponly=mobs,reimu` 只拍指定视角）
+- JTG：`./gradlew :journeytogensokyo:runClient`、`:journeytogensokyo:runGameTestServer`（矿石生成与挖掘、矿石掉落、烧炼、箱子战利品、生成群系、生物放弹、友军、连锁爆炸、呼叫同伴、伤害减免、悬浮、5 张符卡、露米娅的阶段、延迟追踪与转向、合成台、灵梦与对话）、`:journeytogensokyo:runShowcase`（方块、物品、生物、战斗、露米娅、每张符卡、合成台界面、JEI 页面、灵梦的对话，截图到 `journeytogensokyo/run-showcase/screenshots/`，`-Ponly=mobs,reimu` 只拍指定视角）
 - 渲染截图：`./gradlew :kekkai:runShowcase`，自动建一个超平坦世界，在面前摆一排弹幕，从 4 个角度截图，再拍符卡、东方道具、HUD 和物品图标到 `kekkai/run-showcase/screenshots/` 后退出。代码在 `kekkai/src/devtools`，不会打进发布的 jar。

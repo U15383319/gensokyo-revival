@@ -15,6 +15,7 @@ import net.katsstuff.journeytogensokyo.block.JTGBlocks;
 import net.katsstuff.journeytogensokyo.entity.JTGEntities;
 import net.katsstuff.journeytogensokyo.item.JTGItems;
 import net.katsstuff.journeytogensokyo.lib.LibMod;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
@@ -26,8 +27,11 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
@@ -41,6 +45,9 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+import java.util.List;
+import java.util.Map;
 
 @GameTestHolder(LibMod.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -97,7 +104,7 @@ public final class JTGWorldGameTests {
 
     @GameTest(template = FLOOR)
     public static void oresAreHardToBreak(GameTestHelper helper) {
-        for (Block ore : new Block[]{JTGBlocks.GENSOKYO_ORE.get(),
+        for (Block ore : new Block[]{JTGBlocks.GENSOKYO_ORE.get(), JTGBlocks.DEEPSLATE_GENSOKYO_ORE.get(),
                 JTGBlocks.MAKAI_ORE.get(), JTGBlocks.CELESTIAL_ORE.get()}) {
             BlockState state = ore.defaultBlockState();
             helper.assertTrue(state.is(BlockTags.NEEDS_IRON_TOOL) && state.is(BlockTags.MINEABLE_WITH_PICKAXE),
@@ -108,12 +115,38 @@ public final class JTGWorldGameTests {
     }
 
     @GameTest(template = FLOOR)
+    public static void oresDropCrystals(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(4, 2, 4));
+        ItemStack pickaxe = new ItemStack(Items.IRON_PICKAXE);
+        ItemStack silkTouch = new ItemStack(Items.IRON_PICKAXE);
+        silkTouch.enchant(Enchantments.SILK_TOUCH, 1);
+        Map<Block, Item> crystals = Map.of(JTGBlocks.GENSOKYO_ORE.get(), JTGItems.GENSOKYO_CRYSTAL.get(),
+                JTGBlocks.DEEPSLATE_GENSOKYO_ORE.get(), JTGItems.GENSOKYO_CRYSTAL.get(),
+                JTGBlocks.MAKAI_ORE.get(), JTGItems.MAKAI_CRYSTAL.get(),
+                JTGBlocks.CELESTIAL_ORE.get(), JTGItems.CELESTIAL_CRYSTAL.get());
+        crystals.forEach((ore, crystal) -> {
+            List<ItemStack> drops = Block.getDrops(ore.defaultBlockState(), level, pos, null, null, pickaxe);
+            helper.assertTrue(drops.size() == 1 && drops.get(0).is(crystal) && drops.get(0).getCount() == 1,
+                    ore + " dropped " + drops);
+            drops = Block.getDrops(ore.defaultBlockState(), level, pos, null, null, silkTouch);
+            helper.assertTrue(drops.size() == 1 && drops.get(0).is(ore.asItem()), ore + " dropped " + drops
+                    + " with silk touch");
+        });
+        helper.succeed();
+    }
+
+    @GameTest(template = FLOOR)
     public static void oresSmeltIntoCrystals(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        Container input = new SimpleContainer(new ItemStack(JTGItems.MAKAI_ORE.get()));
-        ItemStack result = level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, level)
-                .map(recipe -> recipe.assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
-        helper.assertTrue(result.is(JTGItems.MAKAI_CRYSTAL.get()), "Makai ore smelted into " + result);
+        Map<Item, Item> crystals = Map.of(JTGItems.MAKAI_ORE.get(), JTGItems.MAKAI_CRYSTAL.get(),
+                JTGItems.DEEPSLATE_GENSOKYO_ORE.get(), JTGItems.GENSOKYO_CRYSTAL.get());
+        crystals.forEach((ore, crystal) -> {
+            Container input = new SimpleContainer(new ItemStack(ore));
+            ItemStack result = level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, level)
+                    .map(recipe -> recipe.assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+            helper.assertTrue(result.is(crystal), ore + " smelted into " + result);
+        });
         helper.succeed();
     }
 

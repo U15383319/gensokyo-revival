@@ -61,6 +61,8 @@ public final class JTGItems {
             });
     public static final RegistryObject<Item> GENSOKYO_ORE = ITEMS.register("ore_gensokyo",
             () -> new BlockItem(JTGBlocks.GENSOKYO_ORE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DEEPSLATE_GENSOKYO_ORE = ITEMS.register("deepslate_ore_gensokyo",
+            () -> new BlockItem(JTGBlocks.DEEPSLATE_GENSOKYO_ORE.get(), new Item.Properties()));
     public static final RegistryObject<Item> MAKAI_ORE = ITEMS.register("ore_makai",
             () -> new BlockItem(JTGBlocks.MAKAI_ORE.get(), new Item.Properties()));
     public static final RegistryObject<Item> CELESTIAL_ORE = ITEMS.register("ore_celestial",

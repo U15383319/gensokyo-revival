@@ -180,9 +180,9 @@ public final class JTGShowcase {
             at(1, () -> server(player -> {
                 ServerLevel level = player.serverLevel();
                 int i = 0;
-                for (var block : List.of(JTGBlocks.DANMAKU_CRAFTING_TABLE, JTGBlocks.GENSOKYO_ORE, JTGBlocks.MAKAI_ORE,
-                        JTGBlocks.CELESTIAL_ORE)) {
-                    level.setBlockAndUpdate(new BlockPos(-3 + 2 * i++, ground, -3), block.get().defaultBlockState());
+                for (var block : List.of(JTGBlocks.DANMAKU_CRAFTING_TABLE, JTGBlocks.GENSOKYO_ORE,
+                        JTGBlocks.DEEPSLATE_GENSOKYO_ORE, JTGBlocks.MAKAI_ORE, JTGBlocks.CELESTIAL_ORE)) {
+                    level.setBlockAndUpdate(new BlockPos(-4 + 2 * i++, ground, -3), block.get().defaultBlockState());
                 }
             }));
             at(30, () -> {

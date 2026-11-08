@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "journeytogensokyo:ore_gensokyo"
+    "journeytogensokyo:ore_gensokyo",
+    "journeytogensokyo:deepslate_ore_gensokyo"
   ]
 }

@@ -12,6 +12,15 @@
         "state": {
           "Name": "journeytogensokyo:ore_gensokyo"
         }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "minecraft:deepslate_ore_replaceables"
+        },
+        "state": {
+          "Name": "journeytogensokyo:deepslate_ore_gensokyo"
+        }
       }
     ]
   }
