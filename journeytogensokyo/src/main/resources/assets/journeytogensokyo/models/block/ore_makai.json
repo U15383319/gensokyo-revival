@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "journeytogensokyo:block/ore_overlay",
   "textures": {
-    "all": "journeytogensokyo:block/ore_makai"
+    "particle": "minecraft:block/netherrack",
+    "base": "minecraft:block/netherrack",
+    "overlay": "journeytogensokyo:block/ore_makai_overlay"
   }
 }
