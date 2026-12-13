@@ -1,7 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "${loader_version_range}"
-license = "GPL-3.0"
-issueTrackerURL = "https://github.com/TeamGensouSpark/Grimoire-of-Patchouli/issues"
+license = "GPL-3.0-only"
+issueTrackerURL = "https://github.com/U15383319/gensokyo-revival/issues"
 
 [[mods]]
 modId = "grimoireofpatchouli"

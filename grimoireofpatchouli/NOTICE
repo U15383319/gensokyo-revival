@@ -1,0 +1,13 @@
+Grimoire of Patchouli
+Created by H2Sxxa (TeamGensouSpark)
+https://github.com/TeamGensouSpark/Grimoire-of-Patchouli
+
+Grimoire of Patchouli is licensed under the GNU General Public License,
+version 3 (GPL-3.0-only). See LICENSE.
+
+Alterations (2026):
+  - Ported from Minecraft 1.12.2 / Forge 14.23 to Minecraft 1.20.1 / Forge 47.
+  - Adapted spellcards, danmaku, and sub-entities to kekkai 2.x.
+  - Restored optional Grimoire of Alice compatibility (including Pearl Cast
+    into the Dark and the Black Sakura recipe).
+  - Updated block and item textures for the 1.20.1 port.

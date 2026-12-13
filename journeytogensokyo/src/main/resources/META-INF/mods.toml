@@ -1,7 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "${loader_version_range}"
 license = "Journey to Gensokyo License"
-issueTrackerURL = "https://github.com/TeamNightclipse/Journey-To-Gensokyo/issues"
+issueTrackerURL = "https://github.com/U15383319/gensokyo-revival/issues"
 
 [[mods]]
 modId = "journeytogensokyo"

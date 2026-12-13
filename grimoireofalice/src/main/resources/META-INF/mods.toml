@@ -1,7 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "${loader_version_range}"
 license = "Grimoire Of Alice License"
-issueTrackerURL = "https://github.com/ArekkuusuJerii/Grimoire-Of-Alice/issues"
+issueTrackerURL = "https://github.com/U15383319/gensokyo-revival/issues"
 
 [[mods]]
 modId = "grimoireofalice"

@@ -18,6 +18,12 @@ Alterations by TeamGensouSpark (2026):
   - The danmaku crafting recipes moved from code to data pack recipes of the
     type journeytogensokyo:danmaku, and the recipe API was removed. JEI shows
     them, with a page on how to use the danmaku crafting table.
+  - Added a deepslate variant of Gensokyium ore (generating down to y = -64).
+    Ores now drop their corresponding crystals and experience (with fortune),
+    or themselves with silk touch, while keeping the original smelting recipes.
+  - Redrew block and item textures in the modern vanilla style and switched
+    all ores to cutout_mipped overlay models over vanilla stone, deepslate,
+    netherrack, and end stone.
 
 This project is open source, as the license's Copyleft clause requires, and is
 distributed free of charge.

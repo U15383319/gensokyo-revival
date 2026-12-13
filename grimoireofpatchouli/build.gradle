@@ -138,7 +138,7 @@ tasks.named('processResources', ProcessResources).configure {
 }
 
 tasks.named('jar', Jar).configure {
-    from('LICENSE')
+    from('LICENSE', 'NOTICE')
     manifest {
         attributes([
                 'Specification-Title'   : 'grimoireofpatchouli',

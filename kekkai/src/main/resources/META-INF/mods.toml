@@ -1,7 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "${loader_version_range}"
 license = "LGPL-3.0-or-later"
-issueTrackerURL = "https://github.com/TeamGensouSpark/kekkai/issues"
+issueTrackerURL = "https://github.com/U15383319/gensokyo-revival/issues"
 
 [[mods]]
 modId = "kekkai"

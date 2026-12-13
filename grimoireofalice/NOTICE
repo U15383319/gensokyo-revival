@@ -47,6 +47,13 @@ Alterations by TeamGensouSpark (2026):
     covers, where 1.12.2 hurt only the one on the line its centre flew along.
     It grows to half the size it did, and is held above its thrower's head
     instead of around them.
+  - Added deepslate hihiirokane ore (generating down to y = -64), raw
+    hihiirokane, and the raw hihiirokane block; ores now drop raw hihiirokane
+    with fortune (or themselves with silk touch) and smelt in furnaces and
+    blast furnaces. Removed the unused iron nugget texture.
+  - Redrew block, item, GUI, mob effect, and model textures in the modern
+    vanilla style, and switched the hihiirokane ores to cutout_mipped overlay
+    models over vanilla stone and deepslate.
 
 This project is open source, as the license's Copyleft clause requires, and is
 distributed free of charge.
